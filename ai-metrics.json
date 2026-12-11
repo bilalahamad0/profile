@@ -1,6 +1,7 @@
 {
   "projectId": "profile",
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-10",
+  "tokensLastUpdated": "2026-12-10",
   "aiContribution": 85,
   "agents": [
     {
@@ -11,9 +12,13 @@
         "Gemini 2.5 Flash",
         "Gemini 2.5 Pro",
         "Gemini 3 Flash",
-        "Gemini 3.8 Flash"
+        "Gemini 3.6 Flash",
+        "Gemini 3.8 Flash",
+        "Gemini 4 Hydrogen",
+        "Claude Opus 4.6",
+        "Claude Sonnet 4.6"
       ],
-      "tokens": 33393318,
+      "tokens": 663941200,
       "role": "Foundation, MVP architecture & interactive systems engineering"
     },
     {
@@ -36,21 +41,25 @@
         "Claude Opus 4.8",
         "Claude Opus 4.6",
         "Claude Opus 5",
-        "Claude Fable 5"
+        "Claude Fable 5",
+        "Claude Fable 5.1",
+        "Claude Opus 5.5"
       ],
-      "tokens": 388365138,
+      "tokens": 1435189658,
       "role": "SEO, metrics automation & CI hardening"
     }
   ],
-  "totalTokens": 421958456,
-  "totalCommits": 680,
-  "linesOfCode": 24798,
+  "totalTokens": 2099330858,
+  "totalCommits": 681,
+  "linesOfCode": 23306,
   "devCycleDays": 58,
   "manualEstimateDays": 76,
   "impact": "Full-stack portfolio deployed to production",
   "cycle": "58 active days",
   "beforeAI": "Static HTML/CSS resume site",
   "afterAI": "AI-native Next.js portfolio with analytics",
-  "tests": 431,
-  "testSuites": 30
+  "tests": 473,
+  "testSuites": 33,
+  "mergedPRs": 285,
+  "totalPRs": 364
 }

@@ -202,7 +202,7 @@ export function AILabPreview({ metrics = STATIC_FALLBACK }: { metrics?: AILabMet
                 >
                   See the per-project table
                 </Link>{" "}
-                for tokens, commits, lines of code, test counts and cycle days on every system.
+                for tokens, commits, PRs, lines of code, test counts and cycle days on every system.
               </p>
             </div>
           </motion.div>

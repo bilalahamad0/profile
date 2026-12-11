@@ -63,7 +63,15 @@ const REPO_MAP = {
 // The project whose source lives in THIS working tree (recompute locally instead of cloning).
 const LOCAL_PROJECT = 'profile';
 
-const DERIVED_FIELDS = ['totalCommits', 'linesOfCode', 'tests', 'testSuites', 'lastUpdated'];
+const DERIVED_FIELDS = [
+  'totalCommits',
+  'mergedPRs',
+  'totalPRs',
+  'linesOfCode',
+  'tests',
+  'testSuites',
+  'lastUpdated',
+];
 
 // stderr is piped (not ignored) so a thrown error carries the command's diagnostics
 // instead of an opaque non-zero exit. execSync still returns stdout only.
@@ -77,6 +85,28 @@ const today = () => new Date().toLocaleDateString('en-CA');
 
 // Total commits reachable from HEAD.
 const countCommits = (cwd) => Number(sh('git rev-list --count HEAD', cwd));
+
+// PR counts (merged + total) from GitHub via `gh api`. Returns undefined when offline or unauthenticated.
+const countPRs = (repo) => {
+  try {
+    const raw = sh(
+      `gh api --paginate "repos/${GITHUB_USER}/${repo}/pulls?state=all&per_page=100" --jq '[.[] | {merged: (.merged_at != null)}]'`,
+      process.cwd()
+    );
+    const items = [];
+    for (const line of raw.split('\n')) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      items.push(...JSON.parse(trimmed));
+    }
+    return {
+      totalPRs: items.length,
+      mergedPRs: items.filter((p) => p.merged).length,
+    };
+  } catch {
+    return { totalPRs: undefined, mergedPRs: undefined };
+  }
+};
 
 // Lines of code.
 //   local  — this repo's established scope: tracked code under src/ and scripts/.
@@ -196,10 +226,13 @@ const pickWarn = (text, re, label) => {
   return v;
 };
 
-const computeDerived = (cwd, { generalLoc = false } = {}) => {
+const computeDerived = (cwd, { generalLoc = false, repo = LOCAL_PROJECT } = {}) => {
   const { tests, testSuites } = countTests(cwd);
+  const { totalPRs, mergedPRs } = countPRs(repo);
   return {
     totalCommits: countCommits(cwd),
+    mergedPRs,
+    totalPRs,
     linesOfCode: countLoc(cwd, generalLoc),
     tests,
     testSuites,
@@ -268,7 +301,7 @@ const cloneAndCompute = (repo) => {
     sh(`git clone --quiet https://github.com/${GITHUB_USER}/${repo}.git ${dir}`);
     sh('npm ci --silent', dir);
     // Cloned repos have their own layout — use the general LOC scope, not src/+scripts.
-    return { data: computeDerived(dir, { generalLoc: true }), source: 'clone+recompute' };
+    return { data: computeDerived(dir, { generalLoc: true, repo }), source: 'clone+recompute' };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -298,7 +331,7 @@ const report = async ({ fresh = false } = {}) => {
       const d = result.data;
       console.log(`  ${id.padEnd(9)} [${result.source}]`);
       console.log(
-        `    commits=${d.totalCommits}  loc=${d.linesOfCode}  tests=${d.tests}  suites=${d.testSuites}` +
+        `    commits=${d.totalCommits}  prs=${d.mergedPRs ?? '?'}/${d.totalPRs ?? '?'}  loc=${d.linesOfCode}  tests=${d.tests}  suites=${d.testSuites}` +
           (d.lastUpdated ? `  updated=${d.lastUpdated}` : '')
       );
     } catch (e) {
@@ -451,7 +484,7 @@ const tokensReport = async () => {
       continue;
     }
     const sidecar = await loadSidecar(id, repo);
-    const baseline = sidecar?.lastUpdated ?? null;
+    const baseline = sidecar?.tokensLastUpdated ?? sidecar?.lastUpdated ?? null;
     const t = await measureProject(dirs, baseline);
     const total = t.input + t.output + t.cacheWrite + t.cacheRead;
     const delta = t.since.input + t.since.output + t.since.cacheWrite + t.since.cacheRead;
