@@ -12,10 +12,13 @@ export type AIAgent = {
 export type AIMetrics = {
   projectId: string;
   lastUpdated: string;
+  tokensLastUpdated?: string;
   aiContribution: number;
   agents: AIAgent[];
   totalTokens: number;
   totalCommits: number;
+  mergedPRs?: number;
+  totalPRs?: number;
   linesOfCode: number;
   devCycleDays: number;
   manualEstimateDays: number;

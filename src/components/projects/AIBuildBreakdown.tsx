@@ -41,6 +41,17 @@ export function AIBuildBreakdown({
   const figures: Array<{ label: string; value: string }> = [
     { label: "Tokens", value: formatTokens(metrics.totalTokens) },
     { label: "Commits", value: String(metrics.totalCommits) },
+    ...(typeof metrics.mergedPRs === "number"
+      ? [
+          {
+            label: "PRs",
+            value:
+              typeof metrics.totalPRs === "number"
+                ? `${metrics.mergedPRs} merged · ${metrics.totalPRs} total`
+                : `${metrics.mergedPRs} merged`,
+          },
+        ]
+      : []),
     { label: "LOC", value: metrics.linesOfCode.toLocaleString() },
     { label: "Cycle", value: `${metrics.devCycleDays}d` },
     { label: "Days saved", value: `${metrics.manualEstimateDays - metrics.devCycleDays}d` },

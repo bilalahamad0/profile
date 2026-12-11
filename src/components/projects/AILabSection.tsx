@@ -56,6 +56,16 @@ export function AILabSection({
     { head: "AI %", note: "AI Contribution", cell: (m, p) => `${m?.aiContribution ?? p.aiContribution}%` },
     { head: "Tokens", note: "Total processed", cell: (m) => (m ? formatTokens(m.totalTokens) : "—") },
     { head: "Commits", note: "Total commits", cell: (m) => (m ? String(m.totalCommits) : "—") },
+    {
+      head: "PRs",
+      note: "Merged / total",
+      cell: (m) =>
+        typeof m?.mergedPRs === "number"
+          ? typeof m.totalPRs === "number"
+            ? `${m.mergedPRs} / ${m.totalPRs}`
+            : String(m.mergedPRs)
+          : "—",
+    },
     { head: "LOC", note: "Lines of code", cell: (m) => (m ? m.linesOfCode.toLocaleString() : "—") },
     { head: "Cycle", note: "Dev cycle days", cell: (m) => (m ? `${m.devCycleDays}d` : "—") },
     { head: "Saved", note: "Estimated days saved", cell: (m) => (m ? `${m.manualEstimateDays - m.devCycleDays}d` : "—") },
@@ -166,7 +176,7 @@ export function AILabSection({
                   {r.cells.map((cell, i) => (
                     <td
                       key={cell.head}
-                      className={`px-4 py-3 t-caption ${i === 0 ? "font-semibold text-body" : "text-ink-muted"}`}
+                      className={`px-4 py-3 t-caption whitespace-nowrap ${i === 0 ? "font-semibold text-body" : "text-ink-muted"}`}
                     >
                       {cell.value}
                     </td>
