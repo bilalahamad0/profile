@@ -180,7 +180,7 @@ export function AwardsGallery() {
             src={STAGE_PHOTO.src}
             alt={STAGE_PHOTO.alt}
             fill
-            className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+            className="object-cover object-top transition-[scale] duration-700 ease-(--ease-out) motion-safe:group-hover:scale-[1.03]"
             sizes="(min-width: 1024px) 640px, 100vw"
             quality={DETAIL_IMAGE_QUALITY}
           />
@@ -200,7 +200,7 @@ export function AwardsGallery() {
         {AWARDS.map((award) => (
           <button
             key={award.src}
-            className={`group relative rounded-2xl overflow-hidden border bg-zinc-900 dark:bg-transparent ${award.borderColor} ${award.hoverBorderColor} transition-all cursor-zoom-in text-left`}
+            className={`group relative rounded-2xl overflow-hidden border bg-zinc-900 dark:bg-transparent ${award.borderColor} ${award.hoverBorderColor} ui-transition cursor-zoom-in text-left`}
             onClick={() => setLightbox(award)}
           >
             <div className="relative w-full h-52">
@@ -208,7 +208,7 @@ export function AwardsGallery() {
                 src={award.src}
                 alt={award.alt}
                 fill
-                className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                className="object-cover object-top transition-[scale] duration-700 ease-(--ease-out) motion-safe:group-hover:scale-[1.03]"
                 sizes="(min-width: 1024px) 320px, 50vw"
                 quality={DETAIL_IMAGE_QUALITY}
               />
@@ -225,7 +225,7 @@ export function AwardsGallery() {
       {/* Descriptions */}
       <div className="space-y-3">
         {DESCRIPTIONS.map((d) => (
-          <div key={d.title} className={`p-4 rounded-2xl ${d.bg} ${d.hover} border transition-all duration-200 cursor-default`}>
+          <div key={d.title} className={`p-4 rounded-2xl ${d.bg} ${d.hover} border ui-transition duration-200 cursor-default`}>
             <div className="flex items-start gap-3">
               <span className={`${d.iconColor} text-lg shrink-0`} aria-hidden="true">⭐</span>
               <div>

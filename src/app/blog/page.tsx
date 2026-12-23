@@ -93,17 +93,17 @@ export default function BlogPage() {
       <section className="pt-24 pb-10 md:pt-28 md:pb-12 lg:pt-36 lg:pb-16 px-6 lg:px-24 border-b border-line/10 dark:border-line/5 relative overflow-hidden" aria-labelledby="blog-heading">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/5 blur-[150px] rounded-full pointer-events-none" aria-hidden="true" />
         <div className="max-w-7xl mx-auto relative">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-6">
-            <BookOpen className="w-4 h-4 text-indigo-700 dark:text-indigo-400" aria-hidden="true" />
-            <span className="text-xs font-black uppercase tracking-[0.2em] text-indigo-700 dark:text-indigo-300">Writing &amp; Insights</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-ink/10 border border-accent-ink/25 mb-6">
+            <BookOpen className="w-4 h-4 text-accent-ink" aria-hidden="true" />
+            <span className="t-eyebrow text-accent-ink">Writing &amp; Insights</span>
           </div>
           <h1 id="blog-heading" className="t-h1 mb-6">
             The{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400">
+            <span className="accent-em">
               Lab Notes
             </span>
           </h1>
-          <p className="t-lead text-ink-muted font-light max-w-2xl">
+          <p className="t-lead text-ink-muted max-w-2xl">
             Project stories, technical whitepapers, and thoughts on AI-native engineering. Published posts from LinkedIn and
             original deep-dives.
           </p>
@@ -116,30 +116,31 @@ export default function BlogPage() {
           <div className="max-w-7xl mx-auto">
             <p className="t-label font-black uppercase tracking-[0.3em] text-ink-muted mb-6">Featured Post</p>
             <Link href={`/blog/${featured.slug}`}>
-              <div className="group relative rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-600/10 via-ink/[0.03] dark:via-white/[0.02] to-transparent overflow-hidden p-8 md:p-14 hover:border-violet-500/40 transition-all duration-300 cursor-pointer">
-                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-violet-500/5 blur-[100px] rounded-full pointer-events-none group-hover:bg-violet-500/10 transition-all" />
+              <div className="group relative rounded-3xl glass-card card-hover overflow-hidden p-8 md:p-14 cursor-pointer">
+                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-accent-ink/5 blur-[100px] rounded-full pointer-events-none" />
                 <div className="relative z-10 max-w-3xl">
                   <div className="flex items-center gap-3 mb-6 flex-wrap">
-                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20">
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-ink/10 border border-accent-ink/25">
                       {featured.category === "Whitepaper" ? (
-                        <FileText className="w-3.5 h-3.5 text-violet-700 dark:text-violet-400" aria-hidden="true" />
+                        <FileText className="w-3.5 h-3.5 text-accent-ink" aria-hidden="true" />
                       ) : (
-                        <BookOpen className="w-3.5 h-3.5 text-violet-700 dark:text-violet-400" aria-hidden="true" />
+                        <BookOpen className="w-3.5 h-3.5 text-accent-ink" aria-hidden="true" />
                       )}
-                      <span className="t-label font-black uppercase tracking-wider text-violet-700 dark:text-violet-300">{featured.category}</span>
+                      <span className="t-eyebrow text-accent-ink">{featured.category}</span>
                     </div>
-                    <span className="text-xs text-ink-muted">{featured.date}</span>
-                    <span className="text-xs text-ink-muted flex items-center gap-1.5">
+                    <span className="t-caption text-ink-muted">{featured.date}</span>
+                    <span className="t-caption text-ink-muted flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                       {featured.readingTime} min read
                     </span>
                   </div>
-                  <h2 className="t-h2 text-ink mb-4 group-hover:text-violet-700 dark:group-hover:text-violet-200 transition-colors">
+                  <h2 className="t-h2 text-ink mb-4">
                     {featured.title}
                   </h2>
                   <p className="t-lead text-ink-muted mb-8">{featured.description}</p>
-                  <div className="flex items-center gap-2 text-sm font-bold text-violet-700 dark:text-violet-400 group-hover:gap-3 transition-all">
-                    Read {featured.category} <ArrowRight className="w-4 h-4" />
+                  <div className="flex items-center gap-2 t-small font-semibold text-accent-ink">
+                    Read {featured.category}
+                    <ArrowRight className="w-4 h-4 transition-transform duration-(--dur-base) ease-(--ease-out) group-hover:translate-x-1" />
                   </div>
                 </div>
               </div>

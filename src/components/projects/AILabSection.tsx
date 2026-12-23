@@ -98,17 +98,14 @@ export function AILabSection({
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 mb-6">
-          <Sparkles className="w-4 h-4 text-purple-700 fill-purple-700/30 dark:text-purple-400 dark:fill-purple-400/30" aria-hidden="true" />
-          <span className="t-label font-black uppercase tracking-[0.2em] text-purple-700 dark:text-purple-300">AI Lab</span>
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-ink/10 border border-accent-ink/25 mb-6">
+          <Sparkles className="w-4 h-4 text-accent-ink fill-accent-ink/30" aria-hidden="true" />
+          <span className="t-eyebrow text-accent-ink">AI Lab</span>
         </div>
 
         <h2 id="ai-lab-heading" className="t-h2 mb-6">
           Where{" "}
-          {/* Gradient TEXT — the stops ARE the type colour, so the light theme
-              needs its own darker ramp; the 400s wash out on #fafafa. Dark
-              keeps the original 400 ramp exactly. */}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 dark:from-purple-400 dark:via-violet-400 dark:to-indigo-400">
+          <span className="accent-em">
             AI Meets
           </span>{" "}
           Engineering
@@ -125,16 +122,12 @@ export function AILabSection({
           {heroStats.map(({ label, value }) => (
             <div
               key={label}
-              className="group relative p-4 sm:p-5 rounded-2xl bg-surface-card dark:bg-ink/[0.03] border border-line/10 dark:border-line/[0.08] hover:border-purple-500/40 dark:hover:border-purple-500/40 hover:bg-ink/[0.05] dark:hover:bg-ink/[0.06] hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:shadow-purple-500/10 dark:hover:shadow-[0_12px_28px_-6px_rgba(168,85,247,0.18)] motion-reduce:hover:transform-none transition-all duration-300 ease-out cursor-default overflow-hidden"
+              className="relative p-4 sm:p-5 rounded-2xl glass-card"
             >
-              <div
-                className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl"
-                aria-hidden="true"
-              />
-              <span className="relative z-10 block t-h2 text-ink group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors duration-300 mb-1">
+              <span className="relative z-10 block t-h2 tabular-nums text-ink mb-1">
                 {value}
               </span>
-              <span className="relative z-10 block t-label font-bold text-ink-muted group-hover:text-ink transition-colors duration-300 uppercase tracking-widest">
+              <span className="relative z-10 block t-eyebrow text-ink-muted">
                 {label}
               </span>
             </div>

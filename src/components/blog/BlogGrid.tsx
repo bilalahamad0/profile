@@ -94,7 +94,7 @@ export function BlogGrid({ mdxPosts, linkedInPosts }: BlogGridProps) {
                 setHasFiltered(true);
               }}
               aria-pressed={active === f}
-              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+              className={`px-4 py-1.5 rounded-full t-eyebrow ui-transition ${
                 active === f
                   ? "bg-ink text-surface"
                   : "bg-ink/5 text-ink-muted hover:bg-ink/10 hover:text-ink"
@@ -125,26 +125,26 @@ export function BlogGrid({ mdxPosts, linkedInPosts }: BlogGridProps) {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="group relative rounded-3xl border border-line/10 bg-surface-card overflow-hidden hover:border-line/20 transition-all duration-300 cursor-pointer h-full flex flex-col"
+                    className="group relative rounded-3xl glass-card card-hover overflow-hidden cursor-pointer h-full flex flex-col"
                   >
                     {/* Top accent line */}
                     <div className={`h-[2px] w-full ${colors.bg}`} />
 
                     {/* Thumbnail */}
                     {post.thumbnail && (
-                      <div className="relative w-full h-44 overflow-hidden bg-black/40">
+                      <div className="relative w-full h-44 overflow-hidden border-b border-line/10 bg-black/40">
                         {post.thumbnail.endsWith(".mp4") ? (
                           <LazyLoopVideo
                             src={post.thumbnail}
                             poster={thumbnailPosters[post.thumbnail]}
-                            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            className="w-full h-full object-cover object-center transition-[scale] duration-700 ease-(--ease-out) motion-safe:group-hover:scale-[1.03]"
                           />
                         ) : (
                           <Image
                             src={post.thumbnail}
                             alt={post.title}
                             fill
-                            className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            className="object-cover object-center transition-[scale] duration-700 ease-(--ease-out) motion-safe:group-hover:scale-[1.03]"
                             sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                             quality={DETAIL_IMAGE_QUALITY}
                             loading="lazy"
@@ -152,7 +152,7 @@ export function BlogGrid({ mdxPosts, linkedInPosts }: BlogGridProps) {
                         )}
                         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-surface/70" />
                         {isLinkedIn && (
-                          <div className="absolute top-2 right-2 px-2 py-1 rounded-full bg-sky-600/80 border border-sky-500/40 t-label font-black uppercase tracking-widest text-white flex items-center gap-1">
+                          <div className="absolute top-2 right-2 px-2 py-1 rounded-full bg-sky-600/80 border border-sky-500/40 t-eyebrow text-white flex items-center gap-1">
                             <Linkedin className="w-2.5 h-2.5" />
                             LinkedIn
                           </div>
@@ -163,7 +163,7 @@ export function BlogGrid({ mdxPosts, linkedInPosts }: BlogGridProps) {
                     <div className="p-6 flex flex-col flex-grow">
                       {/* Category + Date */}
                       <div className="flex items-center gap-2 mb-4 flex-wrap">
-                        <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full ${colors.bg} border ${colors.border} t-label font-black uppercase tracking-wider ${colors.text}`}>
+                        <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full ${colors.bg} border ${colors.border} t-eyebrow ${colors.text}`}>
                           {isLinkedIn ? <Linkedin className="w-3 h-3" /> : <FileText className="w-3 h-3" />}
                           {post.category}
                         </span>
@@ -199,7 +199,7 @@ export function BlogGrid({ mdxPosts, linkedInPosts }: BlogGridProps) {
                           <Clock className="w-3.5 h-3.5" />
                           {post.readingTime} min read
                         </span>
-                        <span className={`flex items-center gap-1 text-xs font-bold ${colors.text} group-hover:gap-2 transition-all`}>
+                        <span className={`flex items-center gap-1 text-xs font-bold ${colors.text} group-hover:gap-2 ui-transition`}>
                           {isLinkedIn ? "View on LinkedIn" : "Read Post"}
                           <ArrowRight className="w-3.5 h-3.5" />
                         </span>

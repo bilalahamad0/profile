@@ -62,41 +62,54 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+/** Running text in an article is capped at about 68 characters a line — the
+ *  column itself is 896px, which at body size is ~125 characters and loses the
+ *  eye on the return sweep. Only TEXT takes the cap: figures, code blocks and
+ *  tables keep the full column, so they read as wider than the prose. */
+const MEASURE = "max-w-[68ch]";
+
 const mdxComponents = {
   // An MDX "# Heading" renders as <h2>: the page template already emits the
   // post title as the page's single <h1>, and a second, differently worded <h1>
   // muddies which title search engines treat as the page's topic.
-  h1: (props: ComponentPropsWithoutRef<"h2">) => <h2 className="t-h2 text-ink mt-12 mb-6 first:mt-0" {...props} />,
-  h2: (props: any) => <h2 className="t-h3 text-ink mt-10 mb-4 border-b border-line/10 dark:border-line/5 pb-3" {...props} />,
-  h3: (props: any) => <h3 className="t-h3 text-ink/90 mt-8 mb-3" {...props} />,
-  p: (props: any) => <p className="t-body text-ink-muted mb-5" {...props} />,
-  ul: (props: any) => <ul className="space-y-2 mb-5 ml-4" {...props} />,
-  ol: (props: any) => <ol className="space-y-2 mb-5 ml-4 list-decimal list-inside" {...props} />,
-  li: (props: any) => <li className="text-ink-muted leading-relaxed flex gap-2 items-start"><span className="text-blue-600 dark:text-blue-500 mt-1.5 shrink-0">▪</span><span {...props} /></li>,
+  //
+  // Three levels, three sizes. "##" and "###" were both t-h3, so a sub-section
+  // looked exactly like the section containing it.
+  h1: (props: ComponentPropsWithoutRef<"h2">) => <h2 className={`t-h2 text-ink mt-14 mb-6 first:mt-0 ${MEASURE}`} {...props} />,
+  h2: (props: any) => <h2 className="t-h3 text-ink mt-12 mb-4 border-b border-line/10 dark:border-line/5 pb-3" {...props} />,
+  h3: (props: any) => <h3 className={`t-lead font-semibold text-ink mt-8 mb-3 ${MEASURE}`} {...props} />,
+  // Long-form body is t-lead (18px), not t-body (16px): this is the one place
+  // on the site a visitor reads for minutes rather than scans.
+  // Markdown puts an image inside a <p>; that paragraph drops the cap so the
+  // figure keeps the full column.
+  p: (props: any) => <p className={`t-lead text-ink-muted mb-6 ${MEASURE} has-[img]:max-w-none`} {...props} />,
+  ul: (props: any) => <ul className={`space-y-2.5 mb-6 ml-4 ${MEASURE}`} {...props} />,
+  ol: (props: any) => <ol className={`space-y-2.5 mb-6 ml-4 list-decimal list-inside ${MEASURE}`} {...props} />,
+  li: (props: any) => <li className="t-lead text-ink-muted flex gap-2 items-start"><span className="text-accent-ink mt-2 shrink-0 t-caption" aria-hidden="true">▪</span><span {...props} /></li>,
   code: (props: any) => (
-    <code className="px-1.5 py-0.5 rounded-md bg-ink/5 border border-line/10 text-blue-700 dark:text-blue-300 text-sm font-mono" {...props} />
+    <code className="px-1.5 py-0.5 rounded-md bg-ink/5 border border-line/10 text-accent-ink t-small font-mono" {...props} />
   ),
   pre: (props: any) => (
     <pre
       tabIndex={0}
       role="group"
       aria-label="Code block, scrollable"
-      className="bg-zinc-100 dark:bg-zinc-900 border border-line/10 rounded-2xl p-6 overflow-x-auto mb-6 text-sm font-mono text-zinc-800 dark:text-zinc-300 leading-relaxed"
+      className="bg-zinc-100 dark:bg-zinc-900 border border-line/10 rounded-2xl p-6 overflow-x-auto my-8 t-small font-mono text-zinc-800 dark:text-zinc-300 shadow-(--edge-highlight)"
       {...props}
     />
   ),
   blockquote: (props: any) => (
-    <blockquote className="border-l-4 border-blue-500 pl-6 my-6 italic text-ink-muted" {...props} />
+    <blockquote className={`border-l-2 border-accent-ink/60 pl-6 my-8 italic text-ink-muted ${MEASURE}`} {...props} />
   ),
   a: (props: any) => (
-    <a className="text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline underline-offset-2 transition-colors" target="_blank" rel="noreferrer" {...props} />
+    <a className="text-accent-ink underline decoration-accent-ink/40 underline-offset-[3px] hover:decoration-accent-ink ui-transition" target="_blank" rel="noreferrer" {...props} />
   ),
   table: (props: any) => (
-    <div tabIndex={0} role="group" aria-label="Table, scrollable" className="overflow-x-auto mb-6">
-      <table className="w-full border-collapse text-sm" {...props} />
+    <div tabIndex={0} role="group" aria-label="Table, scrollable" className="overflow-x-auto my-8">
+      <table className="w-full border-collapse t-small tabular-nums" {...props} />
     </div>
   ),
-  th: (props: any) => <th className="px-4 py-3 text-left font-bold text-ink/80 border-b border-line/10 text-xs uppercase tracking-widest" {...props} />,
+  th: (props: any) => <th className="px-4 py-3 text-left t-eyebrow text-ink/80 border-b border-line/10" {...props} />,
   td: (props: any) => <td className="px-4 py-3 text-ink-muted border-b border-line/10 dark:border-line/5" {...props} />,
   // Markdown `![alt](src)`. Rendered through next/image so the figure gets a
   // responsive AVIF/WebP srcset and — because width/height come from the
@@ -115,7 +128,7 @@ const mdxComponents = {
           height={size.height}
           sizes={ARTICLE_IMAGE_SIZES}
           quality={DETAIL_IMAGE_QUALITY}
-          className="h-auto max-w-full"
+          className="my-8 h-auto max-w-full rounded-xl"
         />
       );
     }
@@ -286,18 +299,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div className="flex gap-4">
               {post.linkedinUrl && (
                 <a href={post.linkedinUrl} target="_blank" rel="noreferrer"
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold hover:bg-sky-700 transition-all">
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold hover:bg-sky-700 ui-transition">
                   <Linkedin className="w-4 h-4" />
                   Discuss on LinkedIn
                 </a>
               )}
               <a href="https://github.com/bilalahamad0" target="_blank" rel="noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ink/5 border border-line/10 text-sm font-bold text-ink-muted hover:text-ink hover:border-line/20 transition-all">
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ink/5 border border-line/10 text-sm font-bold text-ink-muted hover:text-ink hover:border-line/20 ui-transition">
                 <Github className="w-4 h-4" />
                 GitHub
               </a>
               <Link href="/contact"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition-all">
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 ui-transition">
                 Get in Touch
               </Link>
             </div>

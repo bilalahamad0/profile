@@ -44,6 +44,21 @@
   --color-ink-muted: rgb(var(--ink-muted));
   --color-ink-subtle: rgb(var(--ink-subtle));
   --color-line: rgb(var(--line));
+  --color-accent-ink: rgb(var(--accent-ink));
+
+  /* ── Type families ─────────────────────────────────────────────────────
+     THE mapping that makes the fonts loaded in app/layout.tsx actually apply.
+     Tailwind v4 reads its theme from here and nowhere else — the `fontFamily`
+     block in tailwind.config.js is never loaded — so without these three
+     lines `font-sans` is the OS stack and the web fonts download unused.
+       font-sans     Inter           body, UI, card titles (t-h3)
+       font-display  Newsreader      t-display / t-h1 / t-h2
+       font-mono     JetBrains Mono  labels, eyebrows, code
+     `--font-serif` is deliberately left at Tailwind's default: the Stanford
+     wordmark on /certifications is set in it. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display: var(--font-newsreader), ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
 
 /* ============================================================
@@ -60,6 +75,29 @@
     --ink-muted:      82  82  91;   /* zinc-600 — secondary text     */
     --ink-subtle:    113 113 122;   /* zinc-500 — meta / fine print  */
     --line:           24  24  27;   /* ink, used with an alpha       */
+
+    /* ── The ONE accent. Emphasised heading phrases, inline links, active
+       states. blue-700: 6.3:1 on the light ground. Status colours (emerald =
+       live / verified, amber = award) are meaning, not accent, and stay. ── */
+    --accent-ink:     29  78 216;
+
+    /* ── Elevation. Depth on a light ground is shadow: a tight contact shadow
+       plus a wide, soft ambient one, never a single hard drop. ── */
+    --edge-highlight: inset 0 1px 0 rgb(255 255 255 / 0.9);
+    --shadow-raised:
+      0 1px 2px rgb(24 24 27 / 0.04),
+      0 10px 24px -14px rgb(24 24 27 / 0.12);
+    --shadow-floating:
+      0 1px 2px rgb(24 24 27 / 0.05),
+      0 14px 28px -14px rgb(24 24 27 / 0.16),
+      0 36px 64px -36px rgb(24 24 27 / 0.18);
+
+    /* ── Motion. One easing and three durations for every hover, press and
+       reveal, so the whole site moves with the same hand. ── */
+    --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast:  150ms;
+    --dur-base:  250ms;
+    --dur-slow:  450ms;
 
     /* Semantic surface tokens */
     --background:        9 9 11;          /* #09090b — ONE canonical dark bg */
@@ -109,6 +147,20 @@
     --ink-muted:     161 161 170;   /* zinc-400 — 5.9:1 on the dark ground */
     --ink-subtle:    113 113 122;   /* zinc-500 — 4.11:1: large text ONLY  */
     --line:          255 255 255;
+
+    /* Periwinkle — 9.6:1 on the dark ground. */
+    --accent-ink:    147 180 255;
+
+    /* Depth on a dark ground is light: a hairline of highlight along the top
+       edge reads as a lit bevel; the shadows only anchor the card. */
+    --edge-highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
+    --shadow-raised:
+      0 1px 2px rgb(0 0 0 / 0.40),
+      0 12px 32px -16px rgb(0 0 0 / 0.60);
+    --shadow-floating:
+      0 1px 2px rgb(0 0 0 / 0.50),
+      0 16px 32px -16px rgb(0 0 0 / 0.60),
+      0 40px 80px -40px rgb(0 0 0 / 0.70);
 
     --background:        9 9 11;
     --foreground:        244 244 245;
@@ -243,9 +295,9 @@
     -webkit-backdrop-filter: blur(12px) saturate(140%);
     background-color: rgb(var(--surface-card) / 0.7);
     border: 1px solid rgb(var(--line) / 0.08);
-    box-shadow:
-      0 1px 3px 0 rgba(0, 0, 0, 0.1),
-      0 20px 40px -12px rgba(0, 0, 0, 0.35);
+    /* Was one heavy drop shadow tuned for dark and far too strong on the light
+       theme. Now the per-theme elevation tokens. */
+    box-shadow: var(--edge-highlight), var(--shadow-raised);
   }
 
   /* Sticky filter bar */
@@ -367,50 +419,74 @@
    add raw text-* / font-weight / tracking / leading size classes
    beside it (color, margin, hover, etc. are fine).
 
-     t-display  home hero H1           (44 → 72)
-     t-h1       inner page title       (48 → 60)
-     t-h2       section heading        (30 → 40)
-     t-h3       card / sub-section head (20 → 24)
-     t-lead     intro paragraph        (18)
-     t-body     body copy              (16)
-     t-small    secondary / meta       (14)
-     t-caption  dates / fine print     (12  — prose floor)
-     t-label    uppercase tags / stats (11  — content floor)
+     t-display  home hero H1            (44 → 72)   Newsreader 500
+     t-h1       inner page title        (48 → 60)   Newsreader 500
+     t-h2       section heading         (30 → 40)   Newsreader 500
+     t-h3       card / sub-section head (20 → 24)   Inter 600
+     t-lead     intro paragraph         (18)
+     t-body     body copy               (16)
+     t-small    secondary / meta        (14)
+     t-caption  dates / fine print      (12  — prose floor)
+     t-label    uppercase tags / stats  (11  — content floor)
+     t-eyebrow  the line above a heading (11)       JetBrains Mono 500
+
+   PAIRING. A serif sets the three largest sizes and Inter sets everything a
+   visitor reads at length or operates. The serif is drawn at weight 500 with
+   its optical-size axis doing the work: at 72px it is fine and tightly
+   fitted, at 30px sturdier — one family, no faux "display" cut. The old
+   scale was weight 900 across the board; at that weight every heading shouts
+   at the same volume and the hero ran to four lines.
+
+   EMPHASIS. One phrase per heading may take `accent-em`: the single accent
+   colour, set italic when it sits in a serif heading. It replaces nine
+   different gradient-text recipes.
+
+   WRAPPING. Headings balance their lines (no one-word last line); running
+   text uses `pretty` (no orphaned last word).
 
    Nothing in CONTENT goes below t-label (11px). The fixed navbar
    pill is the one documented exception (dense chrome).
    ============================================================ */
 @utility t-display {
+  font-family: var(--font-display);
   font-size: var(--t-display);
-  line-height: 1.05;
-  font-weight: 900;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
 }
 @utility t-h1 {
+  font-family: var(--font-display);
   font-size: var(--t-h1);
   line-height: 1.05;
-  font-weight: 900;
-  letter-spacing: -0.04em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 @utility t-h2 {
+  font-family: var(--font-display);
   font-size: var(--t-h2);
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 @utility t-h3 {
   font-size: var(--t-h3);
   line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 @utility t-lead {
   font-size: var(--t-lead);
   line-height: 1.65;
+  text-wrap: pretty;
 }
 @utility t-body {
   font-size: var(--t-body);
   line-height: 1.7;
+  text-wrap: pretty;
 }
 @utility t-small {
   font-size: var(--t-small);
@@ -424,6 +500,79 @@
 @utility t-label {
   font-size: var(--t-label);
   line-height: 1.3;
+}
+/* The small line above a section heading. Unlike t-label it bakes everything
+   in — family, weight, case and tracking — so every eyebrow on the site is the
+   same object. Colour is still the element's own. */
+@utility t-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* The one accented phrase in a heading (see EMPHASIS above). */
+@utility accent-em {
+  color: rgb(var(--accent-ink));
+  :where(.t-display, .t-h1, .t-h2) & {
+    font-style: italic;
+  }
+}
+
+/* ============================================================
+   SURFACE & MOTION UTILITIES
+   ============================================================ */
+
+/* Hover for a card that is a link or holds one: it rises 2px, its hairline
+   brightens and its shadow steps up a level. No scale — scaling a card
+   re-rasterises its text and blurs it mid-transition.
+   Only for pointers that can hover (a tap would leave the card stuck raised),
+   and the lift is skipped under reduced motion; the border and shadow still
+   respond, so the card stays visibly interactive. */
+@utility card-hover {
+  transition-property: translate, border-color, box-shadow, background-color;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+  @media (hover: hover) {
+    &:hover {
+      border-color: rgb(var(--line) / 0.16);
+      box-shadow: var(--edge-highlight), var(--shadow-floating);
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      translate: 0 -2px;
+    }
+  }
+}
+
+/* The default transition for anything a pointer can act on — buttons, links,
+   chips. It names the properties a hover or press actually changes, so nothing
+   else (width, padding, filter…) can animate by accident the way it does under
+   `transition-all`, and everything shares one duration and one easing. */
+@utility ui-transition {
+  transition-property: color, background-color, border-color, box-shadow, opacity, translate;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+}
+
+/* Frame for a photo, screenshot or video: clips to the radius and lays a
+   hairline INSIDE the edge, over the pixels. An outer border lets a light
+   screenshot bleed into a light card; an inset one always reads as an edge,
+   whatever the image and whichever theme. */
+@utility media-frame {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(var(--line) / 0.10);
+    pointer-events: none;
+  }
 }
 
 /* ── Entry gate ───────────────────────────────────────────────────────────

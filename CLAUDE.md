@@ -87,21 +87,32 @@ All career data lives here — `experienceData`, `skills`, `certs`, `recommendat
 ### Typography — single source of truth: `src/app/globals.css`
 All text sizing uses the semantic `t-*` `@utility` classes (defined in `globals.css`, driven by the `--t-*` clamp tokens). **Put exactly ONE `t-*` class on a text element; never add a raw `text-<size>` / `font-<weight>` / `tracking-` / `leading-` class beside it** (color, margin, hover, layout are fine).
 
-| Class | Role | px (mobile→desktop) |
-|---|---|---|
-| `t-display` | home hero H1 | 44 → 72 |
-| `t-h1` | inner page title | 48 → 60 |
-| `t-h2` | section heading | 30 → 40 |
-| `t-h3` | card / sub-section heading | 20 → 24 |
-| `t-lead` | intro / lead paragraph | 18 |
-| `t-body` | body copy | 16 |
-| `t-small` | secondary / meta | 14 |
-| `t-caption` | dates / fine print | 12 |
-| `t-label` | uppercase tags / stat labels | 11 |
+| Class | Role | px (mobile→desktop) | Family |
+|---|---|---|---|
+| `t-display` | home hero H1 | 44 → 72 | Newsreader 500 |
+| `t-h1` | inner page title | 48 → 60 | Newsreader 500 |
+| `t-h2` | section heading | 30 → 40 | Newsreader 500 |
+| `t-h3` | card / sub-section heading | 20 → 24 | Inter 600 |
+| `t-lead` | intro / lead paragraph | 18 | Inter |
+| `t-body` | body copy | 16 | Inter |
+| `t-small` | secondary / meta | 14 | Inter |
+| `t-caption` | dates / fine print | 12 | Inter |
+| `t-label` | uppercase tags / stat labels | 11 | (element's own) |
+| `t-eyebrow` | the line above a heading | 11 | JetBrains Mono 500 |
 
-- Headings bake in weight + tracking (display/h1 = 900, h2 = 700, h3 = 600). `t-lead` / `t-body` / `t-label` set size only — keep the element's own weight / uppercase / color.
+- **Three families, wired in two places.** `app/layout.tsx` loads them with `next/font/google` and exposes CSS variables on `<html>`; `@theme inline` in `globals.css` maps those onto `--font-sans` (Inter), `--font-display` (Newsreader) and `--font-mono` (JetBrains Mono). **Tailwind v4 does not read `tailwind.config.js`** — a font only applies if it is mapped in `@theme`. Verify with Chrome's `CSS.getPlatformFontsForNode`, not by eye: a locally installed Inter hid this for months.
+- Headings bake in family, weight, tracking and `text-wrap: balance` (display/h1/h2 = serif 500, h3 = Inter 600). `t-lead` / `t-body` / `t-label` set size only — keep the element's own weight / uppercase / color. `t-eyebrow` bakes in everything but colour.
+- **Emphasis is `accent-em`, never a gradient.** One phrase per heading may take it: the single accent colour (`--accent-ink`), italic inside a serif heading. Do not reintroduce `bg-clip-text` gradient text.
+- **Colour:** one accent (`text-accent-ink` / `accent-em`). Emerald, amber and red are status colours (live / verified, award, error) and are used only where they carry that meaning — not as per-card decoration.
 - **Nothing in content goes below `t-label` (11px).** The fixed `NavbarV2` pill is the ONE documented exception (dense chrome with sub-11px text).
 - Tailwind `text-xs/sm/base/lg` map 1:1 to `t-caption/small/body/lead`; prefer the `t-*` token in new code. **Never reintroduce arbitrary `text-[..px]` sizes.**
+
+### Surfaces & motion — also in `src/app/globals.css`
+- **Elevation is tokens, not one-off shadows:** `--shadow-raised`, `--shadow-floating` and `--edge-highlight` differ per theme (depth is shadow on light, a lit top edge on dark). `.glass-card` uses them. Do not add new arbitrary `shadow-[…]` values for cards.
+- **`card-hover`** for any card that is or contains a link: 2px lift + border and shadow step. Never `hover:scale-*` on a container that holds text (it blurs the text mid-transition).
+- **`media-frame`** around every photo, screenshot or video: clips to the radius and draws an inset hairline so the image edge reads in both themes.
+- **Motion:** `--ease-out` and `--dur-fast / --dur-base / --dur-slow` only. Buttons, links and chips take `ui-transition`; anything else names its transitioning properties (`transition-[color,border-color]`). Never `transition-all`. The lift in `card-hover` and every Framer Motion animation respect `prefers-reduced-motion` (`MotionConfig reducedMotion="user"` plus the global kill switch).
+- Scroll reveals reuse `AnimatedSection` (`src/components/experience/AnimatedSection.tsx`); do not hand-roll `whileInView` variants.
 
 ### Component versioning
 - `src/components/v2/` — current Navbar (`NavbarV2`) and `BentoGridV2` (the experience bento grid)

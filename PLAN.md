@@ -66,6 +66,13 @@ small **UX decisions** — not infrastructure.
 - ✅ **Issuer marks** — `logos/linkedin.png` and `logos/istqb.png` were 1920×701 browser screenshots painting as a 24×9px smear on 11 certificate rows. LinkedIn Learning now draws the site's lucide LinkedIn glyph (`issuerGlyph`), ISTQB® uses its own CTFL badge; both screenshot files are deleted and a unit test checks every logo file is actually logo-shaped.
 - ⬜ **Needs source files** (cannot be fixed in code — see "needs owner content" below).
 
+### Visual elevation — "Technical Editorial" (2026-12)
+- ✅ **Typography** — the loaded web fonts are now actually applied (Tailwind v4 never read the font mapping in `tailwind.config.js`; visitors were seeing their OS font). Newsreader for display/H1/H2 at weight 500 with its optical-size axis, Inter for body and UI, JetBrains Mono for labels. Balanced heading wraps, `t-eyebrow`, 172 KB of preloaded fonts.
+- ✅ **Colour** — one accent (`--accent-ink`, `accent-em`) replaces nine gradient-text recipes and the per-card hue rotation. Status colours stay where they carry meaning.
+- ✅ **Surface & motion** — per-theme elevation tokens, one raised card surface, `card-hover` / `media-frame` / `ui-transition`, one scroll reveal (`AnimatedSection`). Verified under `prefers-reduced-motion`.
+- ✅ **Layout** — hero sets in 3 lines with the CTAs above the fold; project-card footers align; blog articles capped at ~68 characters with an 18px body and three distinct heading levels.
+- ⬜ **Not done** — `transition-all` remains in files outside this pass (certifications components, navbar, command menu, resume, booking embed).
+
 ---
 
 ## ⬜ Outstanding — codebase-doable (I can implement autonomously)
