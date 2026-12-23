@@ -31,7 +31,11 @@
  * Exit code is 1 when any image is stretched, shifts layout, or is
  * under-fetched — the three defects that are fixable in code — so it can gate
  * CI. "Master too small" is reported but never fails the run: no code change
- * can add pixels to a source file.
+ * can add pixels to a source file. Exit code 3 means nothing was found wrong
+ * but the run was INCOMPLETE: a page was blocked/errored or an image failed to
+ * load, so it is not a pass either (a remote host may rate-limit or challenge
+ * a headless browser — that once produced a clean-looking run that had
+ * measured almost nothing).
  */
 import { spawn } from "node:child_process";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
@@ -206,6 +210,11 @@ async function collect(page) {
         alt: img.alt,
         naturalWidth: img.naturalWidth,
         naturalHeight: img.naturalHeight,
+        // complete + zero natural size = the request failed. Chrome then lays
+        // the element out as its alt TEXT, so its box says nothing about the
+        // image and must not be judged as one.
+        failed: img.complete && img.naturalWidth === 0,
+        pending: !img.complete,
         realWidth: real?.w ?? img.naturalWidth,
         realHeight: real?.h ?? img.naturalHeight,
         requestedWidth,
@@ -243,6 +252,7 @@ async function collect(page) {
 
 function analyse(raw, dpr, master) {
   const { realWidth: rw, realHeight: rh, boxW, boxH, objectFit } = raw;
+  if (raw.failed || raw.pending) return { ...raw, skipped: raw.failed ? "failed to load" : "still loading" };
   if (!rw || !rh || !boxW || !boxH) return { ...raw, skipped: "not painted" };
   const vector = Boolean(raw.original?.split("?")[0].endsWith(".svg"));
   const sx = boxW / rw;
@@ -328,6 +338,9 @@ async function main() {
   }
   const results = [];
   const cls = [];
+  // Pages that could not be measured. A run with any of these proves nothing
+  // about them, so it must never exit 0.
+  const unmeasured = [];
   let browser;
   try {
     await waitForServer(BASE);
@@ -359,7 +372,15 @@ async function main() {
       for (const route of routes()) {
         const page = await context.newPage();
         try {
-          await page.goto(BASE + route, { waitUntil: "load", timeout: 60_000 });
+          const response = await page.goto(BASE + route, { waitUntil: "load", timeout: 60_000 });
+          const status = response?.status() ?? 0;
+          // A 200 can still be a bot challenge or an error shell: every real
+          // route on this site renders the primary <nav>.
+          const isSite = status >= 200 && status < 300 && (await page.locator("nav").count()) > 0;
+          if (!isSite) {
+            unmeasured.push(`${profile.name} ${route}: HTTP ${status}, title "${(await page.title()).slice(0, 60)}"`);
+            continue;
+          }
           // CLS is read before the audit starts clicking disclosures open —
           // those are user-initiated in real life and would not count.
           await page.waitForTimeout(600);
@@ -372,7 +393,7 @@ async function main() {
             results.push({ profile: profile.name, dpr: profile.dpr, route, ...analyse(raw, profile.dpr, master) });
           }
         } catch (err) {
-          console.error(`! ${profile.name} ${route}: ${err.message}`);
+          unmeasured.push(`${profile.name} ${route}: ${err.message.split("\n")[0]}`);
         } finally {
           await page.close();
         }
@@ -441,6 +462,7 @@ async function main() {
   }));
 
   const washes = rollup.filter((r) => r.decorativeOnly && r.decorativeUpscale);
+  const failedLoads = results.filter((r) => r.skipped === "failed to load" || r.skipped === "still loading");
   const stretched = rollup.filter((r) => r.stretched);
   const unreserved = rollup.filter((r) => r.unreserved);
   const wrongShape = rollup.filter((r) => r.wrongShape);
@@ -456,6 +478,10 @@ async function main() {
     rows.sort((a, b) => b.worstRatio - a.worstRatio).forEach((r) => console.log(line(r)));
   };
   console.log(`Measured ${results.length} painted <img> placements, ${rollup.length} distinct images, ${PROFILES.length} profiles.`);
+  console.log(`\nPAGES NOT MEASURED (blocked, errored or challenged): ${unmeasured.length}`);
+  unmeasured.forEach((u) => console.log(`  ${u}`));
+  console.log(`\nIMAGES THAT DID NOT LOAD (not judged — their box is alt text, not the image): ${failedLoads.length}`);
+  failedLoads.slice(0, 12).forEach((r) => console.log(`  ${r.skipped}: ${r.original}  ${r.profile} ${r.route}`));
   section("STRETCHED (object-fit: fill on a mismatched box)", stretched);
   section("NO RESERVED SPACE (layout-shift risk)", unreserved);
   console.log(`\nWRONG RESERVED SHAPE (width/height attributes disagree with the file): ${wrongShape.length}`);
@@ -473,6 +499,10 @@ async function main() {
     console.log(`\nFull report → ${OUT}`);
   }
   const failing = stretched.length + unreserved.length + wrongShape.length + underFetched.length;
+  if (unmeasured.length || failedLoads.length) {
+    console.log(`\nINCOMPLETE: ${unmeasured.length} page(s) and ${failedLoads.length} image(s) could not be measured. This run is not a pass.`);
+    process.exit(failing ? 1 : 3);
+  }
   process.exit(failing ? 1 : 0);
 }
 
