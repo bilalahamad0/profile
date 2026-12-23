@@ -305,7 +305,7 @@ export function ExperienceRightColumn() {
           <div className="flex flex-col justify-between flex-1 z-10 w-full relative">
             <h2 className="t-h3 text-ink mb-2 flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0">
-                <Image src="/logos/google.png" alt="Google" width={20} height={20} className="object-contain" />
+                <Image src="/logos/google.png" alt="Google" width={20} height={20} sizes="20px" className="object-contain" />
               </div>
               Google Developer Profile
             </h2>

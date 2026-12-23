@@ -107,7 +107,7 @@ export function CuratedSystemsSection() {
                       <LazyLoopVideo
                         src={project.thumbnail}
                         poster={poster}
-                        className="w-full h-full object-cover object-center opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                        className="w-full h-full object-cover object-center opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-[opacity,scale] duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-surface-card dark:from-[#121214] via-transparent to-transparent pointer-events-none" />
 

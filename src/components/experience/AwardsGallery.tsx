@@ -4,10 +4,27 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ChevronUp } from "lucide-react";
+import { DETAIL_IMAGE_QUALITY } from "@/lib/image-quality";
 
-const AWARDS = [
+/** An image the lightbox can open. `width`/`height` are the file's intrinsic
+ *  pixels: next/image needs them to reserve the right box for an image whose
+ *  height is `auto`. `src/data/image-manifest.test.ts` checks them against the
+ *  files, so swapping a photo for one of a different shape fails CI rather
+ *  than silently distorting. */
+type AwardImage = { src: string; alt: string; width: number; height: number };
+
+export const STAGE_PHOTO: AwardImage = {
+  src: "/awards/award_stage.jpg",
+  alt: "Bilal Ahamad receiving Excellent Performance Award on stage at L&T Infotech",
+  width: 1024,
+  height: 684,
+};
+
+export const AWARDS = [
   {
     src: "/awards/performance_award.jpeg",
+    width: 1356,
+    height: 1920,
     alt: "Excellent Performance Award Certificate",
     label: "Annual Best Performer",
     sublabel: "Excellent Performance Award",
@@ -17,6 +34,8 @@ const AWARDS = [
   },
   {
     src: "/awards/eagle_award.jpeg",
+    width: 1360,
+    height: 1920,
     alt: "Eagle Award for Best Managed Project",
     label: "Annual Best Managed Project",
     sublabel: "Eagle Award",
@@ -44,7 +63,7 @@ const DESCRIPTIONS = [
 ];
 
 export function AwardsGallery() {
-  const [lightbox, setLightbox] = useState<string | null>(null);
+  const [lightbox, setLightbox] = useState<AwardImage | null>(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -106,20 +125,20 @@ export function AwardsGallery() {
               }}
               onClick={(e) => e.stopPropagation()}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={lightbox}
-                alt="Award expanded view"
-                style={{
-                  width: "100%",
-                  height: "auto",
-                  maxHeight: "85vh",
-                  objectFit: "contain",
-                  borderRadius: "16px",
-                  boxShadow: "0 25px 50px rgba(0,0,0,0.5)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  display: "block",
-                }}
+              {/* The expanded view is where the certificate text gets read, so
+                  it goes through the optimiser like every other image: AVIF or
+                  WebP at the width this screen needs, instead of the full JPEG
+                  master. `sizes` is the wrapper's width (900px cap, 16px
+                  padding each side). */}
+              <Image
+                src={lightbox.src}
+                alt={lightbox.alt}
+                width={lightbox.width}
+                height={lightbox.height}
+                sizes="(min-width: 932px) 900px, calc(100vw - 2rem)"
+                quality={DETAIL_IMAGE_QUALITY}
+                loading="eager"
+                className="block h-auto max-h-[85vh] w-full rounded-2xl border border-white/10 object-contain shadow-[0_25px_50px_rgba(0,0,0,0.5)]"
               />
               <button
                 style={{
@@ -154,15 +173,16 @@ export function AwardsGallery() {
       {/* Stage photo */}
       <button
         className="relative w-full mb-6 rounded-2xl overflow-hidden border border-line/10 bg-zinc-900 dark:bg-transparent cursor-zoom-in group text-left block"
-        onClick={() => setLightbox("/awards/award_stage.jpg")}
+        onClick={() => setLightbox(STAGE_PHOTO)}
       >
         <div className="relative w-full h-52">
           <Image
-            src="/awards/award_stage.jpg"
-            alt="Bilal Ahamad receiving Excellent Performance Award on stage at L&T Infotech"
+            src={STAGE_PHOTO.src}
+            alt={STAGE_PHOTO.alt}
             fill
             className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
             sizes="(min-width: 1024px) 640px, 100vw"
+            quality={DETAIL_IMAGE_QUALITY}
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
@@ -181,7 +201,7 @@ export function AwardsGallery() {
           <button
             key={award.src}
             className={`group relative rounded-2xl overflow-hidden border bg-zinc-900 dark:bg-transparent ${award.borderColor} ${award.hoverBorderColor} transition-all cursor-zoom-in text-left`}
-            onClick={() => setLightbox(award.src)}
+            onClick={() => setLightbox(award)}
           >
             <div className="relative w-full h-52">
               <Image
@@ -190,6 +210,7 @@ export function AwardsGallery() {
                 fill
                 className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
                 sizes="(min-width: 1024px) 320px, 50vw"
+                quality={DETAIL_IMAGE_QUALITY}
               />
             </div>
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />

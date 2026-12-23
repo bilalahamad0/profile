@@ -1,0 +1,762 @@
+{
+  "/awards/award_ceremony.jpg": {
+    "width": 1920,
+    "height": 1081
+  },
+  "/awards/award_stage.jpg": {
+    "width": 1024,
+    "height": 684
+  },
+  "/awards/eagle_award.jpeg": {
+    "width": 1360,
+    "height": 1920
+  },
+  "/awards/performance_award.jpeg": {
+    "width": 1356,
+    "height": 1920
+  },
+  "/badges/ISTQB-CTFL-badge.png": {
+    "width": 525,
+    "height": 530
+  },
+  "/badges/claude-academy/ai-capabilities-and-limitations-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/ai-fluency-for-builders-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/ai-fluency-for-creative-work-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/ai-fluency-for-small-businesses-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/ai-fluency-framework-foundations-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/ai-native-sdlc-playbook-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/building-effective-human-agent-teams-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/claude-101-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/claude-code-101-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/claude-code-in-action-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/claude-platform-101-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/introduction-to-agent-skills-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/introduction-to-claude-cowork-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/claude-academy/introduction-to-subagents-seal.webp": {
+    "width": 640,
+    "height": 640
+  },
+  "/badges/create-your-first-gemini-enterprise-application.webp": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/deploy-multi-agent-architectures.webp": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/generative-ai-leader.webp": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-ai-essentials.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-ai-for-app-building.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-ai-for-brainstorming-and-planning.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-ai-for-content-creation.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-ai-for-data-analysis.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-ai-for-research-and-insights.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-ai-for-writing-and-communicating.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-ai-fundamentals.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-ai-professional-certificate.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-project-management-certificate.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-prompting-essentials.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/google-skills/agent-fundamentals.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-advanced-analysis-in-sheets.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-ai-magic-in-a-sheets-cell.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-amplify-exec-voices-with-ai.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-animated-charts-with-gemini.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-automate-tasks-with-gemini-and-apps-script.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-become-a-creative-mashup-artist.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-become-a-vibe-dj.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-become-an-ai-art-director-for-your-world.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-build-a-personalized-weather-app.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-build-slides-fast-with-gemini.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-content-generation.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-create-a-3d-solar-system.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-create-docs-in-seconds.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-create-the-perfect-portrait.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-create-your-own-productivity-tools.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-create-your-own-retro-arcade-game.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-create-your-ultimate-college-scouting-report.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-email-content-creation.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-exec-summaries-with-gemini-gems.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-from-napkin-sketch-to-functional-app.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-gamify-your-study-guides.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-gemini-calendar-hacks-in-gmail.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-gemini-gems.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-gemini-image-to-sheets-hack.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-gemini-slide-summaries.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-get-your-competitors-playbook-in-minutes.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-guided-learning-with-gemini.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-make-any-big-purchase-with-confidence.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-no-code-sheets-scripts.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-notes-to-sheets-with-gemini.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-one-click-campaign-visuals.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-personalization-with-customized-prompts.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-poke-holes-in-your-strategy.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-presentation-scripts-with-gemini.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-prompting-like-a-pro-with-google-workspace.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-streamline-event-planning-with-ai.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-supercharge-research-with-gemini.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-talk-to-your-data-in-sheets.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-tame-your-inbox-with-ai.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-tldr-gemini-docs-drive.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-turn-your-ideas-into-animated-art.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-your-personal-ai-tutor.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/ai-boost-bites-your-personal-feedback-agent.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/build-agent-skills-with-google.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/build-and-deploy-agents-in-production.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/build-collaborative-multi-agent-systems-adk-mcp.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/build-your-first-agent-with-adk.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/deploy-your-first-agent.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/enterprise-agents-and-use-cases.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gemini-in-gmail.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gemini-in-google-chat.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gemini-in-google-docs.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gemini-in-google-drive.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gemini-in-google-meet.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gemini-in-google-sheets.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gemini-in-google-slides.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gemini-in-google-vids.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gemini-in-google-workspace-studio.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gen-ai-agents-transform-your-organization.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gen-ai-apps-transform-your-work.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gen-ai-beyond-the-chatbot.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gen-ai-navigate-the-landscape.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/gen-ai-unlock-foundational-concepts.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/google-workspace-with-gemini-foundations.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/human-centered-ai.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/intro-ai-agents.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/intro-gemini-app.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/intro-generative-ai.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/intro-large-language-models.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/optimize-agent-behavior.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/responsible-ai-applying-ai-principles.webp": {
+    "width": 600,
+    "height": 545
+  },
+  "/badges/google-skills/unlock-insights-with-gemini-notebook.webp": {
+    "width": 1000,
+    "height": 908
+  },
+  "/badges/google-skills/use-agent-skills-with-multi-agent-systems.webp": {
+    "width": 600,
+    "height": 400
+  },
+  "/badges/orchestrate-multi-agent-workflows-with-gemini-enterprise.webp": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/prompt-design-in-vertex-ai.webp": {
+    "width": 600,
+    "height": 600
+  },
+  "/badges/store-process-and-manage-data-on-google-cloud-console.webp": {
+    "width": 600,
+    "height": 600
+  },
+  "/blog-thumbs/ai-native-dev.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/blog-thumbs/california-warn.png": {
+    "width": 1376,
+    "height": 768
+  },
+  "/blog-thumbs/gemma-ollama-raspberry-pi-adhan.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/blog-thumbs/iot_clock_jump_thumbnail.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/blog-thumbs/media-caster.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/blog-thumbs/resilient-iot.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/blog-thumbs/us-warn-national.png": {
+    "width": 1376,
+    "height": 768
+  },
+  "/blog-thumbs/warn-july-2026-layoffs.png": {
+    "width": 1920,
+    "height": 936
+  },
+  "/certificates/ai_app_building.png": {
+    "width": 1920,
+    "height": 701
+  },
+  "/certificates/ai_app_building_thumb.jpg": {
+    "width": 1772,
+    "height": 928
+  },
+  "/certificates/ai_coding_agents.png": {
+    "width": 1920,
+    "height": 701
+  },
+  "/certificates/ai_coding_agents_thumb.jpg": {
+    "width": 1280,
+    "height": 989
+  },
+  "/certificates/claude_academy_ai_capabilities_and_limitations_badge.webp": {
+    "width": 1440,
+    "height": 982
+  },
+  "/certificates/claude_academy_ai_fluency_framework_foundations_badge.webp": {
+    "width": 1440,
+    "height": 982
+  },
+  "/certificates/claude_academy_building_effective_human_agent_teams_badge.webp": {
+    "width": 1440,
+    "height": 982
+  },
+  "/certificates/claude_academy_claude_101_badge.webp": {
+    "width": 1440,
+    "height": 982
+  },
+  "/certificates/claude_academy_claude_code_101_badge.webp": {
+    "width": 1440,
+    "height": 982
+  },
+  "/certificates/claude_academy_claude_code_in_action_badge.webp": {
+    "width": 1440,
+    "height": 982
+  },
+  "/certificates/claude_academy_introduction_to_claude_cowork_badge.webp": {
+    "width": 1440,
+    "height": 982
+  },
+  "/certificates/executive_presence.png": {
+    "width": 1920,
+    "height": 701
+  },
+  "/certificates/executive_presence_thumb.jpg": {
+    "width": 1280,
+    "height": 989
+  },
+  "/certificates/google_ai_essentials.jpg": {
+    "width": 1772,
+    "height": 928
+  },
+  "/certificates/google_ai_essentials_thumb.jpg": {
+    "width": 900,
+    "height": 471
+  },
+  "/certificates/google_ai_professional_certificate_thumb.jpg": {
+    "width": 900,
+    "height": 471
+  },
+  "/certificates/google_cloud_generative_ai_leader_thumb.jpg": {
+    "width": 880,
+    "height": 680
+  },
+  "/certificates/google_project_management_certificate_thumb.jpg": {
+    "width": 899,
+    "height": 471
+  },
+  "/certificates/google_prompting_essentials_thumb.jpg": {
+    "width": 900,
+    "height": 471
+  },
+  "/certificates/ios_app_dev.png": {
+    "width": 1920,
+    "height": 701
+  },
+  "/certificates/ios_app_dev_thumb.jpg": {
+    "width": 1287,
+    "height": 994
+  },
+  "/certificates/istqb.jpg": {
+    "width": 1024,
+    "height": 744
+  },
+  "/certificates/javascript_essential.png": {
+    "width": 1920,
+    "height": 701
+  },
+  "/certificates/javascript_essential_thumb.jpg": {
+    "width": 1280,
+    "height": 989
+  },
+  "/certificates/node_js_essential_thumb.jpg": {
+    "width": 1280,
+    "height": 989
+  },
+  "/certificates/pm_foundations.png": {
+    "width": 1920,
+    "height": 701
+  },
+  "/certificates/pm_foundations_thumb.jpg": {
+    "width": 1280,
+    "height": 989
+  },
+  "/certificates/scrum_advanced.png": {
+    "width": 1920,
+    "height": 701
+  },
+  "/certificates/scrum_advanced_ratio_fit.jpg": {
+    "width": 718,
+    "height": 513
+  },
+  "/certificates/scrum_basics_thumb.jpg": {
+    "width": 1280,
+    "height": 989
+  },
+  "/certificates/software_testing_ai.png": {
+    "width": 1920,
+    "height": 701
+  },
+  "/certificates/software_testing_ai_thumb.jpg": {
+    "width": 1280,
+    "height": 989
+  },
+  "/certificates/test_automation_foundations_thumb.jpg": {
+    "width": 1280,
+    "height": 989
+  },
+  "/icon-192.png": {
+    "width": 192,
+    "height": 192
+  },
+  "/icon-512.png": {
+    "width": 512,
+    "height": 512
+  },
+  "/images/adhan-ce-poster.jpg": {
+    "width": 760,
+    "height": 473
+  },
+  "/images/blog/adhan/adhan-assistant-chatbox.png": {
+    "width": 1920,
+    "height": 298
+  },
+  "/images/blog/adhan/architecture.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/io/1.jpg": {
+    "width": 768,
+    "height": 1024
+  },
+  "/io/1.png": {
+    "width": 1024,
+    "height": 657
+  },
+  "/io/2.jpg": {
+    "width": 768,
+    "height": 1024
+  },
+  "/io/2.png": {
+    "width": 819,
+    "height": 685
+  },
+  "/io/3.jpg": {
+    "width": 768,
+    "height": 1024
+  },
+  "/io/3.png": {
+    "width": 612,
+    "height": 1024
+  },
+  "/io/badge_2024.webp": {
+    "width": 192,
+    "height": 192
+  },
+  "/io/badge_2025.webp": {
+    "width": 192,
+    "height": 192
+  },
+  "/io/badge_2026.webp": {
+    "width": 300,
+    "height": 300
+  },
+  "/io/google-2022.jpg": {
+    "width": 793,
+    "height": 1024
+  },
+  "/logos/amazon.png": {
+    "width": 48,
+    "height": 48
+  },
+  "/logos/anthropic.png": {
+    "width": 855,
+    "height": 96
+  },
+  "/logos/cisco.png": {
+    "width": 16,
+    "height": 16
+  },
+  "/logos/claude.png": {
+    "width": 256,
+    "height": 256
+  },
+  "/logos/coursera.png": {
+    "width": 1920,
+    "height": 701
+  },
+  "/logos/cruise.png": {
+    "width": 128,
+    "height": 128
+  },
+  "/logos/google.png": {
+    "width": 128,
+    "height": 128
+  },
+  "/logos/gpm/gpm-course-1-foundations.png": {
+    "width": 124,
+    "height": 123
+  },
+  "/logos/gpm/gpm-course-2-initiation.png": {
+    "width": 123,
+    "height": 123
+  },
+  "/logos/gpm/gpm-course-3-planning.png": {
+    "width": 123,
+    "height": 123
+  },
+  "/logos/gpm/gpm-course-4-execution.png": {
+    "width": 123,
+    "height": 123
+  },
+  "/logos/gpm/gpm-course-5-agile.png": {
+    "width": 123,
+    "height": 123
+  },
+  "/logos/gpm/gpm-course-6-capstone.png": {
+    "width": 123,
+    "height": 141
+  },
+  "/logos/gpm/gpm-course-7-ai-job-search.png": {
+    "width": 123,
+    "height": 123
+  },
+  "/logos/luminous.png": {
+    "width": 128,
+    "height": 128
+  },
+  "/logos/motorola.png": {
+    "width": 64,
+    "height": 64
+  },
+  "/logos/rivian.png": {
+    "width": 128,
+    "height": 128
+  },
+  "/logos/samsara.png": {
+    "width": 32,
+    "height": 32
+  },
+  "/logos/stealth.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/logos/wistron.png": {
+    "width": 16,
+    "height": 16
+  },
+  "/og-image.png": {
+    "width": 1200,
+    "height": 630
+  },
+  "/videos/posters/California_Live_Layoff_Monitoring_Dashboard.jpg": {
+    "width": 960,
+    "height": 540
+  },
+  "/videos/posters/Monthly_Phone_Bill_Split_Autopay.jpg": {
+    "width": 960,
+    "height": 540
+  },
+  "/videos/posters/The_Architecture_of_Automation.jpg": {
+    "width": 960,
+    "height": 540
+  }
+}

@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { DETAIL_IMAGE_QUALITY } from "@/lib/image-quality";
 import { Award } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CredentialLedger } from "@/components/certifications/CredentialLedger";
@@ -70,6 +71,7 @@ export default function CertificationsPage() {
                   alt={`${badge.title} badge`}
                   fill
                   sizes="(max-width: 640px) 56px, (max-width: 768px) 80px, 88px"
+                  quality={DETAIL_IMAGE_QUALITY}
                   className={cn("relative object-contain", badge.shadow)}
                 />
               </div>
