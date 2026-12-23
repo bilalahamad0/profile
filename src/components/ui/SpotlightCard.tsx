@@ -29,10 +29,9 @@ export function SpotlightCard({
   }, []);
 
   const handleMouseEnter = useCallback(() => setIsHovered(true), []);
-  const handleMouseLeave = useCallback(() => {
-    setIsHovered(false);
-    setCoords(null);
-  }, []);
+  // Keep the last pointer position on leave: the glow then fades out where the
+  // pointer left the card instead of vanishing in a single frame.
+  const handleMouseLeave = useCallback(() => setIsHovered(false), []);
 
   return (
     <div
@@ -40,23 +39,29 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={cn(
-        "relative overflow-hidden rounded-2xl border border-line/10 bg-surface-card/80 dark:bg-black/60 backdrop-blur-xl transition-all duration-300",
-        className
-      )}
+      // `glass-card` is the one raised surface (fill, hairline, blur, edge
+      // highlight and shadow — all theme tokens). Callers add radius, padding
+      // and, for cards that link somewhere, `card-hover`; they no longer each
+      // restate their own background and border.
+      className={cn("relative overflow-hidden rounded-2xl glass-card", className)}
       {...props}
     >
       {/* Ambient Spotlight Layer */}
-      {isHovered && coords && (
+      {coords && (
         <div
-          className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-0"
+          className={cn(
+            "pointer-events-none absolute -inset-px z-0 transition-opacity duration-300",
+            isHovered ? "opacity-100" : "opacity-0",
+          )}
           style={{
             background: `radial-gradient(400px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 70%)`,
           }}
           aria-hidden="true"
         />
       )}
-      <div className="relative z-10 w-full h-full">{children}</div>
+      {/* A flex column, so a card's footer can pin itself to the bottom with
+          `mt-auto` and footers line up across a row of unequal cards. */}
+      <div className="relative z-10 flex h-full w-full flex-col">{children}</div>
     </div>
   );
 }

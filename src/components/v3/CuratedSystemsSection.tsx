@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, Activity, Radio, Cpu } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { LazyLoopVideo } from "@/components/media/LazyLoopVideo";
+import { AnimatedSection } from "@/components/experience/AnimatedSection";
 import { projectsData } from "@/data/portfolio";
 
 const FEATURED_SYSTEM_IDS = ["warn", "adhan", "adhan-ce"] as const;
@@ -60,15 +61,15 @@ export function CuratedSystemsSection() {
     >
       <div className="max-w-7xl mx-auto space-y-12">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <AnimatedSection className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
-            <div className="flex items-center gap-2 text-blue-700 dark:text-blue-400 font-mono t-label uppercase">
-              <div className="h-px w-6 bg-blue-500/50" />
+            <div className="flex items-center gap-2 t-eyebrow text-accent-ink">
+              <div className="h-px w-6 bg-accent-ink/50" />
               Applied Engineering
             </div>
             <h2 id="curated-systems-heading" className="t-h2 text-ink">
               Selected Systems &amp;{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 dark:from-blue-400 dark:via-indigo-400 dark:to-violet-400">
+              <span className="accent-em">
                 Frontiers
               </span>
             </h2>
@@ -80,15 +81,15 @@ export function CuratedSystemsSection() {
 
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink/5 border border-line/10 t-small text-ink hover:bg-ink/10 transition-all shrink-0 self-start md:self-auto"
+            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink/5 border border-line/10 t-small text-ink hover:bg-ink/10 hover:border-line/25 active:translate-y-px ui-transition shrink-0 self-start md:self-auto"
           >
             <span>Explore All Projects &amp; Live Demos</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </Link>
-        </div>
+        </AnimatedSection>
 
         {/* 3 Columns Grid with Video Thumbnails */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <AnimatedSection delay={0.08} className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {systems.map(({ project, config }) => {
             const Icon = config.icon;
             const hasVideoThumb = Boolean(project.thumbnail?.endsWith(".mp4"));
@@ -98,18 +99,24 @@ export function CuratedSystemsSection() {
               <SpotlightCard
                 key={project.id}
                 spotlightColor={config.spotlight}
-                className="group relative rounded-3xl border border-line/10 dark:border-line/[0.08] bg-surface-card/90 dark:bg-black/40 flex flex-col justify-between overflow-hidden hover:border-line/20 transition-all duration-300"
+                className="group rounded-3xl card-hover"
               >
                 <div>
-                  {/* Video Thumbnail Preview */}
+                  {/* Video Thumbnail Preview. 16:9 from the card's own width
+                      rather than a fixed 176/192px, so every card crops its
+                      footage identically at every breakpoint. The picture ends
+                      on a hairline: it used to dissolve into the card through
+                      a full-height gradient, which read as depth on the two
+                      dark renders and as grey mud on the light screenshot. It
+                      is also shown at full strength — it was dimmed to 80%
+                      until hovered. */}
                   {hasVideoThumb && project.thumbnail ? (
-                    <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-ink/[0.04]">
+                    <div className="relative aspect-video w-full overflow-hidden border-b border-line/10 bg-ink/[0.04]">
                       <LazyLoopVideo
                         src={project.thumbnail}
                         poster={poster}
-                        className="w-full h-full object-cover object-center opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-[opacity,scale] duration-700"
+                        className="h-full w-full object-cover object-center transition-[scale] duration-700 ease-(--ease-out) motion-safe:group-hover:scale-[1.03]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-surface-card dark:from-[#121214] via-transparent to-transparent pointer-events-none" />
 
                       {/* Category Badge overlay */}
                       <div className="absolute top-3 left-3 z-10">
@@ -128,7 +135,7 @@ export function CuratedSystemsSection() {
                       </div>
                       <Link
                         href={`/projects#${project.id}`}
-                        className="inline-flex items-center gap-1 t-label font-mono text-ink-muted hover:text-ink transition-colors"
+                        className="inline-flex items-center gap-1 t-eyebrow text-ink-muted hover:text-ink ui-transition"
                       >
                         <span>Deep Dive</span>
                         <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -140,7 +147,8 @@ export function CuratedSystemsSection() {
                       <h3 className="t-h3 text-ink">
                         {project.name}
                       </h3>
-                      <p className={`t-caption font-mono ${config.accentText} mt-1.5`}>
+                      {/* Neutral: the card's hue lives in its icon alone. */}
+                      <p className="t-caption font-mono text-ink-muted mt-1.5">
                         {project.tagline}
                       </p>
                     </div>
@@ -151,8 +159,12 @@ export function CuratedSystemsSection() {
                   </div>
                 </div>
 
-                {/* Footer with Tech Stack & Navigation */}
-                <div className="p-7 pt-4 border-t border-line/10 flex items-center justify-between mt-auto">
+                {/* Footer: stack on one row, the link on the next. `mt-auto`
+                    pins it to the bottom of the card, and because the link no
+                    longer shares a row with the tags — where it forced two of
+                    the three cards to wrap them — the three footers are the
+                    same height and their dividers line up. */}
+                <div className="mt-auto flex flex-col gap-4 border-t border-line/10 p-7 pt-5">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.slice(0, 3).map((t) => (
                       <span
@@ -165,16 +177,16 @@ export function CuratedSystemsSection() {
                   </div>
                   <Link
                     href={`/projects#${project.id}`}
-                    className={`t-caption ${config.accentText} hover:underline inline-flex items-center gap-1`}
+                    className="group/link self-start whitespace-nowrap t-small font-medium text-accent-ink inline-flex items-center gap-1.5"
                   >
-                    <span>View System</span>
-                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    <span className="underline-offset-4 group-hover/link:underline">View System</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-(--dur-base) ease-(--ease-out) group-hover/link:translate-x-0.5" aria-hidden="true" />
                   </Link>
                 </div>
               </SpotlightCard>
             );
           })}
-        </div>
+        </AnimatedSection>
       </div>
     </section>
   );

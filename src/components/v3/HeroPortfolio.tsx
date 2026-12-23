@@ -18,13 +18,10 @@ type Specialism = {
   Icon: LucideIcon;
   size: number;
   anchor: string;
-  iconTone: string;
-  labelTone: string;
   labelGap: string;
   drift: { y: number[]; x: number[]; rotate: number[] };
   duration: number;
   delay: number;
-  chipTone: string;
 };
 
 const specialisms: Specialism[] = [
@@ -33,65 +30,50 @@ const specialisms: Specialism[] = [
     Icon: Shield,
     size: 72,
     anchor: "top-[25%] right-[5%]",
-    iconTone: "text-cyan-600/30 dark:text-cyan-400/25",
-    labelTone: "text-cyan-800 dark:text-cyan-300",
     labelGap: "mt-2",
     drift: { y: [0, -25, 0], x: [0, 15, 0], rotate: [0, 8, 0] },
     duration: 12,
     delay: 2,
-    chipTone: "text-cyan-700 dark:text-cyan-400",
   },
   {
     label: "Firmware",
     Icon: Cpu,
     size: 64,
     anchor: "bottom-[20%] right-[3%]",
-    iconTone: "text-violet-600/30 dark:text-violet-400/25",
-    labelTone: "text-violet-800 dark:text-violet-300",
     labelGap: "mt-1",
     drift: { y: [0, 25, 0], x: [0, -15, 0], rotate: [0, -5, 0] },
     duration: 15,
     delay: 2,
-    chipTone: "text-violet-700 dark:text-violet-400",
   },
   {
     label: "Automotive",
     Icon: Car,
     size: 72,
     anchor: "top-[8%] right-[10%]",
-    iconTone: "text-amber-600/30 dark:text-amber-400/25",
-    labelTone: "text-amber-800 dark:text-amber-300",
     labelGap: "mt-2",
     drift: { y: [0, -30, 0], x: [0, 20, 0], rotate: [0, -10, 0] },
     duration: 14,
     delay: 0,
-    chipTone: "text-amber-700 dark:text-amber-400",
   },
   {
     label: "IoT Systems",
     Icon: Network,
     size: 64,
     anchor: "bottom-[5%] right-[22%]",
-    iconTone: "text-emerald-600/30 dark:text-emerald-400/25",
-    labelTone: "text-emerald-800 dark:text-emerald-300",
     labelGap: "mt-1",
     drift: { y: [0, -25, 0], x: [0, -10, 0], rotate: [0, 5, 0] },
     duration: 16,
     delay: 1,
-    chipTone: "text-emerald-700 dark:text-emerald-400",
   },
   {
     label: "Quality",
     Icon: CheckSquare,
     size: 64,
     anchor: "bottom-[2%] right-[8%]",
-    iconTone: "text-blue-600/30 dark:text-blue-400/25",
-    labelTone: "text-blue-800 dark:text-blue-300",
     labelGap: "mt-2",
     drift: { y: [0, -20, 0], x: [0, 10, 0], rotate: [0, -12, 0] },
     duration: 13,
     delay: 1,
-    chipTone: "text-blue-700 dark:text-blue-400",
   },
 ];
 
@@ -106,9 +88,8 @@ function HeroBackground() {
       className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0"
       aria-hidden="true"
     >
-      <div className="absolute top-[-20%] left-[-15%] w-[70%] h-[70%] rounded-[100%] bg-violet-600/15 blur-[180px] opacity-40 dark:opacity-100" />
-      <div className="absolute bottom-[-20%] right-[-15%] w-[60%] h-[60%] rounded-[100%] bg-blue-600/15 blur-[150px] opacity-40 dark:opacity-100" />
-      <div className="absolute top-[40%] left-[40%] w-[40%] h-[40%] rounded-[100%] bg-cyan-600/10 blur-[120px] opacity-50 dark:opacity-100" />
+      <div className="absolute top-[-20%] left-[-15%] w-[70%] h-[70%] rounded-[100%] bg-violet-600/10 blur-[180px] opacity-40 dark:opacity-100" />
+      <div className="absolute bottom-[-20%] right-[-15%] w-[60%] h-[60%] rounded-[100%] bg-blue-600/10 blur-[150px] opacity-40 dark:opacity-100" />
 
       {/* Tactical grid */}
       <svg
@@ -125,7 +106,8 @@ function HeroBackground() {
         <rect width="100%" height="100%" fill="url(#heroGrid)" />
       </svg>
 
-      {/* Floating domain icons in background */}
+      {/* Floating domain marks. Ornament, so one quiet ink at a hairline stroke
+          — they were five different hues competing with the headline. */}
       <div className="absolute inset-0 hidden xl:block opacity-60 pointer-events-none">
         {specialisms.map((s) => (
           <motion.div
@@ -136,10 +118,10 @@ function HeroBackground() {
                 ? NO_MOTION
                 : { duration: s.duration, repeat: Infinity, ease: "easeInOut", delay: s.delay }
             }
-            className={`absolute ${s.anchor} ${s.iconTone}`}
+            className={`absolute ${s.anchor} text-ink/[0.14]`}
           >
-            <s.Icon size={s.size} aria-hidden="true" />
-            <span className={`block t-label ${s.labelGap} font-mono opacity-80 uppercase tracking-[0.2em] ${s.labelTone}`}>
+            <s.Icon size={s.size} strokeWidth={1.25} aria-hidden="true" />
+            <span className={`block t-eyebrow ${s.labelGap} text-ink-muted/70`}>
               {s.label}
             </span>
           </motion.div>
@@ -157,8 +139,8 @@ function SpecialismChips() {
           key={s.label}
           className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-card/80 dark:bg-black/60 backdrop-blur-xl border border-line/12 dark:border-line/[0.08]"
         >
-          <s.Icon className={`w-3.5 h-3.5 ${s.chipTone}`} aria-hidden="true" />
-          <span className="t-label font-mono uppercase text-ink-muted">{s.label}</span>
+          <s.Icon className="w-3.5 h-3.5 text-ink-muted" aria-hidden="true" />
+          <span className="t-eyebrow text-ink-muted">{s.label}</span>
         </li>
       ))}
     </ul>
@@ -206,14 +188,17 @@ function CoreSpecCards() {
           <SpotlightCard
             key={card.label}
             spotlightColor={card.spotlight}
-            className="group h-full rounded-2xl border-line/10 hover:border-line/20 bg-surface-card/90 dark:bg-black/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+            className="h-full rounded-2xl bg-surface-card/90 dark:bg-black/40 card-hover"
           >
-            <div className="p-4 sm:p-5 flex flex-col justify-between h-full gap-3">
-              <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-line/10 group-hover:border-line/20 bg-ink/[0.04] dark:bg-ink/[0.03] group-hover:bg-ink/[0.06] transition-all">
-                <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${card.iconColor} shrink-0`} aria-hidden="true" />
-                <p className="t-small font-bold text-ink leading-tight">{card.label}</p>
+            {/* Icon, title, one line. The title used to sit in its own bordered
+                pill inside the card — a box in a box, twice the edges for the
+                same information. */}
+            <div className="flex h-full flex-col gap-3 p-4 sm:p-5">
+              <Icon className={`h-5 w-5 ${card.iconColor} shrink-0`} aria-hidden="true" />
+              <div>
+                <p className="t-small font-semibold text-ink">{card.label}</p>
+                <p className="t-caption text-ink-muted mt-1">{card.sub}</p>
               </div>
-              <p className="t-caption text-ink-muted px-0.5 leading-snug">{card.sub}</p>
             </div>
           </SpotlightCard>
         );
@@ -251,7 +236,7 @@ export function HeroPortfolio() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/25 t-label font-mono uppercase text-violet-700 dark:text-violet-300"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-ink/10 border border-accent-ink/25 t-eyebrow text-accent-ink"
           >
             <Terminal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Systems Validation Architect · Sunnyvale, CA</span>
@@ -262,9 +247,9 @@ export function HeroPortfolio() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.1 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ink/[0.04] border border-line/10 t-label font-mono uppercase text-ink-muted"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ink/[0.04] border border-line/10 t-eyebrow text-ink-muted"
           >
-            <Shield className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" aria-hidden="true" />
+            <Shield className="w-3.5 h-3.5 text-accent-ink shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Safety-Critical &amp; Autonomous Systems</span>
             <span className="sm:hidden">Safety-Critical Systems</span>
           </motion.div>
@@ -280,7 +265,7 @@ export function HeroPortfolio() {
           >
             Architecting Systems <br />
             at the Edge of{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-cyan-600 to-blue-600 dark:from-violet-400 dark:via-cyan-400 dark:to-blue-400">
+            <span className="accent-em">
               Embedded Systems, Firmware &amp; Safety.
             </span>
           </motion.h1>
@@ -290,7 +275,7 @@ export function HeroPortfolio() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <p className="t-lead text-body font-light max-w-3xl leading-relaxed">
+            <p className="t-lead text-body max-w-2xl">
               For over 18 years, I have architected the validation systems, simulation harnesses, and release foundations that allow mission-critical firmware, autonomous compute, and edge IoT devices to operate reliably in the physical world.
             </p>
           </motion.div>
@@ -317,7 +302,7 @@ export function HeroPortfolio() {
         >
           <a
             href="#curated-systems"
-            className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-ink text-surface font-semibold t-small hover:bg-ink/85 dark:hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_30px_rgba(255,255,255,0.25)] hover:scale-105 active:scale-95"
+            className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-ink text-surface font-semibold t-small hover:bg-ink/85 dark:hover:bg-zinc-200 active:translate-y-px ui-transition shadow-(--shadow-raised)"
           >
             <span>Explore Selected Systems</span>
             <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" aria-hidden="true" />
@@ -325,15 +310,15 @@ export function HeroPortfolio() {
 
           <Link
             href="/blog"
-            className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-line/15 bg-ink/5 text-ink font-semibold t-small hover:bg-ink/10 transition-all hover:scale-105 active:scale-95"
+            className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-line/15 bg-ink/5 text-ink font-semibold t-small hover:bg-ink/10 hover:border-line/25 active:translate-y-px ui-transition"
           >
-            <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+            <BookOpen className="w-4 h-4 text-accent-ink" aria-hidden="true" />
             <span>Read Lab Notes</span>
           </Link>
 
           <Link
             href="/contact"
-            className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-line/15 bg-ink/5 text-ink font-semibold t-small hover:bg-ink/10 transition-all hover:scale-105 active:scale-95"
+            className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-line/15 bg-ink/5 text-ink font-semibold t-small hover:bg-ink/10 hover:border-line/25 active:translate-y-px ui-transition"
           >
             <span>Get in Touch</span>
             <ChevronRight className="w-4 h-4 text-ink-muted group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
@@ -341,7 +326,7 @@ export function HeroPortfolio() {
 
           <Link
             href="/experience"
-            className="group inline-flex items-center gap-1.5 t-small font-mono text-ink-muted hover:text-ink transition-colors ml-1"
+            className="group inline-flex items-center gap-1.5 t-small text-ink-muted hover:text-ink ui-transition ml-1"
           >
             <span>View Career Roadmap</span>
             <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
@@ -355,11 +340,13 @@ export function HeroPortfolio() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="pt-8 border-t border-line/10 dark:border-line/[0.05] w-full"
         >
-          <p className="t-label font-bold uppercase tracking-[0.2em] text-ink-muted mb-6 relative inline-block">
+          <p className="t-eyebrow text-ink-muted mb-6 relative inline-block">
             Engineering experience across industry leaders
-            <span className="absolute -bottom-2 left-0 w-8 h-px bg-violet-500/50" />
+            <span className="absolute -bottom-2 left-0 w-8 h-px bg-accent-ink/50" />
           </p>
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
+          {/* gap-x-7 on phones: six 28px marks fit one row at 375px instead of
+              orphaning the sixth onto a second line. */}
+          <div className="flex flex-wrap items-center gap-x-7 sm:gap-x-10 gap-y-6">
             {logos.map((logo) => (
               <Image
                 key={logo.name}
