@@ -8,7 +8,7 @@ export const experienceData = [
     role: "System Architect &\nTechnical QA Lead",
     company: "Stealth Mode",
     location: "Remote / Sunnyvale, CA",
-    duration: "Sep 2025 - Oct 2026",
+    duration: "Sep 2025 - Nov 2026",
     desc: "Led architecture and validation for a sensor-integration developer IDE, from a LiDAR/Radar bring-up platform through to a Unified Sensor Test Platform.",
     highlights: [
       "Built a LiDAR/Radar bring-up platform in Python with Docker/QEMU SIL (virtual-ECU) environments and a pre-validated ARM/ESP32 compatibility layer, cutting bring-up cycles by 70%.",
@@ -390,7 +390,7 @@ export const projectsData = [
   },
   {
     id: "adhan-ce",
-    name: "Adhan Caster — Cross-Browser Extension",
+    name: "Adhan Focus — Cross-Browser Extension",
     tagline: "Auto-pauses media in every tab at Adhan time",
     description: "A Manifest V3 browser extension that auto-pauses every playing video and audio across all open tabs at Adhan time, with a live countdown to the next prayer. One codebase live on the Chrome Web Store, Firefox Add-ons, Edge Add-ons, and Opera Add-ons — built in one day with Claude Code.",
     category: "AI-Powered" as ProjectCategory,
@@ -450,7 +450,7 @@ export const projectsData = [
     previewType: "image" as const,
     previewSrc: "/images/adhan-ce-demo.mp4",
     thumbnail: "/images/adhan-ce-demo.mp4",
-    thumbnailAlt: "Adhan Caster — in-page countdown, cross-tab media pause, and full-screen prayer-focus flow",
+    thumbnailAlt: "Adhan Focus — in-page countdown, cross-tab media pause, and full-screen prayer-focus flow",
     thumbnailType: "screenshot" as const,
   },
   {
