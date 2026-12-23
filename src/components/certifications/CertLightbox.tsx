@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ExternalLink, X } from "lucide-react";
 import { trackEvent } from "@/components/analytics/google-analytics";
 import type { GalleryCertificate } from "@/app/certifications/data";
+import { IssuerMark } from "./IssuerMark";
 
 /** Full-size certificate inspector — the page's original lightbox modal,
  *  now reachable from every single-cert row via "View full size". */
@@ -127,9 +128,9 @@ export function CertLightbox({
 
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
-                  {/* Same tile, same two cases as the row body: a wide wordmark
-                      is sized by the tile's width and inverted for the dark
-                      plate; a square mark keeps its 30px box. */}
+                  {/* Same tile as the row body; IssuerMark draws the mark itself.
+                      A wide wordmark is sized by the tile's width, anything
+                      else keeps the square tile. */}
                   <div
                     className={
                       cert.logoWordmark
@@ -137,11 +138,7 @@ export function CertLightbox({
                         : "flex h-10 w-10 items-center justify-center rounded-xl border border-line/10 bg-ink/5 p-2"
                     }
                   >
-                    {cert.logoWordmark ? (
-                      <Image src={cert.logo} alt={cert.issuer} width={64} height={8} className="h-auto w-16 object-contain dark:invert" />
-                    ) : (
-                      <Image src={cert.logo} alt={cert.issuer} width={30} height={30} sizes="30px" className="object-contain" />
-                    )}
+                    <IssuerMark cert={cert} box={30} />
                   </div>
                   <div>
                     <p className="t-caption font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400">{cert.issuer}</p>

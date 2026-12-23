@@ -63,6 +63,7 @@ small **UX decisions** — not infrastructure.
 - ✅ **Audit tooling** — `scripts/optimize-images.py` (per-file focus / tonal range / noise metrics, photo-vs-graphic classification, verified enhancement with `_originals/` backups) and `scripts/audit-rendered-images.mjs` (Playwright: every painted `<img>` × 8 viewport/DPR profiles → upscaled / stretched / unreserved / under-fetched).
 - ✅ **Photos** — of 9 photographs only 2 measured soft: `awards/award_stage.jpg` (deconvolution) and `certificates/istqb.jpg` (deconvolution + tonal balance). 0% halo pixels, SSIM ≥ 0.97. The other 7 were already sharp and are untouched.
 - ✅ **Delivery** — `DETAIL_IMAGE_QUALITY` (90) for photos / certificates / badges, corrected `sizes` (cover-cropped thumbnails, 3x phones), blog MDX figures and the awards lightbox moved onto `next/image`, hero logo ratios fixed. Rendered audit: under-fetched 19 → 0, unreserved 2 → 0, raw `<img>` 2 → 0, zero layout-box changes across 2,128 placements.
+- ✅ **Issuer marks** — `logos/linkedin.png` and `logos/istqb.png` were 1920×701 browser screenshots painting as a 24×9px smear on 11 certificate rows. LinkedIn Learning now draws the site's lucide LinkedIn glyph (`issuerGlyph`), ISTQB® uses its own CTFL badge; both screenshot files are deleted and a unit test checks every logo file is actually logo-shaped.
 - ⬜ **Needs source files** (cannot be fixed in code — see "needs owner content" below).
 
 ---
@@ -74,7 +75,6 @@ small **UX decisions** — not infrastructure.
 ## ⬜ Outstanding — needs owner content or a decision
 
 - ⬜ **Image sources too small or wrong** (from the 2026-12 rendered-image audit; `node scripts/audit-rendered-images.mjs` lists them):
-  - `logos/linkedin.png` and `logos/istqb.png` are 1920×701 **browser screenshots**, not logos — they paint as a 24×9px smear on 11 certificate rows. Need real square marks (SVG ideal).
   - `logos/cisco.png` (16px), `samsara.png` (32px), `amazon.png` (48px), `motorola.png` (64px) — need SVG or ≥128px.
   - Coursera certificates `google_ai_professional_certificate_thumb`, `google_prompting_essentials_thumb`, `google_project_management_certificate_thumb` (900×471) and `google_cloud_generative_ai_leader_thumb` (880×680) — re-export at ≥1600px wide.
   - `certificates/scrum_advanced_ratio_fit.jpg` (718×513 → ≥1000px), `awards/award_stage.jpg` (1024px → ≥1408px for 2x tablets), `images/blog/adhan/architecture.png` (1024px → ≥1792px).
