@@ -35,7 +35,7 @@
     "three": "^0.185.1"
   },
   "overrides": {
-    "axios": "^1.15.0",
+    "axios": "^1.21.0",
     "follow-redirects": "^1.16.2",
     "form-data": "^4.0.4",
     "esbuild": "^0.25.0",
