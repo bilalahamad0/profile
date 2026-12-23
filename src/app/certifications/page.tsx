@@ -35,7 +35,7 @@ export default function CertificationsPage() {
           </div>
 
           <h1 className="t-h1 text-ink">
-            Knowledge <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 dark:from-blue-400 dark:via-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">Album.</span>
+            Knowledge <span className="accent-em">Album.</span>
           </h1>
 
           <p className="t-lead max-w-2xl text-ink-muted">

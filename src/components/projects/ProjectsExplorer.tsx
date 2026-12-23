@@ -43,7 +43,7 @@ function AIContributionBar({ pct, color }: { pct: number; color: string }) {
           is 10%; dark keeps the original 5% (ink === white there). */}
       <div className="h-1.5 w-full rounded-full bg-ink/10 dark:bg-ink/5">
         <div
-          className={`h-full rounded-full transition-all duration-1000 ease-out ${colorMap[color] ?? "bg-blue-500"}`}
+          className={`h-full rounded-full transition-[width] duration-1000 ease-out ${colorMap[color] ?? "bg-blue-500"}`}
           style={{ width: `${width}%` }}
         />
       </div>
@@ -237,19 +237,17 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
         <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none opacity-50 dark:opacity-100" aria-hidden="true" />
         <div className="max-w-7xl mx-auto relative">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6">
-              <Github className="w-4 h-4 text-blue-700 dark:text-blue-400" aria-hidden="true" />
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-blue-700 dark:text-blue-300">Open Source</span>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-ink/10 border border-accent-ink/25 mb-6">
+              <Github className="w-4 h-4 text-accent-ink" aria-hidden="true" />
+              <span className="t-eyebrow text-accent-ink">Open Source</span>
             </div>
             <h1 className="t-h1 mb-6">
               Featured{" "}
-              {/* Gradient TEXT — the stops are the type colour, so light gets its
-                  own 600 ramp; dark keeps the original 400s verbatim. */}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-violet-600 dark:from-blue-400 dark:to-violet-400">
+              <span className="accent-em">
                 Projects
               </span>
             </h1>
-            <p className="t-lead text-ink-muted font-light max-w-2xl">
+            <p className="t-lead text-ink-muted max-w-2xl">
               Production-grade systems built at the intersection of automation, data engineering, and
               AI-native development.
             </p>
@@ -270,16 +268,12 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
             ].map(({ label, value }) => (
               <div
                 key={label}
-                className="group relative p-4 sm:p-5 rounded-2xl bg-surface-card dark:bg-ink/[0.03] border border-line/10 dark:border-line/[0.08] hover:border-blue-500/40 dark:hover:border-blue-500/40 hover:bg-ink/[0.05] dark:hover:bg-ink/[0.06] hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:shadow-blue-500/10 dark:hover:shadow-[0_12px_28px_-6px_rgba(59,130,246,0.18)] motion-reduce:hover:transform-none transition-all duration-300 ease-out cursor-default overflow-hidden"
+                className="relative p-4 sm:p-5 rounded-2xl glass-card"
               >
-                <div
-                  className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl"
-                  aria-hidden="true"
-                />
-                <span className="relative z-10 block t-h2 text-ink group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors duration-300 mb-1">
+                <span className="relative z-10 block t-h2 tabular-nums text-ink mb-1">
                   {value}
                 </span>
-                <span className="relative z-10 block t-label font-bold text-ink-muted group-hover:text-ink transition-colors duration-300 uppercase tracking-widest">
+                <span className="relative z-10 block t-eyebrow text-ink-muted">
                   {label}
                 </span>
               </div>
@@ -311,7 +305,7 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
               key={cat}
               onClick={() => setActive(cat)}
               aria-pressed={active === cat}
-              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+              className={`px-4 py-1.5 rounded-full t-eyebrow ui-transition ${
                 active === cat
                   ? "bg-ink text-surface"
                   : "bg-ink/5 text-ink-muted hover:bg-ink/10 hover:text-ink"
@@ -349,7 +343,7 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.97 }}
                     transition={{ duration: 0.25 }}
-                    className={`relative rounded-3xl border border-line/10 dark:border-line/5 bg-surface-card dark:bg-ink/[0.02] overflow-hidden group transition-all duration-500 scroll-mt-32 ${accentBorder[project.accent]}`}
+                    className={`relative rounded-3xl border border-line/10 dark:border-line/5 bg-surface-card dark:bg-ink/[0.02] overflow-hidden group ui-transition scroll-mt-32 ${accentBorder[project.accent]}`}
                   >
                     {/* Gradient bg */}
                     <div
@@ -416,7 +410,7 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
                                         it sits on (over video, not the page ground),
                                         so both stay as-is in either theme. */}
                                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                       <div className="px-6 py-3 rounded-full bg-blue-500/80 backdrop-blur-md border border-white/20 font-black uppercase tracking-widest text-white shadow-xl flex items-center gap-2 group-hover/vid:scale-105 group-hover/vid:bg-blue-500 transition-all">
+                                       <div className="px-6 py-3 rounded-full bg-blue-500/80 backdrop-blur-md border border-white/20 font-black uppercase tracking-widest text-white shadow-xl flex items-center gap-2 motion-safe:group-hover/vid:scale-105 group-hover/vid:bg-blue-500 ui-transition">
                                          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                                          Play Full Video
                                        </div>
@@ -586,7 +580,7 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
                               href={sub.href}
                               target="_blank"
                               rel="noreferrer"
-                              className="group/sub flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 rounded-2xl border border-line/10 dark:border-line/5 bg-ink/[0.03] px-4 py-3 hover:border-blue-500/30 hover:bg-ink/[0.06] transition-all"
+                              className="group/sub flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 rounded-2xl border border-line/10 dark:border-line/5 bg-ink/[0.03] px-4 py-3 hover:border-blue-500/30 hover:bg-ink/[0.06] ui-transition"
                             >
                               <span className="min-w-0">
                                 <span className="flex items-center gap-1.5 text-sm font-bold text-ink">
@@ -619,7 +613,7 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
                                   target="_blank"
                                   rel="noreferrer"
                                   title={`${listing.name} — ${listing.tagline}`}
-                                  className="group/app flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 rounded-2xl border border-line/10 dark:border-line/5 bg-ink/[0.03] px-4 py-3 hover:border-blue-500/30 hover:bg-ink/[0.06] transition-all"
+                                  className="group/app flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 rounded-2xl border border-line/10 dark:border-line/5 bg-ink/[0.03] px-4 py-3 hover:border-blue-500/30 hover:bg-ink/[0.06] ui-transition"
                                 >
                                   <span className="min-w-0">
                                     <span className="flex items-center gap-1.5 text-sm font-bold text-ink">
@@ -657,7 +651,7 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
                                     target="_blank"
                                     rel="noreferrer"
                                     title={`${listing.listingName} — v${listing.version} on ${listing.store}`}
-                                    className="group/store flex items-center gap-2 rounded-2xl border border-line/10 dark:border-line/5 bg-ink/[0.03] px-3 py-2 hover:border-emerald-500/30 hover:bg-ink/[0.06] transition-all"
+                                    className="group/store flex items-center gap-2 rounded-2xl border border-line/10 dark:border-line/5 bg-ink/[0.03] px-3 py-2 hover:border-emerald-500/30 hover:bg-ink/[0.06] ui-transition"
                                   >
                                     <span className="min-w-0 flex-1 truncate t-small font-semibold text-ink underline-offset-2 group-hover/store:underline">
                                       {listing.store}

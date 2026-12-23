@@ -65,7 +65,7 @@ export default function ContactPage() {
             transition={{ duration: 0.5 }}
             className="t-h1"
           >
-            Get in <span className="text-blue-700 dark:text-blue-500">Touch</span>
+            Get in <span className="accent-em">Touch</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

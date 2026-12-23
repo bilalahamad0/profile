@@ -80,13 +80,13 @@ export function GoogleDevCarousel() {
             href={item.href}
             target="_blank"
             rel="noreferrer"
-            className="relative w-40 h-52 min-w-[10rem] flex-shrink-0 rounded-xl border-2 border-line/10 dark:border-zinc-800 bg-ink/5 dark:bg-zinc-900 snap-center group shadow-lg overflow-hidden"
+            className="relative w-40 h-52 min-w-[10rem] flex-shrink-0 rounded-xl border border-line/10 bg-ink/5 dark:bg-zinc-900 snap-center group shadow-(--shadow-raised) overflow-hidden"
           >
             <Image
               src={item.img}
               alt={`Google I/O ${item.yr}`}
               fill
-              className="object-cover group-hover:scale-105 transition-transform"
+              className="object-cover transition-[scale] duration-700 ease-(--ease-out) motion-safe:group-hover:scale-[1.03]"
               sizes="160px"
               quality={DETAIL_IMAGE_QUALITY}
             />
