@@ -1,0 +1,104 @@
+{
+  "public/awards/award_stage.jpg": {
+    "original_sha256": "3e1f7f717c58617fe1e7ad204d190bd65d1899523f876740e45a7ce6f86e0b17",
+    "enhanced_sha256": "f023f1314c0cc612a29c6a3f13182eed951e3eae478746617dd48c34893433c9",
+    "original_bytes": 93807,
+    "enhanced_bytes": 218922,
+    "reasons": [
+      "soft: edge spread 0.63px \u2265 0.55"
+    ],
+    "before": {
+      "edge_sigma": 0.626,
+      "tone": [
+        2.2,
+        98.7
+      ],
+      "noise": 0.45,
+      "jpeg_quality": 74
+    },
+    "after": {
+      "edge_sigma": 0.562,
+      "tone": [
+        2.2,
+        98.6
+      ],
+      "noise": 0.39,
+      "jpeg_quality": 95
+    },
+    "pipeline": {
+      "strength": 1.0,
+      "denoise_h": 2.0,
+      "sharpen": {
+        "method": "richardson-lucy",
+        "psf_sigma": 0.534,
+        "iterations": 8
+      },
+      "edge_sigma_after": 0.563,
+      "gradient_gain": 1.092,
+      "noise_after": 0.49,
+      "ssim": 0.9792,
+      "halo_pixels_pct": 0.0,
+      "halo_max_excess_L": 0.35,
+      "new_clipping_pct": -0.08,
+      "failures": []
+    }
+  },
+  "public/certificates/istqb.jpg": {
+    "original_sha256": "ac392f6faa03aa0d0143483cb49aabfb326c03186e4d30f6e2d860f06f1a1c9a",
+    "enhanced_sha256": "24642265c541b0457a58bfaa3b50e038712a0742a54d7a94c511d13fab5db1f0",
+    "original_bytes": 64547,
+    "enhanced_bytes": 174851,
+    "reasons": [
+      "soft: edge spread 0.79px \u2265 0.55",
+      "low contrast: L* span 75 < 88"
+    ],
+    "before": {
+      "edge_sigma": 0.788,
+      "tone": [
+        9.3,
+        84.7
+      ],
+      "noise": 0.18,
+      "jpeg_quality": 74
+    },
+    "after": {
+      "edge_sigma": 0.699,
+      "tone": [
+        4.3,
+        92.4
+      ],
+      "noise": 0.19,
+      "jpeg_quality": 95
+    },
+    "pipeline": {
+      "strength": 1.0,
+      "denoise_h": 2.0,
+      "tone": {
+        "gain": 1.154,
+        "clahe_blend": 0.15
+      },
+      "sharpen": {
+        "method": "richardson-lucy",
+        "psf_sigma": 0.767,
+        "iterations": 10
+      },
+      "edge_sigma_after": 0.698,
+      "gradient_gain": 1.324,
+      "noise_after": 0.18,
+      "ssim": 0.9709,
+      "halo_pixels_pct": 0.0,
+      "halo_max_excess_L": 0.68,
+      "new_clipping_pct": 0.002,
+      "failures": []
+    }
+  },
+  "public/logos/luminous.png": {
+    "original_sha256": "6114495ee2dab296f6294710688ce740242fc6d0abac636d96182f14ae79ad03",
+    "enhanced_sha256": "8b3183353e298e113d7ec46ebd32dac451844947b73697c061f9f4acb27a14d9",
+    "original_bytes": 1909,
+    "enhanced_bytes": 3021,
+    "reasons": [
+      "JPEG data in a .png file \u2014 re-encoded losslessly as a real PNG"
+    ]
+  }
+}

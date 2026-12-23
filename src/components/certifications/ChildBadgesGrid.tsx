@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { DETAIL_IMAGE_QUALITY } from "@/lib/image-quality";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -78,6 +79,7 @@ export const ChildBadgesGrid = ({ spec }: { spec: SpecializationData }) => {
                 alt={`${child.title} verified badge`}
                 fill
                 sizes="(max-width: 768px) 76px, 112px"
+                quality={DETAIL_IMAGE_QUALITY}
                 className={cn(
                   "object-contain",
                   !badge.image.includes("/google-skills/") && "drop-shadow-[0_4px_16px_rgba(16,185,129,0.25)]",
@@ -422,6 +424,7 @@ export const CourseBadgesGrid = ({ path }: { path: LearningPathData }) => {
                     alt=""
                     fill
                     sizes="(max-width: 768px) 76px, 112px"
+                    quality={DETAIL_IMAGE_QUALITY}
                     className="object-contain p-1"
                   />
                 </span>

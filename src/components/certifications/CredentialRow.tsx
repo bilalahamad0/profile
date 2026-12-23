@@ -209,7 +209,9 @@ export function CredentialRow({
             src={credential.image}
             alt=""
             fill
-            sizes="64px"
+            // object-cover on a landscape certificate fits by height, so the
+            // bitmap is drawn ~1.3x wider than the 48/64px square it fills.
+            sizes="(min-width: 768px) 84px, 64px"
             className={credential.id === "g-2" ? "bg-white object-contain" : "object-cover"}
           />
         </span>

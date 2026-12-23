@@ -1,0 +1,6 @@
+# Python dependencies for scripts/optimize-images.py
+numpy>=2.0
+Pillow>=11.0
+opencv-python-headless>=4.10
+scikit-image>=0.25
+scipy>=1.14

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { DETAIL_IMAGE_QUALITY } from "@/lib/image-quality";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -49,7 +50,13 @@ export const SpecializationBody = ({ spec }: { spec: SpecializationData }) => {
             alt={`${spec.titleLines[0]} certificate preview`}
             fill
             className="object-cover transition-transform duration-700 group-hover/thumb:scale-105"
-            sizes="(max-width: 768px) 100vw, 32rem"
+            // The slot is 1.4:1 but a Coursera certificate is 1.91:1, so
+            // object-cover fits it by HEIGHT and the bitmap is drawn ~1.36x
+            // wider than the slot (559px slot -> 762px image on desktop).
+            // `sizes` has to describe the drawn image, not the box: the old
+            // "32rem" made a 1x desktop fetch a 640px file and stretch it.
+            sizes="(max-width: 768px) 110vw, 768px"
+            quality={DETAIL_IMAGE_QUALITY}
           />
           {/* Hover overlay — the scrim, not the theme, is the background for
               this label: certificates are near-white, so 40% black left the
@@ -73,6 +80,7 @@ export const SpecializationBody = ({ spec }: { spec: SpecializationData }) => {
               alt="Google"
               width={24}
               height={24}
+              sizes="24px"
               className="object-contain"
             />
           </div>
@@ -145,6 +153,7 @@ export const SpecializationBody = ({ spec }: { spec: SpecializationData }) => {
               alt={`${spec.titleLines[0]} verified parent badge`}
               fill
               sizes="128px"
+              quality={DETAIL_IMAGE_QUALITY}
               className={cn("relative object-contain", spec.badgeShadow)}
             />
           </button>

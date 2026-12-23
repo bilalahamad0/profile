@@ -61,3 +61,7 @@ prod-verify-*.png
 
 # local master art — not a served asset (public/ holds the built logos/favicons)
 bilal-logo-master.png
+
+# Python bytecode from scripts/optimize-images.py
+__pycache__/
+*.pyc

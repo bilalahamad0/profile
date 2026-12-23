@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
+import { DETAIL_IMAGE_QUALITY } from "@/lib/image-quality";
 import Link from "next/link";
 import { Linkedin, Clock, ArrowRight, Filter, FileText, Tag } from "lucide-react";
 import { LazyLoopVideo } from "@/components/media/LazyLoopVideo";
@@ -145,6 +146,7 @@ export function BlogGrid({ mdxPosts, linkedInPosts }: BlogGridProps) {
                             fill
                             className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                             sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                            quality={DETAIL_IMAGE_QUALITY}
                             loading="lazy"
                           />
                         )}

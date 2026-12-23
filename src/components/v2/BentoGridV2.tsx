@@ -797,7 +797,7 @@ export function BentoGridV2({ showOnlyResume = false }: { showOnlyResume?: boole
                             </a>
                           ))}
                           <a href="https://developers.google.com/profile/badges/events/io/2022/attendee" target="_blank" rel="noreferrer" className="relative w-40 h-52 min-w-[10rem] flex-shrink-0 rounded-xl border-2 border-line/10 dark:border-zinc-800 bg-ink/5 dark:bg-zinc-900 snap-center group shadow-lg overflow-hidden">
-                            <img src="/io/google-2022.png" alt="I/O 2022" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                            <img src="/io/google-2022.jpg" alt="I/O 2022" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent pointer-events-none" />
                             <div className="absolute top-2 left-3 px-1.5 py-0.5 rounded-md bg-black/80 t-label font-black text-white uppercase tracking-widest shadow-sm">
                               2022

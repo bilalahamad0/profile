@@ -543,7 +543,7 @@ export const SPECIALIZATIONS: SpecializationData[] = [
     description:
       "Google's flagship 5-course specialization on practical AI literacy — a linear progression from AI fundamentals through productivity, prompting, responsible use, and staying current, each course backed by its own verified credential.",
     totalCourses: 5,
-    image: "/certificates/google_ai_essentials_thumb.jpg",
+    image: "/certificates/google_ai_essentials.jpg",
     gradient: "from-blue-600/25 via-indigo-500/15 to-purple-600/25",
     badgeHalo: "bg-amber-400/30",
     badgeShadow: "drop-shadow-[0_8px_30px_rgba(251,191,36,0.55)]",

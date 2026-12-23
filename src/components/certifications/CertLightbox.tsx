@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import { DETAIL_IMAGE_QUALITY } from "@/lib/image-quality";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ExternalLink, X } from "lucide-react";
@@ -102,8 +103,14 @@ export function CertLightbox({
                   src={cert.image}
                   alt={cert.title}
                   fill
+                  // No `sizes`: the viewer is for reading the certificate, so
+                  // it takes the largest candidate the screen can use (Next
+                  // assumes 100vw). `priority` is deprecated in Next 16, and a
+                  // <head> preload is meaningless for an image that only
+                  // mounts on click — eager loading is the part that matters.
+                  quality={DETAIL_IMAGE_QUALITY}
+                  loading="eager"
                   className="object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
-                  priority
                 />
               </div>
             </div>
@@ -133,7 +140,7 @@ export function CertLightbox({
                     {cert.logoWordmark ? (
                       <Image src={cert.logo} alt={cert.issuer} width={64} height={8} className="h-auto w-16 object-contain dark:invert" />
                     ) : (
-                      <Image src={cert.logo} alt={cert.issuer} width={30} height={30} className="object-contain" />
+                      <Image src={cert.logo} alt={cert.issuer} width={30} height={30} sizes="30px" className="object-contain" />
                     )}
                   </div>
                   <div>

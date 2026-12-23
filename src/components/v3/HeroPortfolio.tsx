@@ -222,13 +222,18 @@ function CoreSpecCards() {
   );
 }
 
+// `w`/`h` are the aspect ratio the browser reserves before a logo loads. All
+// six files are square, and the row draws them `h-7 w-auto` — 28×28. They were
+// declared as wide wordmarks (80×28, 72×28, 88×28), so each placeholder was
+// reserved 2.5–3x too wide and the whole row re-flowed as the files arrived.
+// A mark that really is a wordmark should carry its own true ratio here.
 const logos = [
-  { name: "Amazon", path: "/logos/amazon.png", w: 80, h: 28, invert: false, brightness: "" },
-  { name: "Google", path: "/logos/google.png", w: 72, h: 28, invert: false, brightness: "" },
-  { name: "Samsara", path: "/logos/samsara.png", w: 88, h: 28, invert: true, brightness: "dark:brightness-[1.8]" },
-  { name: "Cruise", path: "/logos/cruise.png", w: 72, h: 28, invert: false, brightness: "" },
-  { name: "Rivian", path: "/logos/rivian.png", w: 72, h: 28, invert: false, brightness: "" },
-  { name: "Motorola", path: "/logos/motorola.png", w: 88, h: 28, invert: true, brightness: "dark:brightness-[2.0]" },
+  { name: "Amazon", path: "/logos/amazon.png", w: 28, h: 28, invert: false, brightness: "" },
+  { name: "Google", path: "/logos/google.png", w: 28, h: 28, invert: false, brightness: "" },
+  { name: "Samsara", path: "/logos/samsara.png", w: 28, h: 28, invert: true, brightness: "dark:brightness-[1.8]" },
+  { name: "Cruise", path: "/logos/cruise.png", w: 28, h: 28, invert: false, brightness: "" },
+  { name: "Rivian", path: "/logos/rivian.png", w: 28, h: 28, invert: false, brightness: "" },
+  { name: "Motorola", path: "/logos/motorola.png", w: 28, h: 28, invert: true, brightness: "dark:brightness-[2.0]" },
 ];
 
 export function HeroPortfolio() {
@@ -362,7 +367,11 @@ export function HeroPortfolio() {
                 alt={logo.name}
                 width={logo.w}
                 height={logo.h}
-                className={`h-7 w-auto object-contain transition-all duration-500 grayscale hover:grayscale-0 ${
+                sizes="28px"
+                // Only filter, opacity and scale change on hover; naming them
+                // keeps the transition on the compositor instead of letting
+                // `transition-all` watch every property.
+                className={`h-7 w-auto object-contain transition-[filter,opacity,scale] duration-500 grayscale hover:grayscale-0 ${
                   logo.invert
                     ? `opacity-50 dark:invert ${logo.brightness} hover:opacity-100 hover:scale-105`
                     : "opacity-40 hover:opacity-100 hover:scale-105"
