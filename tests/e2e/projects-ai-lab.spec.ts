@@ -36,7 +36,7 @@ test.describe('AI Lab merged into /projects', () => {
     expect(page.url()).toContain('/projects#adhan-ce');
     const target = page.locator('#adhan-ce');
     await expect(target).toBeAttached();
-    await expect(target).toContainText('Adhan Caster');
+    await expect(target).toContainText('Adhan Focus');
   });
 
   test('the blog post links the project card directly, not via the /ai redirect', async ({ page }) => {
