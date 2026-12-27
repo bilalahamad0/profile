@@ -39,6 +39,18 @@ const TILE_ITEM = "flex flex-col items-center gap-2";
 const TILE_PILL =
   "inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 t-label font-bold uppercase tracking-wider text-emerald-700 transition-colors dark:text-emerald-300";
 
+function isCredlyUrl(rawUrl: string): boolean {
+  try {
+    const { protocol, hostname } = new URL(rawUrl);
+    return (
+      (protocol === "https:" || protocol === "http:") &&
+      (hostname === "credly.com" || hostname.endsWith(".credly.com"))
+    );
+  } catch {
+    return false;
+  }
+}
+
 export const ChildBadgesGrid = ({ spec }: { spec: SpecializationData }) => {
   // reducedBadgeVariants, never `undefined` — see the comment on that const.
   const badgeVariants = useReducedMotion() ? reducedBadgeVariants : panelBadgeVariants;
@@ -66,7 +78,7 @@ export const ChildBadgesGrid = ({ spec }: { spec: SpecializationData }) => {
                   step: child.step,
                 })
               }
-              aria-label={`View ${child.title} verified badge${badge.credlyUrl.includes("credly.com") ? " on Credly" : ""}`}
+              aria-label={`View ${child.title} verified badge${isCredlyUrl(badge.credlyUrl) ? " on Credly" : ""}`}
               className={cn(
                 "group/badge relative h-[76px] w-[76px] shrink-0 transition-transform duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 md:h-[112px] md:w-[112px]",
                 badge.image.includes("/google-skills/")
