@@ -54,7 +54,7 @@ export function NavbarV2() {
         >
           <span className="text-[9.5px] sm:text-[13px] font-black tracking-widest uppercase text-ink leading-none">
             BILAL
-          </span>
+          </span>{" "}
           <span className="text-[6.5px] sm:text-[9px] font-semibold tracking-[0.2em] uppercase text-ink-muted leading-none mt-0.5">
             AHAMAD
           </span>
@@ -68,7 +68,7 @@ export function NavbarV2() {
             <Link
               key={href}
               href={href}
-              aria-label={label}
+              aria-label={shortLabel === label ? undefined : `${shortLabel} — ${label}`}
               aria-current={isActive ? "page" : undefined}
               className={cn(
                 "flex flex-col items-center justify-center gap-0.5",

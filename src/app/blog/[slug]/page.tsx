@@ -24,6 +24,7 @@ export async function generateStaticParams() {
 }
 
 const slugToThumb: Record<string, string> = {
+  "home-stretch-workouts-story": "/blog-thumbs/home-stretch-workouts.png",
   "adhan-caster-extension-story": "/images/adhan-ce-poster.jpg",
   "ai-driven-development": "/blog-thumbs/ai-native-dev.png",
   "california-warn-story": "/blog-thumbs/california-warn.png",

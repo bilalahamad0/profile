@@ -51,11 +51,11 @@ export function Footer() {
             <Link
               href="/"
               className="inline-flex flex-col group"
-              aria-label="Bilal Ahamad — home"
+              aria-label="Bilal Ahamad, Systems Validation Architect — home"
             >
               <span className="t-h3 font-display text-ink group-hover:text-accent-ink ui-transition">
                 Bilal Ahamad
-              </span>
+              </span>{" "}
               <span className="t-eyebrow text-ink-muted mt-1">
                 Systems Validation Architect
               </span>

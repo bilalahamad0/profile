@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { rateLimit, getClientIp } from "@/lib/security/ratelimit";
 
-const REPOS = ["warn", "adhan-api", "profile", "tmo", "adhan-ce"];
+const REPOS = ["warn", "adhan-api", "profile", "tmo", "adhan-ce", "home-stretch-workouts"];
 
 /**
  * Cached proxy for GitHub repo metadata.

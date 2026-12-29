@@ -172,7 +172,7 @@ export default function ResumePage() {
 
         <ResumeSection title="Selected Projects">
           <p className="text-xs leading-snug">
-            {projects.map((p) => p.name).join(" · ")} — shipped, open-source; details at
+            {projects.map((p) => p.name).join(" · ")} — shipped systems; details at
             bilalahamad.com/projects
           </p>
         </ResumeSection>

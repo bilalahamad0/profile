@@ -39,6 +39,7 @@ const breadcrumb = breadcrumbList([
 // Thumbnails are presentation assets keyed by slug — not part of post content,
 // so they live here rather than in MDX frontmatter.
 const slugToThumb: Record<string, string> = {
+  "home-stretch-workouts-story": "/blog-thumbs/home-stretch-workouts.png",
   "adhan-caster-extension-story": "/images/adhan-ce-demo.mp4",
   "gemma-ollama-raspberry-pi-adhan": "/blog-thumbs/gemma-ollama-raspberry-pi-adhan.png",
   "resilient-iot-application": "/blog-thumbs/resilient-iot.png",

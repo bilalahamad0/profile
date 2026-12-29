@@ -102,7 +102,7 @@ export const SpecializationBody = ({ spec }: { spec: SpecializationData }) => {
                 specialization: spec.titleLines[0],
               })
             }
-            aria-label={`View ${spec.titleLines[0]} details${spec.issuer.includes("Coursera") ? " on Coursera" : ""}`}
+            aria-label={`View details for ${spec.titleLines[0]}${spec.issuer.includes("Coursera") ? " on Coursera" : ""}`}
             className="group/details inline-flex shrink-0 items-center gap-1 t-label font-semibold tracking-wider text-ink/60 transition-colors hover:text-blue-700 focus:outline-none focus-visible:text-blue-700 dark:hover:text-blue-400 dark:focus-visible:text-blue-400"
           >
             VIEW DETAILS

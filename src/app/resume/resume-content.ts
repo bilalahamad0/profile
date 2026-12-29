@@ -83,4 +83,4 @@ export const RESUME_CERT_TITLES: ReadonlyArray<string> = [
  * master resume names only the Smart-Home IoT caster (`adhan`); the other two
  * are shipped, public work that the sheet still has room for.
  */
-export const RESUME_PROJECT_IDS: ReadonlyArray<string> = ["warn", "adhan-ce", "adhan"];
+export const RESUME_PROJECT_IDS: ReadonlyArray<string> = ["warn", "adhan-ce", "adhan", "home-stretch"];

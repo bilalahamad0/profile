@@ -32,6 +32,7 @@ const ROUTES = [
   '/certifications',
   '/blog',
   '/blog/warn-tracker-goes-national',
+  '/blog/home-stretch-workouts-story',
   '/contact',
   '/resume',
   '/privacy',

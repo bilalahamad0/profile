@@ -12,6 +12,7 @@ REPO_BASENAME_MAP = {
     "adhan-api": "adhan",
     "adhan-ce": "adhan-ce",
     "tmo": "tmo",
+    "home-stretch-workouts": "home-stretch",
 }
 
 
