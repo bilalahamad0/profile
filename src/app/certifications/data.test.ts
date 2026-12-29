@@ -21,6 +21,7 @@ import {
 } from "./data";
 import { gridPositions } from "@/components/certifications/gridPositions";
 import { certifications } from "@/data/portfolio";
+import imageManifest from "@/data/image-manifest.json";
 
 /** Resolve from the process cwd, NOT from `import.meta.url`. Vitest runs this
  *  suite under `environment: "happy-dom"` (vitest.config.mjs), where
@@ -306,6 +307,34 @@ describe("coursework is never counted as a credential", () => {
       expect(u).not.toContain("skilljar.com");
       expect(u).not.toContain("cc.sj-cdn.net");
     }
+  });
+
+  // Two 1920×701 browser screenshots (a Google Images results page and a
+  // "performing security verification" interstitial) were saved as
+  // /logos/istqb.png and /logos/linkedin.png and shipped as issuer logos on 11
+  // rows. Contained in the 24px square tile they painted at 24×9px. The file
+  // existing was the only thing ever checked; its shape is what matters.
+  it("gives every single certificate exactly one issuer mark, and a logo file shaped like a logo", () => {
+    const sizes: Record<string, { width: number; height: number } | undefined> = imageManifest;
+    for (const cert of [...AI_CERTIFICATES, ...GENERAL_CERTIFICATES]) {
+      expect([cert.logo, cert.issuerGlyph].filter(Boolean), cert.id).toHaveLength(1);
+      if (!cert.logo) continue;
+      expect(existsSync(path.join(PUBLIC_DIR, cert.logo)), cert.logo).toBe(true);
+      const size = sizes[cert.logo];
+      expect(size, `${cert.logo} is missing from image-manifest.json`).toBeDefined();
+      const ratio = size!.width / size!.height;
+      if (cert.logoWordmark) expect(ratio, cert.logo).toBeGreaterThan(2);
+      else expect(Math.abs(ratio - 1), `${cert.logo} is ${size!.width}×${size!.height}, not a square mark`).toBeLessThan(0.15);
+    }
+  });
+
+  it("draws LinkedIn Learning as a glyph and ISTQB with its own badge", () => {
+    const all = [...AI_CERTIFICATES, ...GENERAL_CERTIFICATES];
+    const linkedIn = all.filter((c) => c.issuer === "LinkedIn Learning");
+    expect(linkedIn).toHaveLength(10);
+    for (const cert of linkedIn) expect(cert.issuerGlyph, cert.id).toBe("linkedin");
+    expect(all.filter((c) => c.issuerGlyph).every((c) => c.issuer === "LinkedIn Learning")).toBe(true);
+    expect(all.find((c) => c.id === "g-1")?.logo).toBe("/badges/ISTQB-CTFL-badge.png");
   });
 
   it("gives ISTQB the only official accreditation badge across single certificates", () => {

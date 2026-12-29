@@ -6,18 +6,18 @@ function runEfficiencyCheck(dir) {
   console.log(`\nRunning Efficiency Checks for: ${dir}`);
   const absoluteDir = path.resolve(dir);
   
-  // 1. Depcheck
+  // 1. Unused dependency check (knip)
   try {
     console.log('--- Unused Dependency Check ---');
-    const depcheckPath = path.join(absoluteDir, 'node_modules/.bin/depcheck');
-    const output = execFileSync(depcheckPath, [absoluteDir, '--json'], { encoding: 'utf8' });
+    const knipPath = path.join(absoluteDir, 'node_modules/.bin/knip');
+    const output = execFileSync(knipPath, ['--reporter', 'json'], { cwd: absoluteDir, encoding: 'utf8' });
     console.log(output);
   } catch (err) {
-    // depcheck exits with non-zero if unused deps are found
+    // knip exits with non-zero if unused deps/files are found
     if (err.stdout) {
       console.log(err.stdout);
     } else {
-      console.error('Error running depcheck:', err.message);
+      console.error('Error running knip:', err.message);
     }
   }
 

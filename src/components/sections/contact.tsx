@@ -88,9 +88,9 @@ export function ContactSection() {
                 <div className="mt-6 flex flex-col items-center gap-2">
                     <a
                         href="#book"
-                        className="group inline-flex items-center gap-2.5 rounded-full bg-ink/5 border border-line/10 px-6 py-3 font-semibold text-ink transition-all hover:bg-ink/[0.08] hover:border-blue-500/40"
+                        className="group inline-flex items-center gap-2.5 rounded-full bg-ink/5 border border-line/10 px-6 py-3 font-semibold text-ink ui-transition hover:bg-ink/[0.08] hover:border-line/25"
                     >
-                        <CalendarClock className="w-4 h-4 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                        <CalendarClock className="w-4 h-4 text-accent-ink" aria-hidden="true" />
                         Book a Call
                     </a>
                     <span className="t-caption text-ink-muted">
@@ -107,9 +107,9 @@ export function ContactSection() {
                         <div className="space-y-4">
                             <a
                                 href="mailto:contact@bilalahamad.com"
-                                className="flex items-center gap-3 text-ink-muted hover:text-blue-700 dark:hover:text-blue-500 transition-colors"
+                                className="flex items-center gap-3 text-ink-muted hover:text-accent-ink ui-transition"
                             >
-                                <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
+                                <div className="w-10 h-10 rounded-full bg-accent-ink/10 flex items-center justify-center">
                                     <Mail className="w-5 h-5" />
                                 </div>
                                 contact@bilalahamad.com
@@ -118,9 +118,9 @@ export function ContactSection() {
                                 href="https://linkedin.com/in/bilalahamad"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-3 text-ink-muted hover:text-blue-700 dark:hover:text-blue-500 transition-colors"
+                                className="flex items-center gap-3 text-ink-muted hover:text-accent-ink ui-transition"
                             >
-                                <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
+                                <div className="w-10 h-10 rounded-full bg-accent-ink/10 flex items-center justify-center">
                                     <Linkedin className="w-5 h-5" />
                                 </div>
                                 linkedin.com/in/bilalahamad
@@ -129,9 +129,9 @@ export function ContactSection() {
                                 href="https://github.com/bilalahamad0"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-3 text-ink-muted hover:text-blue-700 dark:hover:text-blue-500 transition-colors"
+                                className="flex items-center gap-3 text-ink-muted hover:text-accent-ink ui-transition"
                             >
-                                <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
+                                <div className="w-10 h-10 rounded-full bg-accent-ink/10 flex items-center justify-center">
                                     <Github className="w-5 h-5" />
                                 </div>
                                 github.com/bilalahamad0
@@ -155,7 +155,7 @@ export function ContactSection() {
                             name="name"
                             placeholder="Your Name"
                             required
-                            className="w-full px-4 py-3 rounded-xl bg-ink/5 border border-line/10 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all placeholder:text-gray-500"
+                            className="w-full px-4 py-3 rounded-xl bg-ink/5 border border-line/10 focus:border-accent-ink focus:ring-1 focus:ring-accent-ink outline-none ui-transition placeholder:text-gray-500"
                         />
                     </div>
                     <div className="space-y-2">
@@ -164,7 +164,7 @@ export function ContactSection() {
                             name="email"
                             placeholder="Your Email"
                             required
-                            className="w-full px-4 py-3 rounded-xl bg-ink/5 border border-line/10 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all placeholder:text-gray-500"
+                            className="w-full px-4 py-3 rounded-xl bg-ink/5 border border-line/10 focus:border-accent-ink focus:ring-1 focus:ring-accent-ink outline-none ui-transition placeholder:text-gray-500"
                         />
                     </div>
                     <div className="space-y-2">
@@ -173,14 +173,14 @@ export function ContactSection() {
                             placeholder="Message"
                             required
                             rows={4}
-                            className="w-full px-4 py-3 rounded-xl bg-ink/5 border border-line/10 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all placeholder:text-gray-500 resize-none"
+                            className="w-full px-4 py-3 rounded-xl bg-ink/5 border border-line/10 focus:border-accent-ink focus:ring-1 focus:ring-accent-ink outline-none ui-transition placeholder:text-gray-500 resize-none"
                         />
                     </div>
 
                     <button
                         type="submit"
                         disabled={status === "sending"}
-                        className="w-full group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-xl bg-blue-600 px-8 font-medium text-white transition-colors duration-200 hover:bg-blue-700 disabled:opacity-70 disabled:cursor-not-allowed"
+                        className="w-full group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-xl bg-ink px-8 t-small font-semibold text-surface ui-transition hover:bg-ink/85 dark:hover:bg-zinc-200 active:translate-y-px disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                         <span>
                             {status === "sending" ? "Sending..." : status === "success" ? "✓ Sent!" : "Send Message"}

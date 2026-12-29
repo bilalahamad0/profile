@@ -1,4 +1,15 @@
-/** @type {import('tailwindcss').Config} */
+/**
+ * NOT READ BY THE BUILD. Tailwind v4 takes its theme from `@theme` in
+ * src/app/globals.css and only loads a JS config that the stylesheet opts into
+ * with `@config` — which globals.css does not. Nothing below has any effect.
+ *
+ * It is left in place rather than deleted, but do not add theme values here
+ * expecting them to apply: the `fontFamily.sans` entry below is exactly how
+ * Inter came to be loaded but never used. Fonts, colours and radii belong in
+ * `@theme`.
+ *
+ * @type {import('tailwindcss').Config}
+ */
 module.exports = {
   content: [
     './src/**/*.{js,ts,jsx,tsx}',

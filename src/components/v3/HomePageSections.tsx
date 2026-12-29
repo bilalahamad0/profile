@@ -10,39 +10,31 @@ import { linkedInPosts, projectsData } from "@/data/portfolio";
 import { STATIC_FALLBACK } from "@/lib/ai-metrics-fallback";
 import { BOOKING_ANCHOR } from "@/lib/contact";
 import { formatTokens } from "@/lib/utils";
+import { REVEAL_EASE } from "@/components/experience/AnimatedSection";
 
 /* ================================================================
    Shared animation variants
    ================================================================ */
+// Same reveal as <AnimatedSection>: 12px of rise on the shared easing. It was
+// 40px here, which is a slide rather than a settle. Children are staggered so
+// a section assembles top to bottom instead of arriving as one slab.
 const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0 },
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: REVEAL_EASE } },
 };
 
 const staggerContainer = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.12 } },
+  visible: { transition: { staggerChildren: 0.08 } },
 };
 
 /* ================================================================
    Section label (reused across every section)
    ================================================================ */
-function SectionLabel({ color, children }: { color: string; children: React.ReactNode }) {
-  const bar: Record<string, string> = {
-    blue: "bg-blue-500/50",
-    violet: "bg-violet-500/50",
-    emerald: "bg-emerald-500/50",
-    amber: "bg-amber-500/50",
-  };
-  const text: Record<string, string> = {
-    blue: "text-blue-700 dark:text-blue-500",
-    violet: "text-violet-700 dark:text-violet-400",
-    emerald: "text-emerald-700 dark:text-emerald-400",
-    amber: "text-amber-700 dark:text-amber-400",
-  };
+function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`flex items-center gap-2 ${text[color] ?? "text-blue-700 dark:text-blue-500"} font-mono text-xs uppercase tracking-widest mb-3`}>
-      <div className={`h-px w-6 ${bar[color] ?? "bg-blue-500/50"}`} />
+    <div className="flex items-center gap-2 t-eyebrow text-accent-ink mb-3">
+      <div className="h-px w-6 bg-accent-ink/50" />
       {children}
     </div>
   );
@@ -129,8 +121,8 @@ export function AILabPreview({ metrics = STATIC_FALLBACK }: { metrics?: AILabMet
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
         >
-          <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
-            <SectionLabel color="violet">AI-Native Engineering</SectionLabel>
+          <motion.div variants={fadeUp}>
+            <SectionLabel>AI-Native Engineering</SectionLabel>
             <h2 id="ai-preview-heading" className="sr-only">AI-Native Engineering</h2>
           </motion.div>
 
@@ -138,7 +130,7 @@ export function AILabPreview({ metrics = STATIC_FALLBACK }: { metrics?: AILabMet
               Same panel geometry the pull-quote occupied (rounded-2xl, the
               violet→indigo wash, p-6/md:p-8) so the section keeps its weight
               in the page rhythm; only the contents changed. */}
-          <motion.div variants={fadeUp} transition={{ duration: 0.5 }} className="mb-6 md:mb-8 lg:mb-10">
+          <motion.div variants={fadeUp} className="mb-6 md:mb-8 lg:mb-10">
             <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-violet-100/70 to-indigo-100/60 dark:from-violet-950/40 dark:to-indigo-950/40 border border-violet-500/25 dark:border-violet-500/15">
               <p className="t-lead text-body font-light">
                 AI-native from architecture to deployment — and{" "}
@@ -208,7 +200,7 @@ export function AILabPreview({ metrics = STATIC_FALLBACK }: { metrics?: AILabMet
           </motion.div>
 
           {/* CTA */}
-          <motion.div variants={fadeUp} transition={{ duration: 0.5 }} className="flex justify-center">
+          <motion.div variants={fadeUp} className="flex justify-center">
             <Link
               href="/projects#ai-lab"
               className="group flex items-center gap-3 px-8 py-3.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-ink font-bold hover:bg-violet-500/20 hover:border-violet-500/40 transition-all"
@@ -252,13 +244,13 @@ export function BlogPreview({ posts }: { posts: BlogPostPreview[] }) {
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
         >
-          <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
-            <SectionLabel color="blue">Writing &amp; Insights</SectionLabel>
+          <motion.div variants={fadeUp}>
+            <SectionLabel>Writing &amp; Insights</SectionLabel>
             <h2 id="blog-preview-heading" className="t-h2 text-ink mb-4">
               Lab{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-700 dark:from-blue-400 dark:to-cyan-400">Notes</span>
+              <span className="accent-em">Notes</span>
             </h2>
-            <p className="text-ink-muted text-lg max-w-2xl mb-8 md:mb-12 lg:mb-14 leading-relaxed">
+            <p className="t-lead text-ink-muted max-w-2xl mb-8 md:mb-12 lg:mb-14">
               Project deep-dives, whitepapers, and thought leadership on engineering quality and AI-native development.
             </p>
           </motion.div>
@@ -266,25 +258,26 @@ export function BlogPreview({ posts }: { posts: BlogPostPreview[] }) {
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
             {/* Featured post (larger) */}
             {featured && (
-              <motion.div variants={fadeUp} transition={{ duration: 0.5 }} className="lg:col-span-3">
+              <motion.div variants={fadeUp} className="lg:col-span-3">
                 <Link
                   href={`/blog/${encodeURIComponent(featured.slug)}`}
-                  className="group relative block rounded-2xl border border-violet-500/25 dark:border-violet-500/15 bg-gradient-to-br from-violet-100/60 to-indigo-100/40 dark:from-violet-950/30 dark:to-indigo-950/20 p-8 hover:border-violet-500/30 transition-all duration-500 h-full overflow-hidden"
+                  className="group relative block h-full overflow-hidden rounded-2xl glass-card card-hover p-8"
                 >
-                  <div className="absolute top-0 right-0 w-48 h-48 bg-violet-500/10 rounded-full blur-[80px] pointer-events-none" />
+                  <div className="absolute top-0 right-0 w-48 h-48 bg-accent-ink/10 rounded-full blur-[80px] pointer-events-none" />
                   <div className="relative z-10">
                     <div className="flex items-center gap-3 mb-5">
-                      <span className="px-3 py-1 rounded-full bg-violet-500/15 border border-violet-500/25 t-label font-bold uppercase tracking-widest text-violet-700 dark:text-violet-300">
+                      <span className="px-3 py-1 rounded-full bg-accent-ink/10 border border-accent-ink/25 t-eyebrow text-accent-ink">
                         {featured.category}
                       </span>
-                      <span className="text-xs text-ink-muted">{featured.readingTime} min read</span>
+                      <span className="t-caption text-ink-muted">{featured.readingTime} min read</span>
                     </div>
-                    <h3 className="t-h3 text-ink mb-3 group-hover:text-violet-700 dark:group-hover:text-violet-200 transition-colors">
+                    <h3 className="t-h3 text-ink mb-3">
                       {featured.title}
                     </h3>
-                    <p className="text-sm text-ink-muted leading-relaxed mb-6 line-clamp-3">{featured.description}</p>
-                    <span className="flex items-center gap-2 text-sm font-semibold text-violet-700 dark:text-violet-400 group-hover:gap-3 transition-all">
-                      Read Article <ArrowRight className="w-4 h-4" />
+                    <p className="t-body text-ink-muted mb-6 line-clamp-3">{featured.description}</p>
+                    <span className="flex items-center gap-2 t-small font-semibold text-accent-ink">
+                      Read Article
+                      <ArrowRight className="w-4 h-4 transition-transform duration-(--dur-base) ease-(--ease-out) group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
@@ -292,20 +285,20 @@ export function BlogPreview({ posts }: { posts: BlogPostPreview[] }) {
             )}
 
             {/* Secondary posts */}
-            <motion.div variants={fadeUp} transition={{ duration: 0.5 }} className="lg:col-span-2 flex flex-col gap-4">
+            <motion.div variants={fadeUp} className="lg:col-span-2 flex flex-col gap-4">
               {hasRecentPosts && recent.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/blog/${encodeURIComponent(post.slug)}`}
-                  className="group flex-1 rounded-2xl border border-line/10 dark:border-line/[0.06] bg-surface-card dark:bg-ink/[0.02] p-6 hover:bg-ink/[0.04] hover:border-line/[0.12] transition-all duration-500"
+                  className="group flex-1 rounded-2xl glass-card card-hover p-6"
                 >
                   <div className="flex items-center gap-2 mb-3">
-                    <FileText className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
-                    <span className="t-label font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400">{post.category}</span>
-                    <span className="t-label text-ink-muted ml-auto">{post.readingTime} min</span>
+                    <FileText className="w-3.5 h-3.5 text-accent-ink" />
+                    <span className="t-eyebrow text-accent-ink">{post.category}</span>
+                    <span className="t-caption text-ink-muted ml-auto">{post.readingTime} min</span>
                   </div>
-                  <h3 className="text-sm font-bold text-ink mb-2 group-hover:text-blue-800 dark:group-hover:text-blue-300 transition-colors line-clamp-2">{post.title}</h3>
-                  <p className="text-xs text-ink-muted line-clamp-2">{post.description}</p>
+                  <h3 className="t-body font-semibold text-ink mb-2 line-clamp-2">{post.title}</h3>
+                  <p className="t-small text-ink-muted line-clamp-2">{post.description}</p>
                 </Link>
               ))}
               {!hasRecentPosts && latestLinkedIn.map((post) => (
@@ -314,26 +307,26 @@ export function BlogPreview({ posts }: { posts: BlogPostPreview[] }) {
                   href={post.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex-1 rounded-2xl border border-line/10 dark:border-line/[0.06] bg-surface-card dark:bg-ink/[0.02] p-6 hover:bg-ink/[0.04] hover:border-line/[0.12] transition-all duration-500"
+                  className="group flex-1 rounded-2xl glass-card card-hover p-6"
                 >
                   <div className="flex items-center gap-2 mb-3">
-                    <Linkedin className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
-                    <span className="t-label font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400">LinkedIn</span>
+                    <Linkedin className="w-3.5 h-3.5 text-accent-ink" />
+                    <span className="t-eyebrow text-accent-ink">LinkedIn</span>
                   </div>
-                  <h3 className="text-sm font-bold text-ink mb-2 group-hover:text-blue-800 dark:group-hover:text-blue-300 transition-colors line-clamp-2">{post.title}</h3>
-                  <p className="text-xs text-ink-muted line-clamp-2">{post.excerpt}</p>
+                  <h3 className="t-body font-semibold text-ink mb-2 line-clamp-2">{post.title}</h3>
+                  <p className="t-small text-ink-muted line-clamp-2">{post.excerpt}</p>
                 </a>
               ))}
             </motion.div>
           </div>
 
           {/* CTA */}
-          <motion.div variants={fadeUp} transition={{ duration: 0.5 }} className="mt-6 md:mt-8 lg:mt-10 flex justify-center">
+          <motion.div variants={fadeUp} className="mt-6 md:mt-8 lg:mt-10 flex justify-center">
             <Link
               href="/blog"
-              className="group flex items-center gap-3 px-8 py-3.5 rounded-full bg-ink/[0.05] border border-line/10 text-ink font-bold hover:bg-ink/[0.1] hover:border-line/20 transition-all"
+              className="group flex items-center gap-3 px-8 py-3.5 rounded-full bg-ink/[0.05] border border-line/10 t-small font-semibold text-ink hover:bg-ink/[0.1] hover:border-line/25 active:translate-y-px ui-transition"
             >
-              <BookOpen className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+              <BookOpen className="w-4 h-4 text-accent-ink" />
               Read All Posts
               <ArrowRight className="w-4 h-4 text-ink-muted group-hover:translate-x-1 transition-transform" />
             </Link>
@@ -352,8 +345,7 @@ export function ContactCTA() {
     <section className="px-6 lg:px-24 py-12 md:py-20 lg:py-24 relative overflow-hidden" aria-label="Contact and availability">
       {/* Gradient background */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-[100%] bg-blue-600/[0.08] blur-[150px]" />
-        <div className="absolute bottom-0 right-1/4 w-[400px] h-[300px] rounded-[100%] bg-violet-600/[0.05] blur-[120px]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-[100%] bg-blue-600/[0.06] blur-[150px]" />
       </div>
 
       <div className="max-w-4xl mx-auto relative z-10">
@@ -365,27 +357,27 @@ export function ContactCTA() {
           className="text-center"
         >
           {/* Availability badge */}
-          <motion.div variants={fadeUp} transition={{ duration: 0.5 }} className="flex justify-center mb-8">
+          <motion.div variants={fadeUp} className="flex justify-center mb-8">
             <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-emerald-500/[0.08] border border-emerald-500/20">
               <span className="pulse-dot" />
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">Available for Opportunities</span>
+              <span className="t-eyebrow text-emerald-800 dark:text-emerald-400">Available for Opportunities</span>
             </div>
           </motion.div>
 
-          <motion.h2 variants={fadeUp} transition={{ duration: 0.5 }} className="t-h2 text-ink mb-6">
+          <motion.h2 variants={fadeUp} className="t-h2 text-ink mb-6">
             Let&apos;s Build Something{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-700 dark:from-blue-400 dark:via-violet-400 dark:to-cyan-400">Together</span>
+            <span className="accent-em">Together</span>
           </motion.h2>
 
-          <motion.p variants={fadeUp} transition={{ duration: 0.5 }} className="t-lead text-ink-muted max-w-2xl mx-auto mb-8">
+          <motion.p variants={fadeUp} className="t-lead text-ink-muted max-w-2xl mx-auto mb-8">
             Open to senior engineering and QA leadership roles. Interested in firmware validation, test architecture, and AI-augmented quality systems.
           </motion.p>
 
           {/* CTAs */}
-          <motion.div variants={fadeUp} transition={{ duration: 0.5 }} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 md:mb-10 lg:mb-12">
+          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 md:mb-10 lg:mb-12">
             <Link
               href="/contact"
-              className="group flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-surface font-bold hover:bg-ink/85 dark:hover:bg-zinc-200 transition-all shadow-[0_0_30px_rgba(255,255,255,0.1)] hover:shadow-[0_0_40px_rgba(255,255,255,0.2)] hover:scale-105 active:scale-95"
+              className="group flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-surface t-small font-semibold hover:bg-ink/85 dark:hover:bg-zinc-200 active:translate-y-px ui-transition shadow-(--shadow-raised)"
             >
               Get in Touch
               <Terminal className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -394,9 +386,9 @@ export function ContactCTA() {
                 the #book section on arrival — client-side hash scroll is flaky. */}
             <a
               href={BOOKING_ANCHOR}
-              className="group flex items-center gap-3 px-8 py-4 rounded-full bg-ink/[0.05] border border-line/10 text-ink font-bold hover:bg-ink/[0.1] hover:border-line/20 transition-all"
+              className="group flex items-center gap-3 px-8 py-4 rounded-full bg-ink/[0.05] border border-line/10 t-small font-semibold text-ink hover:bg-ink/[0.1] hover:border-line/25 active:translate-y-px ui-transition"
             >
-              <CalendarClock className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+              <CalendarClock className="w-4 h-4 text-accent-ink" />
               Book a Call
               <ArrowRight className="w-4 h-4 text-ink-muted group-hover:translate-x-1 transition-transform" />
             </a>

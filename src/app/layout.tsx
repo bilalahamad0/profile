@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { MotionConfig } from "framer-motion";
 import { Footer } from "@/components/layout/footer";
@@ -12,11 +13,56 @@ import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { NavbarV2 } from "@/components/v2/NavbarV2";
 import { EntryGate } from "@/components/v3/EntryGate";
 
+// The type system is three families, all self-hosted by next/font (no request
+// to Google at runtime, so the `font-src 'self'` CSP holds). They are only
+// DECLARED here as CSS variables on <html>; globals.css maps them onto
+// --font-sans / --font-display / --font-mono in `@theme`. That mapping is the
+// part that was missing until 2026-12: Inter was loaded and preloaded, but
+// Tailwind v4 never read tailwind.config.js, so nothing applied it and every
+// visitor saw their OS font instead.
+//
+// Preloaded on every page: Inter 47 KB + Newsreader 59 KB + 66 KB = 172 KB.
+
+/** Body, UI and card titles. Weight axis only: Inter's optical-size axis costs
+ *  another 24 KB and is not visible at the sizes Inter is set here (≤ 24px). */
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",          // Prevent FOIT
-  preload: true,
+});
+
+/**
+ * Display, H1 and H2. Italic carries the one accented phrase per heading.
+ *
+ * Local files, not `next/font/google`, for one reason: payload. These headings
+ * need the OPTICAL-SIZE axis (`opsz` — the browser draws finer, tighter
+ * letterforms at 72px than at 30px from the same file; `font-optical-sizing:
+ * auto` is the default) but only ever ONE weight. next/font/google can only
+ * hand out `opsz` together with the full weight axis: 129 KB + 143 KB. The same
+ * two styles with `opsz` and weight fixed at 500 are 59 KB + 66 KB.
+ *
+ * Source: Google Fonts `Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500`,
+ * latin subset. SIL Open Font License — see ./fonts/OFL-Newsreader.txt.
+ * Never set a weight other than 500 in this family: there is no other weight
+ * in the files, so the browser would fake one.
+ */
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader-latin-500-opsz-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/newsreader-latin-500-opsz-italic.woff2", weight: "500", style: "italic" },
+  ],
+  variable: "--font-newsreader",
+  display: "swap",
+  // Size the fallback against a serif, so the swap barely moves the headline.
+  adjustFontFallback: "Times New Roman",
+});
+
+/** Labels, eyebrows and code. Never the first thing painted, so not preloaded. */
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -105,14 +151,16 @@ document.documentElement.classList.add("ba-prelaunch");
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // Font variables live on <html>, not <body>: the `@theme` tokens that
+  // reference them resolve at :root. next-themes only adds and removes its own
+  // theme class there, so these survive a theme switch.
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          inter.variable,
-          "font-sans bg-surface text-ink antialiased"
-        )}
-      >
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(inter.variable, newsreader.variable, jetbrainsMono.variable)}
+    >
+      <body className="font-sans bg-surface text-ink antialiased">
         {/* Pre-paint cover to prevent the home page flashing before the splash. */}
         <script dangerouslySetInnerHTML={{ __html: ENTRY_PRELAUNCH }} />
 

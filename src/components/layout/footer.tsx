@@ -53,20 +53,20 @@ export function Footer() {
               className="inline-flex flex-col group"
               aria-label="Bilal Ahamad — home"
             >
-              <span className="text-xl font-black tracking-tight text-ink group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
+              <span className="t-h3 font-display text-ink group-hover:text-accent-ink ui-transition">
                 Bilal Ahamad
               </span>
-              <span className="text-xs font-semibold tracking-[0.2em] uppercase text-ink-muted mt-0.5">
+              <span className="t-eyebrow text-ink-muted mt-1">
                 Systems Validation Architect
               </span>
             </Link>
 
-            <p className="text-sm text-ink-muted leading-relaxed max-w-xs">
+            <p className="t-small text-ink-muted max-w-xs">
               18+ years engineering quality at Amazon, Google, Rivian, Cruise, and Samsara.
             </p>
 
             {!isHome && (
-              <p className="text-xs text-ink-muted flex items-center gap-1.5">
+              <p className="t-caption text-ink-muted flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-ink-subtle dark:text-zinc-700" />
                 Sunnyvale, CA · Open to Remote & Bay Area
               </p>
@@ -75,7 +75,7 @@ export function Footer() {
 
           {/* Navigation column */}
           <div>
-            <p className="t-label font-black uppercase tracking-[0.25em] text-ink-muted mb-5">
+            <p className="t-eyebrow text-ink-muted mb-5">
               Navigation
             </p>
             <nav aria-label="Footer navigation">
@@ -84,10 +84,10 @@ export function Footer() {
                   <li key={href}>
                     <Link
                       href={href}
-                      className="text-sm font-medium text-ink-muted hover:text-ink transition-colors flex items-center gap-1 group"
+                      className="t-small font-medium text-ink-muted hover:text-ink ui-transition flex items-center gap-1 group"
                     >
                       {label}
-                      <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all" />
+                      <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 ui-transition" />
                     </Link>
                   </li>
                 ))}
@@ -97,7 +97,7 @@ export function Footer() {
 
           {/* Connect column */}
           <div>
-            <p className="t-label font-black uppercase tracking-[0.25em] text-ink-muted mb-5">
+            <p className="t-eyebrow text-ink-muted mb-5">
               Connect
             </p>
             <ul className="space-y-3">
@@ -106,9 +106,9 @@ export function Footer() {
               <li>
                 <a
                   href={BOOKING_ANCHOR}
-                  className="flex items-center gap-2.5 text-sm font-medium text-ink-muted hover:text-ink transition-colors group"
+                  className="flex items-center gap-2.5 t-small font-medium text-ink-muted hover:text-ink ui-transition group"
                 >
-                  <CalendarClock className="w-4 h-4 shrink-0 text-ink-muted group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors" />
+                  <CalendarClock className="w-4 h-4 shrink-0 text-ink-muted group-hover:text-accent-ink ui-transition" />
                   Book a Call
                 </a>
               </li>
@@ -118,9 +118,9 @@ export function Footer() {
                     href={href}
                     target={href.startsWith("mailto") ? undefined : "_blank"}
                     rel={href.startsWith("mailto") ? undefined : "noreferrer noopener"}
-                    className="flex items-center gap-2.5 text-sm font-medium text-ink-muted hover:text-ink transition-colors group"
+                    className="flex items-center gap-2.5 t-small font-medium text-ink-muted hover:text-ink ui-transition group"
                   >
-                    <Icon className="w-4 h-4 shrink-0 text-ink-muted group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors" />
+                    <Icon className="w-4 h-4 shrink-0 text-ink-muted group-hover:text-accent-ink ui-transition" />
                     {label}
                   </a>
                 </li>
@@ -130,11 +130,11 @@ export function Footer() {
               <div className="mt-8 p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/15">
                 <div className="flex items-center gap-2 mb-1">
                   <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
-                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
+                  <span className="t-eyebrow text-emerald-700 dark:text-emerald-400">
                     Available
                   </span>
                 </div>
-                <p className="text-xs text-emerald-800 dark:text-emerald-200/70 leading-relaxed">
+                <p className="t-caption text-emerald-800 dark:text-emerald-200/70">
                   Open to senior engineering & QA leadership roles.
                 </p>
               </div>
@@ -146,11 +146,11 @@ export function Footer() {
         <div className="h-px w-full bg-line/10 mb-8" />
 
         {/* Bottom bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 t-caption text-ink-muted">
           <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 sm:justify-start">
             <span>&copy; {year} Bilal Ahamad · All rights reserved</span>
             <span aria-hidden="true">·</span>
-            <Link href="/privacy" className="hover:text-ink transition-colors">
+            <Link href="/privacy" className="hover:text-ink ui-transition">
               Privacy
             </Link>
           </p>

@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { DETAIL_IMAGE_QUALITY } from "@/lib/image-quality";
 import { Award } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CredentialLedger } from "@/components/certifications/CredentialLedger";
@@ -34,7 +35,7 @@ export default function CertificationsPage() {
           </div>
 
           <h1 className="t-h1 text-ink">
-            Knowledge <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 dark:from-blue-400 dark:via-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">Album.</span>
+            Knowledge <span className="accent-em">Album.</span>
           </h1>
 
           <p className="t-lead max-w-2xl text-ink-muted">
@@ -70,6 +71,7 @@ export default function CertificationsPage() {
                   alt={`${badge.title} badge`}
                   fill
                   sizes="(max-width: 640px) 56px, (max-width: 768px) 80px, 88px"
+                  quality={DETAIL_IMAGE_QUALITY}
                   className={cn("relative object-contain", badge.shadow)}
                 />
               </div>

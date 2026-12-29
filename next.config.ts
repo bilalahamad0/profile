@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [390, 640, 750, 828, 1080, 1200, 1920],
+    // Next 16 only serves qualities listed here; anything else is coerced to
+    // the nearest entry. 75 is the default, 90 is DETAIL_IMAGE_QUALITY
+    // (src/lib/image-quality.ts) for photos, certificates and badges.
+    qualities: [75, 90],
     minimumCacheTTL: 3600,
     remotePatterns: [
       { protocol: "https", hostname: "bilalahamad0.github.io" },

@@ -28,9 +28,9 @@ export default function ExperiencePage() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div className="space-y-4">
             <h1 className="t-h1">
-              Technical <span className="text-blue-700 dark:text-blue-400">Roadmap</span>
+              Technical <span className="accent-em">Roadmap</span>
             </h1>
-            <p className="t-lead text-ink-muted font-light max-w-2xl">
+            <p className="t-lead text-ink-muted max-w-2xl">
               A comprehensive chronicle of 18+ years in engineering, test automation, and IoT
               orchestration across the global tech ecosystem.
             </p>
@@ -118,7 +118,7 @@ export default function ExperiencePage() {
         <h2 className="t-h2 mb-8">Ready to build something together?</h2>
         <Link
           href="/contact"
-          className="inline-flex items-center gap-3 px-10 py-5 rounded-full bg-blue-600 text-white font-bold hover:bg-blue-700 hover:scale-105 transition-all shadow-2xl shadow-blue-600/20"
+          className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-surface t-small font-semibold hover:bg-ink/85 dark:hover:bg-zinc-200 active:translate-y-px ui-transition shadow-(--shadow-raised)"
         >
           Get in Touch
           <ArrowLeft className="w-5 h-5 rotate-180" aria-hidden="true" />

@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
+import { DETAIL_IMAGE_QUALITY } from "@/lib/image-quality";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -11,7 +12,7 @@ const IO_ITEMS = [
   { yr: "2025", img: "/io/1.jpg",           badge: "/io/badge_2025.webp", href: "https://developers.google.com/profile/badges/events/io/2025/registered" },
   { yr: "2024", img: "/io/2.jpg",           badge: "/io/badge_2024.webp", href: "https://developers.google.com/profile/badges/events/io/2024/registered" },
   { yr: "2023", img: "/io/3.jpg",           badge: "/io/badge_2023.svg", href: "https://developers.google.com/profile/badges/events/io/2023/attendee"   },
-  { yr: "2022", img: "/io/google-2022.png", badge: "/io/badge_2022.svg", href: "https://developers.google.com/profile/badges/events/io/2022/attendee"   },
+  { yr: "2022", img: "/io/google-2022.jpg", badge: "/io/badge_2022.svg", href: "https://developers.google.com/profile/badges/events/io/2022/attendee"   },
 ];
 
 export function GoogleDevCarousel() {
@@ -79,21 +80,25 @@ export function GoogleDevCarousel() {
             href={item.href}
             target="_blank"
             rel="noreferrer"
-            className="relative w-40 h-52 min-w-[10rem] flex-shrink-0 rounded-xl border-2 border-line/10 dark:border-zinc-800 bg-ink/5 dark:bg-zinc-900 snap-center group shadow-lg overflow-hidden"
+            className="relative w-40 h-52 min-w-[10rem] flex-shrink-0 rounded-xl border border-line/10 bg-ink/5 dark:bg-zinc-900 snap-center group shadow-(--shadow-raised) overflow-hidden"
           >
             <Image
               src={item.img}
               alt={`Google I/O ${item.yr}`}
               fill
-              className="object-cover group-hover:scale-105 transition-transform"
+              className="object-cover transition-[scale] duration-700 ease-(--ease-out) motion-safe:group-hover:scale-[1.03]"
               sizes="160px"
+              quality={DETAIL_IMAGE_QUALITY}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent pointer-events-none" />
             <div className="absolute top-2 left-3 px-1.5 py-0.5 rounded-md bg-black/80 t-label font-black text-white uppercase tracking-widest shadow-sm">
               {item.yr}
             </div>
             <div className="absolute -bottom-1 -right-1 w-12 h-12 z-20">
-              <Image src={item.badge} alt={`I/O ${item.yr} badge`} width={48} height={48} className="object-contain" />
+              {/* `sizes` switches next/image from a 1x/2x pair to the full width
+                  ladder, so a 3x phone gets a 144px bitmap for this 48px box
+                  instead of stretching the 96px "2x" one. */}
+              <Image src={item.badge} alt={`I/O ${item.yr} badge`} width={48} height={48} sizes="48px" quality={DETAIL_IMAGE_QUALITY} className="object-contain" />
             </div>
           </a>
         ))}

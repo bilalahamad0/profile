@@ -59,6 +59,20 @@ small **UX decisions** — not infrastructure.
 - ✅ **Multi-Agent Token Measurement** — Automated measurement and attribution of token usage from both Claude Code transcripts and Antigravity SQLite conversation databases (`measure-antigravity.py`). Site-wide tokens processed reached **1.39B+** (1,390,877,790).
 - ✅ **AI Lab Metrics Refresh** — Recomputed and reconciled derived stats across all 5 systems (`warn`, `adhan`, `profile`, `tmo`, `adhan-ce`): **1,483 total commits**, **1,834 tests** across **116 suites**, and 64% weighted dev cycle reduction. Pushed canonical updates to GitHub sidecars (`warn`, `adhan-api`) and synchronized `ai-metrics.json` and `src/lib/ai-metrics-fallback.ts`.
 
+### Image sharpness & rendering audit (2026-12)
+- ✅ **Audit tooling** — `scripts/optimize-images.py` (per-file focus / tonal range / noise metrics, photo-vs-graphic classification, verified enhancement with `_originals/` backups) and `scripts/audit-rendered-images.mjs` (Playwright: every painted `<img>` × 8 viewport/DPR profiles → upscaled / stretched / unreserved / under-fetched).
+- ✅ **Photos** — of 9 photographs only 2 measured soft: `awards/award_stage.jpg` (deconvolution) and `certificates/istqb.jpg` (deconvolution + tonal balance). 0% halo pixels, SSIM ≥ 0.97. The other 7 were already sharp and are untouched.
+- ✅ **Delivery** — `DETAIL_IMAGE_QUALITY` (90) for photos / certificates / badges, corrected `sizes` (cover-cropped thumbnails, 3x phones), blog MDX figures and the awards lightbox moved onto `next/image`, hero logo ratios fixed. Rendered audit: under-fetched 19 → 0, unreserved 2 → 0, raw `<img>` 2 → 0, zero layout-box changes across 2,128 placements.
+- ✅ **Issuer marks** — `logos/linkedin.png` and `logos/istqb.png` were 1920×701 browser screenshots painting as a 24×9px smear on 11 certificate rows. LinkedIn Learning now draws the site's lucide LinkedIn glyph (`issuerGlyph`), ISTQB® uses its own CTFL badge; both screenshot files are deleted and a unit test checks every logo file is actually logo-shaped.
+- ⬜ **Needs source files** (cannot be fixed in code — see "needs owner content" below).
+
+### Visual elevation — "Technical Editorial" (2026-12)
+- ✅ **Typography** — the loaded web fonts are now actually applied (Tailwind v4 never read the font mapping in `tailwind.config.js`; visitors were seeing their OS font). Newsreader for display/H1/H2 at weight 500 with its optical-size axis, Inter for body and UI, JetBrains Mono for labels. Balanced heading wraps, `t-eyebrow`, 172 KB of preloaded fonts.
+- ✅ **Colour** — one accent (`--accent-ink`, `accent-em`) replaces nine gradient-text recipes and the per-card hue rotation. Status colours stay where they carry meaning.
+- ✅ **Surface & motion** — per-theme elevation tokens, one raised card surface, `card-hover` / `media-frame` / `ui-transition`, one scroll reveal (`AnimatedSection`). Verified under `prefers-reduced-motion`.
+- ✅ **Layout** — hero sets in 3 lines with the CTAs above the fold; project-card footers align; blog articles capped at ~68 characters with an 18px body and three distinct heading levels.
+- ⬜ **Not done** — `transition-all` remains in files outside this pass (certifications components, navbar, command menu, resume, booking embed).
+
 ---
 
 ## ⬜ Outstanding — codebase-doable (I can implement autonomously)
@@ -66,6 +80,11 @@ small **UX decisions** — not infrastructure.
 *(All immediate codebase-doable homepage items completed)*
 
 ## ⬜ Outstanding — needs owner content or a decision
+
+- ⬜ **Image sources too small or wrong** (from the 2026-12 rendered-image audit; `node scripts/audit-rendered-images.mjs` lists them):
+  - `logos/cisco.png` (16px), `samsara.png` (32px), `amazon.png` (48px), `motorola.png` (64px) — need SVG or ≥128px.
+  - Coursera certificates `google_ai_professional_certificate_thumb`, `google_prompting_essentials_thumb`, `google_project_management_certificate_thumb` (900×471) and `google_cloud_generative_ai_leader_thumb` (880×680) — re-export at ≥1600px wide.
+  - `certificates/scrum_advanced_ratio_fit.jpg` (718×513 → ≥1000px), `awards/award_stage.jpg` (1024px → ≥1408px for 2x tablets), `images/blog/adhan/architecture.png` (1024px → ≥1792px).
 
 - ⬜ **3C** — **Resume PDF is a 614-byte placeholder stub** ("Placeholder - replace with your resume") and is linked nowhere. Two halves: (a) supply a real PDF matching the 10 `portfolio.ts` roles *(owner)*; (b) add a visible "Download Resume" link *(codebase)*. Single biggest recruiter-facing gap.
 - ⬜ **2A** — *Decided 2026-06-08:* **dedicated `/case-studies` route** (new `content/case-studies/` MDX pipeline + `src/app/case-studies/[slug]` with Challenge/Approach/Outcome sections). Infra can be scaffolded now; the studies themselves (2B) need owner narratives.
@@ -113,3 +132,6 @@ small **UX decisions** — not infrastructure.
 | 2026-09-22 | data/projects | Updated Adhan Caster (adhan-ce) Firefox store listing to v2.1.1 (AMO approved 2026-09-21); verified Chrome (v2.1.0) and Edge (v2.1.0). | _this branch_ |
 | 2026-09-22 | data/projects | Updated Adhan Caster (adhan-ce) to v2.1.1 across all 4 browser stores (Chrome, Firefox, Edge, Opera Add-ons); updated tests to 253. | _this branch_ |
 | 2026-10-17 | data/projects | Updated Adhan Caster (adhan-ce) to v2.1.4 across all 4 browser stores (Chrome, Firefox, Edge, Opera Add-ons); synchronized ai-metrics-fallback. | _this branch_ |
+| 2026-12-23 | data/content | Renamed the browser extension (adhan-ce) from "Adhan Caster" to "Adhan Focus" (project card, alt text, blog post title/aria-label, e2e tests); Stealth Mode end date Oct 2026 → Nov 2026; regenerated resume PDF + snapshot. Firefox `listingName` kept as "Adhan Caster: Prayer Times" to match the live AMO listing; blog slug and store URLs unchanged. | _this branch_ |
+| 2026-12-23 | data/projects | Store listings checked live: Chrome Web Store and Firefox Add-ons → v2.1.5 (Firefox listing name now "Adhan Focus: Muslim Prayer Times & Auto-Pause"); Edge Add-ons still v2.1.4 live. | _this branch_ |
+| 2026-12-23 | data/projects | Opera Add-ons row → `in-review` (listing URL 404s and is absent from Opera search; owner confirmed). Dropped the dead Opera link from the extension post; description/impact copy no longer list Opera as live. | _this branch_ |

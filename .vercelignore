@@ -21,6 +21,10 @@ prod-verify-*.png
 # E2E suites are never imported by the app
 /tests/
 
+# Pristine copies of images that scripts/optimize-images.py rewrote. The served
+# files live in public/; these exist only so the script can be re-run or undone.
+/_originals/
+
 # CI config and standalone docs pages (not app routes)
 /.github/
 /docs/

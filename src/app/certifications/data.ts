@@ -10,7 +10,19 @@ export type GalleryCertificate = {
   date: string;
   image: string;
   url: string | null;
-  logo: string;
+  /** The issuer's logo FILE under /public, drawn in the 24px issuer tile. Must
+   *  be a square mark unless `logoWordmark` is set — data.test.ts checks the
+   *  file's real proportions, because a wide image contained in that square
+   *  box shrinks to a smear (two 1920×701 browser screenshots sat here as
+   *  "logos" until 2026-12 and painted at 24×9px). Omit it when the issuer is
+   *  drawn as a glyph instead: exactly one of `logo` / `issuerGlyph` is set. */
+  logo?: string;
+  /** The issuer has no logo file in the repo; draw this icon in the tile
+   *  instead (see IssuerMark). A key, not a component reference, so the data
+   *  stays serialisable across the server/client boundary. LinkedIn Learning
+   *  uses the same lucide mark the footer, contact card and blog already use
+   *  for LinkedIn. ISTQB® needs no glyph: its own CTFL badge is its `logo`. */
+  issuerGlyph?: "linkedin";
   description: string;
   gradient: string;
   /** The issuer is an accreditation BODY and this badge is its official mark,
@@ -52,7 +64,7 @@ export type GalleryCertificate = {
    *  1. SIZE. Contained in the 24px square box every square mark uses, it
    *     composites to 24×3 CSS px — a grey smudge. It is sized by the logo
    *     tile's WIDTH instead, and the tile widens to suit. Square marks
-   *     (Coursera, LinkedIn, ISTQB, Google) keep their 24px box untouched.
+   *     (ISTQB, Google, Claude) keep their 24px box untouched.
    *  2. COLOUR. It is near-black, and the tile is `bg-ink/5` — a light plate in
    *     light mode, a dark one in dark mode — so it needs `dark:invert` to
    *     survive the dark ground. Same convention `invertLogo` already uses for
@@ -543,7 +555,7 @@ export const SPECIALIZATIONS: SpecializationData[] = [
     description:
       "Google's flagship 5-course specialization on practical AI literacy — a linear progression from AI fundamentals through productivity, prompting, responsible use, and staying current, each course backed by its own verified credential.",
     totalCourses: 5,
-    image: "/certificates/google_ai_essentials_thumb.jpg",
+    image: "/certificates/google_ai_essentials.jpg",
     gradient: "from-blue-600/25 via-indigo-500/15 to-purple-600/25",
     badgeHalo: "bg-amber-400/30",
     badgeShadow: "drop-shadow-[0_8px_30px_rgba(251,191,36,0.55)]",
@@ -621,7 +633,7 @@ export const AI_CERTIFICATES: GalleryCertificate[] = [
     date: "2026",
     image: "/certificates/software_testing_ai_thumb.jpg",
     url: "https://www.linkedin.com/learning/certificates/2a2a9abe336c54ff022075ad5887ac814192edc56dca798f9a7a5374be40a447",
-    logo: "/logos/linkedin.png",
+    issuerGlyph: "linkedin",
     description: "Modernizing QA workflows by integrating Generative AI into test planning, execution, and reporting.",
     gradient: "from-emerald-600/20 to-teal-600/20",
   },
@@ -632,7 +644,7 @@ export const AI_CERTIFICATES: GalleryCertificate[] = [
     date: "2025",
     image: "/certificates/ai_coding_agents_thumb.jpg",
     url: "https://www.linkedin.com/learning/certificates/fa26c3fb8c3d86ba367271e666d1f5e54e0752eb73aff59ffb4e22a1c6b4d879",
-    logo: "/logos/linkedin.png",
+    issuerGlyph: "linkedin",
     description: "Deep dive into leveraging AI agents, GitHub Copilot, and Cursor for accelerated software development.",
     gradient: "from-blue-600/20 to-purple-600/20",
   },
@@ -646,7 +658,7 @@ export const GENERAL_CERTIFICATES: GalleryCertificate[] = [
     date: "2011",
     image: "/certificates/istqb.jpg",
     url: "https://www.istqb.in/foundation/certified-tester2/40317-bilal-ahamad",
-    logo: "/logos/istqb.png",
+    logo: "/badges/ISTQB-CTFL-badge.png",
     description: "The gold standard in software testing certifications, covering fundamental testing principles and strategies.",
     gradient: "from-blue-600/10 to-blue-800/10",
     isOfficial: true,
@@ -659,7 +671,7 @@ export const GENERAL_CERTIFICATES: GalleryCertificate[] = [
     date: "2023",
     image: "/certificates/test_automation_foundations_thumb.jpg",
     url: "https://www.linkedin.com/learning/certificates/0a7921f60d0738aa78ec4312dda4bac360ef241f6d0209a0fce2e15ccda3d968",
-    logo: "/logos/linkedin.png",
+    issuerGlyph: "linkedin",
     description: "Automation strategy end to end — choosing test types and tooling, then sustaining suites across continuous integration and delivery.",
     gradient: "from-cyan-600/10 to-sky-600/10"
   },
@@ -670,7 +682,7 @@ export const GENERAL_CERTIFICATES: GalleryCertificate[] = [
     date: "2023",
     image: "/certificates/pm_foundations_thumb.jpg",
     url: "https://www.linkedin.com/learning/certificates/40f20e0a52eb64a04a875e3539cc0e0808b59c34059bc3738f87065ef29dc85c",
-    logo: "/logos/linkedin.png",
+    issuerGlyph: "linkedin",
     description: "Essential project management skills including planning, execution, and risk management.",
     gradient: "from-indigo-600/10 to-violet-600/10"
   },
@@ -681,7 +693,7 @@ export const GENERAL_CERTIFICATES: GalleryCertificate[] = [
     date: "2021",
     image: "/certificates/scrum_advanced_ratio_fit.jpg",
     url: "https://www.linkedin.com/learning/certificates/9c6281ac20a7adf9e92714bff845ad8c95f08c0adea75b5ffbc7cadeaab9a357",
-    logo: "/logos/linkedin.png",
+    issuerGlyph: "linkedin",
     description: "Advanced Agile methodologies and Scrum framework for high-performing development teams.",
     gradient: "from-orange-600/10 to-red-600/10"
   },
@@ -692,7 +704,7 @@ export const GENERAL_CERTIFICATES: GalleryCertificate[] = [
     date: "2023",
     image: "/certificates/executive_presence_thumb.jpg",
     url: "https://www.linkedin.com/learning/certificates/5df27e588af83322ebbb6cd0394d68155e9ca37642fa24f523ec0f804079a1af",
-    logo: "/logos/linkedin.png",
+    issuerGlyph: "linkedin",
     description: "Developing leadership communication, confidence, and professional impact.",
     gradient: "from-slate-600/10 to-zinc-600/10"
   },
@@ -703,7 +715,7 @@ export const GENERAL_CERTIFICATES: GalleryCertificate[] = [
     date: "2021",
     image: "/certificates/scrum_basics_thumb.jpg",
     url: "https://www.linkedin.com/learning/certificates/b27c9412dbd221e0bfa9a8d5fa7769c6dbc0c5c3c3bb4aa31a67529481d2f0e2",
-    logo: "/logos/linkedin.png",
+    issuerGlyph: "linkedin",
     description: "The Scrum framework end to end — roles, artifacts, and ceremonies, and how a delivery team organizes its work around them.",
     gradient: "from-amber-600/10 to-orange-600/10"
   },
@@ -714,7 +726,7 @@ export const GENERAL_CERTIFICATES: GalleryCertificate[] = [
     date: "2024",
     image: "/certificates/javascript_essential_thumb.jpg",
     url: "https://www.linkedin.com/learning/certificates/e4aa03cd2c7d8ecd88c685ad02ae81ed93511e2eaf7a8713b9d71229443cdf87",
-    logo: "/logos/linkedin.png",
+    issuerGlyph: "linkedin",
     description: "Deep dive into core JavaScript concepts, DOM manipulation, and asynchronous programming.",
     gradient: "from-yellow-600/10 to-amber-600/10"
   },
@@ -725,7 +737,7 @@ export const GENERAL_CERTIFICATES: GalleryCertificate[] = [
     date: "2024",
     image: "/certificates/node_js_essential_thumb.jpg",
     url: "https://www.linkedin.com/learning/certificates/e9b657ca75db5096262df4ca149e666a0717e7082af3d490ff6e7fd6b5a762df",
-    logo: "/logos/linkedin.png",
+    issuerGlyph: "linkedin",
     description: "Server-side JavaScript fundamentals — the Node core, module system, file I/O, and event-driven execution outside the browser.",
     gradient: "from-green-600/10 to-lime-600/10"
   },
@@ -736,7 +748,7 @@ export const GENERAL_CERTIFICATES: GalleryCertificate[] = [
     date: "2022",
     image: "/certificates/ios_app_dev_thumb.jpg",
     url: "https://www.linkedin.com/learning/certificates/48129ec1213ef12a50ad1ef36e933e1ff1d47102c6a02910cbbfbd2459ebe81b",
-    logo: "/logos/linkedin.png",
+    issuerGlyph: "linkedin",
     description: "Comprehensive training in Swift, Xcode, and iOS development principles.",
     gradient: "from-sky-600/10 to-blue-600/10"
   },

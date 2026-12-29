@@ -2,11 +2,13 @@
 
 import React from "react";
 import Image from "next/image";
+import { DETAIL_IMAGE_QUALITY } from "@/lib/image-quality";
 import { motion, useReducedMotion } from "framer-motion";
 import { BookOpen, Calendar, ExternalLink, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { GalleryCertificate } from "@/app/certifications/data";
 import { panelItemVariants, reducedItemVariants } from "./CollapsePanel";
+import { IssuerMark } from "./IssuerMark";
 import { openVerifyUrl, trackCourseworkPage } from "./verify";
 
 /** Expanded body of a single-certificate row: inspectable thumbnail on the
@@ -51,6 +53,7 @@ export const SingleCertBody = ({
             alt={`${cert.title} ${artifactNoun} preview`}
             fill
             sizes="(max-width: 768px) 100vw, 340px"
+            quality={DETAIL_IMAGE_QUALITY}
             className={cn(
               cert.id === "g-2" ? "bg-white object-contain" : "object-cover",
               "transition-transform duration-700 group-hover/thumb:scale-105"
@@ -86,23 +89,7 @@ export const SingleCertBody = ({
                 : "relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line/10 bg-ink/5 p-1.5"
             }
           >
-            {cert.logoWordmark ? (
-              <Image
-                src={cert.logo}
-                alt={cert.issuer}
-                width={64}
-                height={8}
-                className="h-auto w-16 object-contain dark:invert"
-              />
-            ) : (
-              <Image
-                src={cert.logo}
-                alt={cert.issuer}
-                width={24}
-                height={24}
-                className="object-contain"
-              />
-            )}
+            <IssuerMark cert={cert} box={24} />
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate t-caption font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400">
@@ -132,6 +119,7 @@ export const SingleCertBody = ({
                 alt={`${cert.title} official badge`}
                 fill
                 sizes="128px"
+                quality={DETAIL_IMAGE_QUALITY}
                 className="relative object-contain drop-shadow-[0_6px_22px_rgba(37,99,235,0.55)]"
               />
             </div>
@@ -152,6 +140,7 @@ export const SingleCertBody = ({
                 alt=""
                 fill
                 sizes="128px"
+                quality={DETAIL_IMAGE_QUALITY}
                 className="rounded-[22%] object-contain"
               />
             </div>

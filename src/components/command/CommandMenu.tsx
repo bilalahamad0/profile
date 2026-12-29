@@ -200,7 +200,7 @@ export function CommandMenu() {
     },
     {
       id: "proj-adhan-ce",
-      label: "Adhan Caster — Cross-Browser Extension",
+      label: "Adhan Focus — Cross-Browser Extension",
       category: "Projects",
       icon: FolderKanban,
       keywords: ["extension", "chrome", "firefox", "edge", "opera", "prayer", "adhan"],

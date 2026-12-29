@@ -77,7 +77,7 @@ export function ExperienceTimeline() {
       </div>
 
       <h2 className="t-h3 text-ink mb-8 lg:mb-10 flex items-center gap-2">
-        <Briefcase className="w-6 h-6 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+        <Briefcase className="w-6 h-6 text-accent-ink" aria-hidden="true" />
         Professional Career Timeline
       </h2>
 
@@ -88,7 +88,7 @@ export function ExperienceTimeline() {
         {experienceData.map((exp, idx) => {
           const isEarlier = firstEarlierIndex >= 0 && idx >= firstEarlierIndex;
           const body = (
-            <div className="flex gap-4 group border border-transparent rounded-xl hover:border-line/20 hover:bg-ink/[0.03] transition-all duration-300 pr-2">
+            <div className="flex gap-4 group border border-transparent rounded-xl hover:border-line/20 hover:bg-ink/[0.03] ui-transition pr-2">
               {/* Logo + timeline connector */}
               <div className="flex flex-col items-center">
                 <div
@@ -119,7 +119,7 @@ export function ExperienceTimeline() {
                   <h3 className="text-lg font-semibold text-ink leading-tight whitespace-pre-line">
                     {exp.role}
                   </h3>
-                  <span className="font-medium tracking-tight text-emerald-700 dark:text-emerald-400 hover:opacity-80 transition-opacity duration-200">
+                  <span className="font-medium tracking-tight text-accent-ink">
                     {exp.company}
                   </span>
                 </div>

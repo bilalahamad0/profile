@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Compass, ShieldCheck, Cpu, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { AnimatedSection } from "@/components/experience/AnimatedSection";
 
 interface Pillar {
   icon: React.ElementType;
@@ -61,59 +62,57 @@ export function WhoIAmSection() {
 
       <div className="max-w-7xl mx-auto relative z-10 space-y-12 md:space-y-16">
         {/* Section Header */}
-        <div className="max-w-3xl space-y-4">
-          <div className="flex items-center gap-2 text-violet-700 dark:text-violet-400 font-mono t-label uppercase tracking-widest">
-            <div className="h-px w-6 bg-violet-500/50" />
+        <AnimatedSection className="max-w-3xl space-y-4">
+          <div className="flex items-center gap-2 t-eyebrow text-accent-ink">
+            <div className="h-px w-6 bg-accent-ink/50" />
             Engineering Philosophy &amp; Mindset
           </div>
           <h2 id="who-i-am-heading" className="t-h2 text-ink">
             The Architecture of{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-600 dark:from-violet-400 dark:via-blue-400 dark:to-cyan-400">
+            <span className="accent-em">
               System Validation
             </span>
           </h2>
-          <p className="t-lead text-ink-muted font-light leading-relaxed">
+          <p className="t-lead text-ink-muted">
             Software operating in the physical world cannot afford the luxury of undefined behavior.
             Here is the engineering mental model that guides my work across embedded systems, firmware, and autonomous ecosystems.
           </p>
-        </div>
+        </AnimatedSection>
 
         {/* 2x2 Grid of Philosophical Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <AnimatedSection delay={0.08} className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {PHILOSOPHY_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
               <SpotlightCard
                 key={pillar.title}
                 spotlightColor={pillar.spotlight}
-                className="p-8 sm:p-10 rounded-3xl border border-line/10 dark:border-line/[0.08] bg-surface-card/90 dark:bg-black/40 flex flex-col justify-between space-y-6 hover:border-line/20 transition-all duration-300"
+                className="p-8 sm:p-10 rounded-3xl"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="p-3 rounded-2xl bg-ink/[0.04] dark:bg-ink/[0.03] border border-line/10 w-fit">
                       <Icon className={`w-6 h-6 ${pillar.color}`} aria-hidden="true" />
                     </div>
-                    <span className="t-label font-mono uppercase text-ink-muted tracking-wider">
-                      Core Principle
-                    </span>
+                    <span className="t-eyebrow text-ink-muted">Core Principle</span>
                   </div>
                   <div>
                     <h3 className="t-h3 text-ink">{pillar.title}</h3>
-                    <p className={`t-small ${pillar.color} font-mono mt-1`}>
+                    <p className="t-small font-mono text-ink-muted mt-1">
                       {pillar.tagline}
                     </p>
                   </div>
-                  <p className="t-body text-ink-muted leading-relaxed font-light">
+                  <p className="t-body text-ink-muted">
                     {pillar.body}
                   </p>
                 </div>
               </SpotlightCard>
             );
           })}
-        </div>
+        </AnimatedSection>
 
         {/* Career Link Footer Banner */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-ink/[0.03] dark:bg-ink/[0.02] border border-line/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="p-6 sm:p-8 rounded-3xl glass-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1 max-w-xl">
             <h3 className="t-h3 text-ink">Proven Across 18+ Years of High-Stakes Launches</h3>
             <p className="t-small text-ink-muted">
@@ -122,7 +121,7 @@ export function WhoIAmSection() {
           </div>
           <Link
             href="/experience"
-            className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-ink text-surface font-semibold t-small hover:bg-ink/85 dark:hover:bg-zinc-200 transition-all shrink-0"
+            className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-ink text-surface font-semibold t-small hover:bg-ink/85 dark:hover:bg-zinc-200 active:translate-y-px ui-transition shrink-0"
           >
             <span>Full Career Roadmap</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />

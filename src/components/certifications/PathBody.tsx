@@ -60,7 +60,7 @@ export const PathBody = ({ path }: { path: LearningPathData }) => {
       <div className="flex items-center gap-3">
         <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line/10 bg-ink/5 p-1.5">
           {path.logo ? (
-            <Image src={path.logo} alt="" width={24} height={24} className="object-contain" />
+            <Image src={path.logo} alt="" width={24} height={24} sizes="24px" className="object-contain" />
           ) : (
             <BookOpen className="h-5 w-5 text-ink/70 dark:text-ink/60" aria-hidden />
           )}
