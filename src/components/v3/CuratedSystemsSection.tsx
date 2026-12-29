@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Activity, Radio, Cpu } from "lucide-react";
+import { ArrowRight, ExternalLink, Activity, Radio, Cpu, Globe } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { LazyLoopVideo } from "@/components/media/LazyLoopVideo";
 import { projectsData } from "@/data/portfolio";
 
-const FEATURED_SYSTEM_IDS = ["warn", "adhan", "adhan-ce"] as const;
+const FEATURED_SYSTEM_IDS = ["warn", "adhan", "adhan-ce", "home-stretch"] as const;
 
 const SYSTEM_CONFIGS: Record<
   (typeof FEATURED_SYSTEM_IDS)[number],
@@ -40,6 +40,14 @@ const SYSTEM_CONFIGS: Record<
     challenge:
       "Cross-browser WebExtension that synchronizes media state across all open browser tabs, automatically pausing audio and video streams at prayer times with state recovery across Chromium, Gecko, and Edge engines.",
   },
+  "home-stretch": {
+    icon: Globe,
+    spotlight: "rgba(20, 184, 166, 0.15)",
+    accentText: "text-emerald-700 dark:text-emerald-400",
+    categoryBadge: "3D Media & PWA",
+    challenge:
+      "Procedural 3D video factory (MakeHuman/MPFB, Three.js, Metal-accelerated Chromium, and Kokoro/Piper/Azure TTS) generating 480 videos across 8 tracks, paired with a 9-language frosted-glass PWA and Cloudflare Pages HTTP 206 Edge Functions.",
+  },
 };
 
 export function CuratedSystemsSection() {
@@ -74,7 +82,7 @@ export function CuratedSystemsSection() {
             </h2>
             <p className="t-lead text-ink-muted">
               A high-level view of production systems engineered outside the enterprise—combining
-              physical computing, automated ingestion, and browser runtime architectures.
+              physical computing, automated ingestion, browser runtime architectures, and 3D procedural web apps.
             </p>
           </div>
 
@@ -87,8 +95,8 @@ export function CuratedSystemsSection() {
           </Link>
         </div>
 
-        {/* 3 Columns Grid with Video Thumbnails */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        {/* 2x2 Grid with Video Thumbnails */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {systems.map(({ project, config }) => {
             const Icon = config.icon;
             const hasVideoThumb = Boolean(project.thumbnail?.endsWith(".mp4"));

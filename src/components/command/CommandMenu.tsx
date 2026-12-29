@@ -198,6 +198,22 @@ export function CommandMenu() {
       icon: FolderKanban,
       onSelect: () => { router.push("/projects#tmo"); setIsOpen(false); },
     },
+    {
+      id: "proj-adhan-ce",
+      label: "Adhan Caster — Cross-Browser Extension",
+      category: "Projects",
+      icon: FolderKanban,
+      keywords: ["extension", "chrome", "firefox", "edge", "opera", "prayer", "adhan"],
+      onSelect: () => { router.push("/projects#adhan-ce"); setIsOpen(false); },
+    },
+    {
+      id: "proj-home-stretch",
+      label: "Home Stretch Workouts (3D Multilingual PWA)",
+      category: "Projects",
+      icon: FolderKanban,
+      keywords: ["stretch", "workouts", "3d", "threejs", "pwa", "i18n", "cloudflare"],
+      onSelect: () => { router.push("/projects#home-stretch"); setIsOpen(false); },
+    },
 
     // Theme
     {

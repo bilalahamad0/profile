@@ -1,0 +1,73 @@
+---
+title: "Home Stretch Workouts: 480 3D Stretching Videos in 9 Languages"
+date: "2026-12-28"
+description: "How I built a procedural 3D stretching video factory and zero-build frosted-glass PWA — 30 workouts, 8 narrated video tracks, 9 RTL/LTR interfaces, and Safari byte-range streaming on Cloudflare Pages."
+tags: ["Three.js", "Blender", "Cloudflare Pages", "PWA", "i18n", "Claude Code", "Antigravity"]
+category: "Project Story"
+featured: false
+---
+
+> **Related project:** [Home Stretch Workouts](https://bilalahamad.com/projects#home-stretch) — live web app at **[home-stretch-workouts.pages.dev](https://home-stretch-workouts.pages.dev/#/)** · [system architecture](https://bilalahamad.com/architecture/home-stretch-workouts.html).
+
+## TL;DR
+
+Most stretching apps lock gentle routines behind subscriptions, require floor mats, or assume English fluency. I built **Home Stretch Workouts** to solve that for desk workers and older adults (40, 50, 60, and 70+): **30 standing and chair-only workouts** grouped into **9 curated programs**, delivered as an installable frosted-glass PWA with **480 narrated 720p videos** across **2 presenters** and **9 interface languages**.
+
+Instead of filming 480 clips in a studio, the entire media library is compiled from code: **MakeHuman + Blender/MPFB** character rigs, a **Three.js** pose solver rendered in headless Chromium over Metal GPU, **Kokoro / Piper / Azure Neural TTS** voice tracks, and a **Cloudflare Pages Function** serving HTTP `206 Partial Content` byte ranges so iPhone and Mac Safari play every stream reliably.
+
+<video
+  src="/videos/Home_Stretch_Workouts.mp4"
+  poster="/videos/posters/Home_Stretch_Workouts.jpg"
+  className="w-full rounded-2xl border border-white/10 my-6"
+  preload="none"
+  muted
+  loop
+  playsInline
+  controls
+  aria-label="Home Stretch Workouts — 3D animated stretching presenter across languages and chair/standing routines"
+/>
+
+## The Two-Part Architecture
+
+The repository splits cleanly into an **offline 3D video factory** (`pipeline/`) and a **zero-build static web app** (`web/` + `functions/`):
+
+| Layer | Responsibility |
+| :--- | :--- |
+| `pipeline/make_human.py` | Exports female and male MakeHuman base meshes via Blender + MPFB into `assets/models/*.glb`. |
+| `pipeline/render/` | Three.js scene, pose solver (`poses.js`), mirror-view camera symmetry, and step HUD (`hud.js`) rendered in Chromium with Metal GPU acceleration. |
+| `pipeline/tts.py` + `build.mjs` | Generates narration via Kokoro-82M (English), Piper (Hindi/Hindustani, Darija, Arabic male), and Azure Neural Speech (Odia, Spanish, Punjabi, Arabic female), synchronizing step timings before muxing MP4s with `ffmpeg`. |
+| `pipeline/catalog.mjs` | Indexes all 30 workouts, 60 posters, and 480 video files into `web/videos/catalog.json` with per-track durations and caption timestamps. |
+| `web/` + `functions/videos/[[path]].js` | Plain HTML, CSS, and ES modules — optical frosted glass (`optics.js`), offline service worker (`sw.js`), ETag self-updater (`update.js`), and a Cloudflare Pages Function for HTTP `206` byte-range streaming. |
+
+## Engineering Problems Worth Solving
+
+### 1. Rendering 480 Multilingual Videos Without Re-Rendering 3D 480 Times
+
+Each workout has a deterministic list of steps (pose target, on-screen caption, narration line). When `pipeline/build.mjs` renders a batch of languages together, step durations follow the longest narration across the group so the 3D WebGL frames are rendered **once per presenter**, then composited with each language's HUD captions (using bundled Noto Sans Oriya and Noto Sans Gurmukhi fonts where needed) and audio track. Languages rendered independently later (such as Odia or standalone Arabic/Hindi passes) record their own `duration` and step caption timestamps `t` directly inside `catalog.json`.
+
+### 2. Nine Interface Languages Across Eight Video Tracks
+
+Interface language and video track are decoupled in `catalog.json`:
+
+- **English (`en`)** → `english` track
+- **Hindi Devanagari (`hi`)** → `hindi` track (Devanagari captions drawn on video)
+- **Hinglish (`hinglish`) & Urdu (`ur`, RTL)** → shared `hindi-urdu` Roman-script video track, while the app UI displays native Devanagari or Nastaliq Urdu captions alongside the player
+- **Arabic (`ar`, RTL)**, **Moroccan Darija (`ary`, RTL)**, **Odia (`or`)**, **Spanish (`es`)**, and **Punjabi (`pa`)** → dedicated video tracks
+
+An automated static checker (`tools/i18n-check.mjs`) validates every key across 86 UI strings, 9 programs, 30 workouts (224 steps), Unicode script purity, spelled-out narration numbers, and Odia loanword final halants (`୍`), while `tools/i18n-ui-test.mjs` sweeps a 9 languages × 2 viewports × 7 routes Playwright Chromium matrix (126 page checks) to verify zero horizontal overflow or untranslated English fallback.
+
+### 3. Making iOS Safari & Installed PWAs Behave
+
+Three platform quirks shaped the frontend runtime:
+
+1. **Safari requires HTTP `206 Partial Content` for MP4 playback**, whereas Cloudflare Pages' static asset server returns `200 OK` with the whole file. Adding a 45-line Pages Function (`functions/videos/[[path]].js`) handles single byte-range requests on `/videos/*`, while `web/_routes.json` keeps posters and `catalog.json` on the fast static edge.
+2. **iOS Safari breaks autoplay between consecutive `<video>` elements** in a program queue. Keeping a **single `<video>` element** and swapping its `src` after the 5-second "Up next" countdown preserves playback continuity — including in full-screen.
+3. **Installed PWAs cache aggressively**, so `web/assets/update.js` polls `HEAD` ETags when the app returns to focus and every 15 minutes, reloading only when idle (never mid-workout or between program steps).
+
+## Frosted Glass Built for 40–70+ Readability
+
+`web/assets/optics.js` drives a lightweight optical model: a directional light vector that responds to mouse movement on desktop or device tilt on mobile, Chromium SVG displacement-map bezel refraction, and dark-tone detection when floating trays cross video frames. Just as important, every surface keeps WCAG AA contrast in light and dark mode and honors `prefers-reduced-motion`, `prefers-reduced-transparency`, and `prefers-contrast: more`.
+
+---
+
+*Built across 3 active days (52 commits, 11 merged PRs, ~8,456 LOC) with Claude Code and Antigravity. Try the live app at [home-stretch-workouts.pages.dev](https://home-stretch-workouts.pages.dev/#/) or explore the [AI Lab metrics](https://bilalahamad.com/projects#home-stretch).*

@@ -39,6 +39,7 @@ const REPO_MAP: Record<string, string> = {
   profile: "profile",
   tmo: "tmo",
   "adhan-ce": "adhan-ce",
+  "home-stretch": "home-stretch-workouts",
 };
 
 const REVALIDATE_SECONDS = 3600;

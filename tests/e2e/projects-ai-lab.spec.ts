@@ -14,7 +14,7 @@ import { test, expect } from '@playwright/test';
  *     on the client.
  */
 
-const AI_PROJECT_IDS = ['warn', 'adhan', 'tmo', 'adhan-ce', 'profile'];
+const AI_PROJECT_IDS = ['warn', 'adhan', 'tmo', 'adhan-ce', 'home-stretch', 'profile'];
 
 test.describe('AI Lab merged into /projects', () => {
   test('/ai permanently redirects to /projects', async ({ page }) => {
@@ -71,6 +71,8 @@ test.describe('AI Lab merged into /projects', () => {
     await page.goto('/projects');
     const row = page.locator('#ai-lab a[href="#adhan-ce"]').first();
     await expect(row).toBeAttached();
+    const homeStretchRow = page.locator('#ai-lab a[href="#home-stretch"]').first();
+    await expect(homeStretchRow).toBeAttached();
   });
 
   test('AI Lab is gone from the primary navigation', async ({ page }) => {

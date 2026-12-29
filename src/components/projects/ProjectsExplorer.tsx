@@ -153,10 +153,11 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
   };
 
   const repoKey: Record<string, string> = {
-    warn:    "warn",
-    adhan:   "adhan-api",
-    tmo:     "tmo",
-    profile: "profile",
+    warn:           "warn",
+    adhan:          "adhan-api",
+    tmo:            "tmo",
+    "home-stretch": "home-stretch-workouts",
+    profile:        "profile",
   };
 
   const videoLightboxPortal = videoLightbox && typeof document !== 'undefined'
@@ -266,7 +267,7 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
               { label: "Public Repos",  value: `${projectsData.length}+` },
               { label: "AI-Augmented",  value: `${Math.round(projectsData.reduce((acc, p) => acc + (p.aiContribution || 0), 0) / projectsData.filter(p => p.aiContribution).length)}%` },
               { label: "Languages",     value: "5+" },
-              { label: "Deployed Live", value: "5" },
+              { label: "Deployed Live", value: String(projectsData.filter((p) => Boolean(p.demo)).length) },
             ].map(({ label, value }) => (
               <div
                 key={label}
@@ -537,8 +538,8 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
                                 // pushes the map down), hence the two measured offsets.
                                 <DashboardFacade
                                   title={project.name}
-                                  label="Load live dashboard"
-                                  note="Live Plotly dashboard — loads on demand"
+                                  label={project.id === 'home-stretch' ? "Load live app" : "Load live dashboard"}
+                                  note={project.id === 'home-stretch' ? "Live 3D stretching PWA — loads on demand" : "Live Plotly dashboard — loads on demand"}
                                 >
                                   <iframe
                                     src={(project as any).dashboardSrc}

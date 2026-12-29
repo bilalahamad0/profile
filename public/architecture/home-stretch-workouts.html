@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>System Architecture — Home Stretch Workouts</title>
+<meta name="description" content="Architecture and automated 3D video generation pipeline behind Home Stretch Workouts — MakeHuman/MPFB characters, Three.js pose solver, Metal GPU headless Chromium rendering, Kokoro/Piper/Azure TTS, and a 9-language Cloudflare Pages PWA." />
+<meta name="color-scheme" content="dark" />
+<meta property="og:title" content="System Architecture — Home Stretch Workouts" />
+<meta property="og:description" content="How Home Stretch Workouts renders 480 narrated 3D stretching videos across 8 tracks and serves an installable 9-language frosted-glass PWA on Cloudflare Pages." />
+<style>
+  :root{
+    --bg:#09090b; --fg:#f4f4f5; --secondary:#a1a1aa; --caption:#8b8b93;
+    --radius:1rem;
+    --blue:96,165,250; --sky:56,189,248; --emerald:52,211,153;
+    --violet:167,139,250; --amber:251,191,36; --zinc:212,212,216;
+  }
+  *{box-sizing:border-box;}
+  html{font-size:16px; -webkit-text-size-adjust:100%;}
+  @media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth;} }
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden; line-height:1.6;
+  }
+  a{color:inherit;}
+  ::selection{background:rgba(52,211,153,.3);}
+
+  .t-h1{font-size:clamp(2.5rem,2.3rem + 1.3vw,3.5rem);line-height:1.06;font-weight:900;letter-spacing:-.04em;margin:0;}
+  .t-h2{font-size:clamp(1.75rem,1.5rem + 1.2vw,2.35rem);line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:0;}
+  .t-h3{font-size:clamp(1.15rem,1.1rem + .4vw,1.4rem);line-height:1.25;font-weight:600;letter-spacing:-.015em;margin:0;}
+  .t-lead{font-size:1.125rem;line-height:1.65;margin:0;}
+  .t-body{font-size:1rem;line-height:1.7;margin:0;}
+  .t-small{font-size:.875rem;line-height:1.5;margin:0;}
+  .t-caption{font-size:.75rem;line-height:1.45;margin:0;}
+  .t-label{font-size:.6875rem;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;font-weight:600;}
+
+  .sec{color:var(--secondary);} .cap{color:var(--caption);}
+  .grad{background:linear-gradient(135deg,#34d399 0%,#38bdf8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+  .glass-card{
+    backdrop-filter:blur(12px) saturate(140%); -webkit-backdrop-filter:blur(12px) saturate(140%);
+    background:rgba(18,18,20,.72); border:1px solid rgba(255,255,255,.07);
+    box-shadow:0 1px 3px rgba(0,0,0,.1),0 20px 40px -12px rgba(0,0,0,.35);
+  }
+
+  .blue{--c:var(--blue);} .sky{--c:var(--sky);} .emerald{--c:var(--emerald);}
+  .violet{--c:var(--violet);} .amber{--c:var(--amber);} .zinc{--c:var(--zinc);}
+  .icobox{
+    display:flex;align-items:center;justify-content:center;flex:none;border-radius:.75rem;
+    background:rgba(var(--c),.1); border:1px solid rgba(var(--c),.25); color:rgb(var(--c));
+  }
+  .chip{
+    display:inline-flex;align-items:center;border-radius:.375rem;padding:.25rem .5rem;
+    font-size:.75rem;font-weight:500;
+    background:rgba(var(--c),.1); border:1px solid rgba(var(--c),.22); color:rgb(var(--c));
+  }
+
+  .wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem;}
+  @media (min-width:1024px){ .wrap{padding:0 2rem;} }
+  section{position:relative;}
+
+  .topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(20px) saturate(180%);
+    background:rgba(9,9,11,.75);border-bottom:1px solid rgba(255,255,255,.06);}
+  .topbar .row{display:flex;align-items:center;justify-content:space-between;height:60px;gap:1rem;}
+  .mark{display:flex;flex-direction:column;line-height:1;}
+  .mark b{font-size:13px;font-weight:900;letter-spacing:.18em;}
+  .mark span{font-size:9px;font-weight:600;letter-spacing:.2em;color:var(--secondary);margin-top:2px;}
+  .navlinks{display:flex;align-items:center;gap:.5rem;}
+  .home-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.8125rem;font-weight:600;
+    color:var(--secondary);text-decoration:none;border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.03);border-radius:999px;padding:.4rem .85rem;transition:.2s;}
+  .home-link:hover{color:#fff;border-color:rgba(255,255,255,.22);}
+
+  .aurora{position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(ellipse 80% 40% at 50% -10%, rgba(52,211,153,.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 30% at 0% 0%, rgba(56,189,248,.06) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 30% at 100% 0%, rgba(167,139,250,.05) 0%, transparent 50%);}
+  .hero{padding:4.5rem 0 2.5rem;}
+  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.03);border-radius:999px;padding:.35rem .75rem;color:var(--secondary);}
+  .dot{width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block;
+    animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
+  .hero h1{margin-top:1.25rem;max-width:52rem;}
+  .hero .lead{margin-top:1.25rem;max-width:44rem;color:#d4d4d4;}
+  .stats{margin-top:2.25rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;max-width:48rem;}
+  @media (min-width:640px){ .stats{grid-template-columns:repeat(4,1fr);} }
+  .stat{border-radius:1rem;padding:1rem;}
+  .stat b{font-size:clamp(1.875rem,1.6rem + 1.4vw,2.5rem);font-weight:700;letter-spacing:-.02em;display:block;}
+  .stat span{color:var(--caption);margin-top:.25rem;display:block;}
+
+  .shead{margin-bottom:2.25rem;}
+  .shead .k{color:var(--caption);letter-spacing:.25em;}
+  .shead h2{margin-top:.6rem;}
+  .shead p{margin-top:.75rem;max-width:44rem;color:var(--secondary);}
+  .stack-section{padding:2.5rem 0;}
+  @media (min-width:640px){ .stack-section{padding:3.5rem 0;} }
+
+  .stack{position:relative;overflow:hidden;border-radius:1.5rem;}
+  .spine{position:absolute;left:44px;top:1.5rem;bottom:1.5rem;width:1px;
+    background:linear-gradient(to bottom,transparent,rgba(255,255,255,.2),transparent);}
+  .flow{position:absolute;left:44px;width:8px;height:8px;border-radius:50%;
+    transform:translateX(-50%);background:#34d399;
+    box-shadow:0 0 12px 3px rgba(52,211,153,.6);animation:flow 3.8s linear infinite;}
+  @keyframes flow{0%{top:2%;opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{top:98%;opacity:0;}}
+  .layers{position:relative;z-index:1;}
+  .layer{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.25rem;}
+  .layer + .layer{border-top:1px solid rgba(255,255,255,.06);}
+  .layer .icobox{width:48px;height:48px;}
+  .layer .lc{min-width:0;flex:1;}
+  .layer .lc h3{color:#fff;}
+  .layer .lc .ls{margin-top:.15rem;color:var(--secondary);}
+  .layer .chips{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.375rem;}
+
+  .track{position:relative;display:flex;flex-direction:column;gap:1.75rem;}
+  .lspine{position:absolute;left:28px;top:0;bottom:0;width:1px;
+    background:linear-gradient(to bottom,transparent,rgba(255,255,255,.15),transparent);}
+  .packet{position:absolute;left:28px;top:0;width:10px;height:10px;border-radius:50%;background:#fff;
+    box-shadow:0 0 16px 4px rgba(255,255,255,.7);transform:translate(-50%,-50%);
+    animation:travelY 4.5s ease-in-out infinite;}
+  @keyframes travelY{0%{top:0;}100%{top:100%;}}
+  .lnode{display:flex;gap:1rem;align-items:flex-start;position:relative;z-index:1;}
+  .lnode .icobox{width:56px;height:56px;border-radius:1rem;position:relative;}
+  .lnum{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;
+    background:var(--bg);border:1px solid rgba(255,255,255,.1);color:var(--secondary);
+    font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .lnode .ltext{padding-top:.35rem;}
+  .lnode .ltext b{display:block;font-size:.875rem;font-weight:600;color:#fff;}
+  .lnode .ltext span{display:block;font-size:.75rem;color:var(--secondary);margin-top:.15rem;max-width:13rem;}
+  @media (min-width:1024px){
+    .track{flex-direction:row;justify-content:space-between;gap:.75rem;}
+    .lnode{flex-direction:column;align-items:center;text-align:center;flex:1;min-width:0;}
+    .lnode .ltext{padding-top:0;margin-top:.85rem;}
+    .lnode .ltext span{margin-left:auto;margin-right:auto;}
+    .lspine{left:0;right:0;top:28px;bottom:auto;width:auto;height:1px;
+      background:linear-gradient(to right,transparent,rgba(255,255,255,.15),transparent);}
+    .packet{left:0;top:28px;animation-name:travelX;}
+  }
+  @keyframes travelX{0%{left:0;}100%{left:100%;}}
+
+  .pipes{display:flex;flex-direction:column;gap:1rem;}
+  .pipe{border-radius:1.5rem;padding:1.25rem;}
+  @media (min-width:640px){ .pipe{padding:1.5rem;} }
+  .pipe .ph{display:flex;align-items:center;gap:.75rem;margin-bottom:1.1rem;}
+  .pipe .ph .icobox{width:44px;height:44px;}
+  .pipe .ph h3{color:#fff;}
+  .pipe .ph .ps{margin-top:.1rem;color:var(--secondary);}
+  .pchips{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .375rem;list-style:none;margin:0;padding:0;}
+  .pchips li{display:flex;align-items:center;gap:.375rem;}
+  .pchip{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--secondary);
+    border-radius:.5rem;padding:.375rem .625rem;font-size:.75rem;font-weight:500;
+    transition:background .3s,border-color .3s,color .3s,transform .3s,box-shadow .3s;}
+  .pchip.active{background:rgba(var(--c),.12);border-color:rgba(var(--c),.55);color:rgb(var(--c));
+    box-shadow:0 0 24px -6px rgba(var(--c),.65);transform:scale(1.06);}
+  .parrow{width:14px;height:14px;color:#3f3f46;transition:color .3s;flex:none;}
+  .parrow.active{color:rgb(var(--c));}
+
+  .principles{display:grid;grid-template-columns:1fr;gap:1rem;}
+  @media (min-width:640px){ .principles{grid-template-columns:repeat(2,1fr);} }
+  @media (min-width:1024px){ .principles{grid-template-columns:repeat(4,1fr);} }
+  .pcard{height:100%;border-radius:1rem;border:1px solid rgba(255,255,255,.06);
+    background:rgba(255,255,255,.02);padding:1.25rem;
+    transition:border-color .3s,box-shadow .3s,transform .3s;}
+  .pcard:hover{border-color:rgba(var(--c),.4);box-shadow:0 0 45px -10px rgba(var(--c),.5);transform:translateY(-2px);}
+  .pcard .icobox{width:40px;height:40px;border-radius:.625rem;margin-bottom:1rem;}
+  .pcard h3{color:#fff;}
+  .pcard p{margin-top:.5rem;color:var(--secondary);}
+
+  footer{border-top:1px solid rgba(255,255,255,.06);margin-top:1rem;}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
+    padding:2rem 0;color:var(--caption);}
+  .foot a{color:var(--secondary);text-decoration:none;font-weight:600;}
+  .foot a:hover{color:#fff;}
+  .foot .links{display:flex;gap:1.25rem;}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  .grid-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:46px 46px;
+    -webkit-mask-image:radial-gradient(ellipse 75% 55% at 50% 25%,black,transparent);
+    mask-image:radial-gradient(ellipse 75% 55% at 50% 25%,black,transparent);}
+
+  svg.ic{width:1.25rem;height:1.25rem;stroke:currentColor;fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round;}
+  .lnode svg.ic{width:1.5rem;height:1.5rem;}
+  .pcard svg.ic,.pipe .ph svg.ic{width:1.25rem;height:1.25rem;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<div class="topbar">
+  <div class="wrap row">
+    <div class="mark"><b>HOME STRETCH</b><span>WORKOUTS ARCHITECTURE</span></div>
+    <div class="navlinks">
+      <a class="home-link" href="https://home-stretch-workouts.pages.dev/#/" target="_blank" rel="noopener">
+        Live App
+        <svg class="ic" style="width:.85rem;height:.85rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+      <a class="home-link" href="https://bilalahamad.com/projects#home-stretch">
+        Back to Portfolio
+      </a>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span class="t-label">System Architecture</span></span>
+    <h1 class="t-h1">How <span class="grad">Home Stretch Workouts</span> renders &amp; ships 480 videos</h1>
+    <p class="t-lead lead">A two-part system: an offline 3D rendering and neural TTS factory that compiles 30 stretching definitions into 480 multilingual MP4s, paired with a zero-build frosted-glass PWA served from Cloudflare Pages with Safari byte-range streaming.</p>
+    <div class="stats">
+      <div class="stat glass-card"><b>480</b><span class="t-label">Narrated videos</span></div>
+      <div class="stat glass-card"><b>30</b><span class="t-label">Workouts · 9 programs</span></div>
+      <div class="stat glass-card"><b>9</b><span class="t-label">RTL &amp; LTR languages</span></div>
+      <div class="stat glass-card"><b>0</b><span class="t-label">Frontend build steps</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="stack-section">
+    <div class="wrap">
+      <div class="shead reveal">
+        <p class="t-label k">The Stack</p>
+        <h2 class="t-h2">From 3D rig to edge-streamed PWA</h2>
+        <p class="t-body">Every workout moves from procedural pose graphs and neural speech synthesis down into a static video catalog served globally with Safari range-request support.</p>
+      </div>
+      <div class="stack glass-card reveal">
+        <div class="spine" aria-hidden="true"></div>
+        <span class="flow" style="animation-delay:0s" aria-hidden="true"></span>
+        <span class="flow" style="animation-delay:1.25s" aria-hidden="true"></span>
+        <span class="flow" style="animation-delay:2.5s" aria-hidden="true"></span>
+        <div class="layers" id="layers"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack-section">
+    <div class="wrap">
+      <div class="shead reveal">
+        <p class="t-label k">Playback &amp; Streaming Lifecycle</p>
+        <h2 class="t-h2">How a workout plays on iOS, Android &amp; Desktop</h2>
+        <p class="t-body">Safari refuses to play MP4s without HTTP 206 Partial Content. Cloudflare Pages' static server returns 200, so a dedicated Pages Function bridges the gap without touching posters or catalog JSON.</p>
+      </div>
+      <div class="reveal">
+        <div class="track" id="track">
+          <div class="lspine" aria-hidden="true"></div>
+          <span class="packet" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack-section">
+    <div class="wrap">
+      <div class="shead reveal">
+        <p class="t-label k">Pipelines</p>
+        <h2 class="t-h2">Automated rendering, localization &amp; QA</h2>
+        <p class="t-body">Three deterministic pipelines keep 480 videos, 9 languages, and offline PWA updates synchronized.</p>
+      </div>
+      <div class="pipes" id="pipes"></div>
+    </div>
+  </section>
+
+  <section class="stack-section">
+    <div class="wrap">
+      <div class="shead reveal">
+        <p class="t-label k">System Design</p>
+        <h2 class="t-h2">Engineering decisions behind the app</h2>
+        <p class="t-body">Designed for adults over 40–70+ on phones: accessible contrast, single-player iOS autoplay continuity, and zero-downtime updates.</p>
+      </div>
+      <div class="principles" id="principles"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="t-small">&copy; <span id="yr">2026</span> Bilal Ahamad · Home Stretch Workouts Architecture</span>
+    <span class="links t-small">
+      <a href="https://home-stretch-workouts.pages.dev/#/" target="_blank" rel="noopener">Live App</a>
+      <a href="https://bilalahamad.com/projects#home-stretch">Portfolio Card</a>
+      <span class="cap">Built using AI</span>
+    </span>
+  </div>
+</footer>
+
+<script>
+const ICONS = {
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20a15.3 15.3 0 0 1 0-20"/>',
+  cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.8A3.5 3.5 0 0 0 6.5 19z"/>',
+  server:'<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
+  cursor:'<path d="m9 9 5 12 1.8-5.2L21 14z"/><path d="M7.2 2.2 8 5.1M5.1 8 2.2 7.2M14 4.1 12 6M6 12l-1.9 2"/>',
+  database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+  network:'<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M12 12H5v4M12 12h7v4"/>',
+  filecode:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 13-2 2 2 2M15 13l2 2-2 2"/>',
+  cpu:'<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+  layers:'<path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+  gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  access:'<circle cx="12" cy="4" r="1"/><path d="m18 19-1-7-5 .5M6 19l1-7 5 .5M12 5v8M9 7h6"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  workflow:'<rect x="3" y="3" width="8" height="8" rx="1"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="1"/>'
+};
+const ico = (name) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]||''}</svg>`;
+
+const LAYERS = [
+  {icon:'cpu',acc:'emerald',title:'3D Character &amp; Pose Engine',sub:'MakeHuman base meshes rigged via Blender MPFB and animated in Three.js',items:['make_human.py','assets/models/*.glb','poses.js inverse-style solver','mirror-view symmetry']},
+  {icon:'filecode',acc:'blue',title:'Headless Video &amp; TTS Factory',sub:'Synchronizes step timings to spoken narration across 8 audio/caption tracks',items:['build.mjs · Chromium + Metal','Kokoro-82M (en)','Piper (hi, ary, ar)','Azure Neural (or, es, pa, ar-F)','ffmpeg MP4 muxing']},
+  {icon:'database',acc:'emerald',title:'Static Catalog &amp; Media Store',sub:'480 MP4s, 60 JPG posters, and per-track step timings indexed into JSON',items:['catalog.json (30 workouts)','programs.json (9 programs)','per-track duration &amp; steps']},
+  {icon:'cloud',acc:'sky',title:'Cloudflare Pages &amp; Edge Function',sub:'Static assets served from CDN while /videos/* routes through Range handler',items:['web/_routes.json','functions/videos/[[path]].js','HTTP 206 Partial Content','Safari iOS/macOS support']},
+  {icon:'layers',acc:'violet',title:'Frosted-Glass Optical PWA',sub:'Zero-build ES modules with tilt/pointer lighting, SVG refraction, and offline shell',items:['optics.js','sw.js offline cache','update.js ETag reloader','install.js A2HS','WCAG AA + RTL']}
+];
+document.getElementById('layers').innerHTML = LAYERS.map(l => `
+  <div class="layer ${l.acc}">
+    <div class="icobox">${ico(l.icon)}</div>
+    <div class="lc">
+      <h3 class="t-h3">${l.title}</h3>
+      <p class="t-caption ls">${l.sub}</p>
+      <div class="chips">${l.items.map(i=>`<span class="chip">${i}</span>`).join('')}</div>
+    </div>
+  </div>`).join('');
+
+const STEPS = [
+  {icon:'cursor',acc:'zinc',title:'Tap Workout',sub:'Hash route #/workout/id?lang=ur'},
+  {icon:'database',acc:'emerald',title:'Resolve Variant',sub:'Map UI lang → video track + steps'},
+  {icon:'cloud',acc:'sky',title:'Range Request',sub:'Browser requests bytes=0- for MP4'},
+  {icon:'server',acc:'blue',title:'Pages Function',sub:'Slices asset buffer → 206 Partial'},
+  {icon:'activity',acc:'violet',title:'Seamless Chain',sub:'Reuses 1 player for iOS autoplay'},
+  {icon:'globe',acc:'emerald',title:'Auto-Update',sub:'ETag HEAD poll refreshes idle PWA'}
+];
+const track = document.getElementById('track');
+track.insertAdjacentHTML('beforeend', STEPS.map((s,i)=>`
+  <div class="lnode ${s.acc}">
+    <div class="icobox">${ico(s.icon)}<span class="lnum">${i+1}</span></div>
+    <div class="ltext"><b>${s.title}</b><span>${s.sub}</span></div>
+  </div>`).join(''));
+
+const PIPELINES = [
+  {icon:'cpu',acc:'emerald',title:'3D Video Compilation (pipeline/build.mjs)',sub:'Renders shared 3D frames once per presenter, then composites per-language HUD captions &amp; audio',
+   steps:['Generate TTS WAVs','Measure step timings','Render 3D WebGL frames','Composite HUD + Noto fonts','Mux 1280×720 MP4s','Rebuild catalog.json']},
+  {icon:'shield',acc:'blue',title:'9-Language i18n Verification (tools/i18n-check.mjs + i18n-ui-test.mjs)',sub:'Static Unicode script/pitfall assertions plus a 126-screen Chromium layout matrix across mobile &amp; desktop',
+   steps:['86 UI keys × 9 langs','30 workouts × 224 steps','Odia halant + RTL check','Catalog byte-size match','Playwright 9×2×7 UI audit']},
+  {icon:'cloud',acc:'violet',title:'Zero-Build Deployment &amp; Self-Updating PWA',sub:'Push to main deploys static web/ + Cloudflare Pages Function; installed apps self-refresh when idle',
+   steps:['git push main','Cloudflare Pages deploy','ETag HEAD poll (15m)','Wait for video idle','Reload cleanly']}
+];
+document.getElementById('pipes').innerHTML = PIPELINES.map(p=>`
+  <div class="pipe glass-card ${p.acc} reveal">
+    <div class="ph">
+      <div class="icobox">${ico(p.icon)}</div>
+      <div><h3 class="t-h3">${p.title}</h3><p class="t-caption ps">${p.sub}</p></div>
+    </div>
+    <ol class="pchips">${p.steps.map((s,i)=>`
+      <li><span class="pchip">${s}</span>${i<p.steps.length-1?`<svg class="parrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`:''}</li>`).join('')}</ol>
+  </div>`).join('');
+
+const PRINCIPLES = [
+  {icon:'access',acc:'emerald',title:'Built for 40–70+ readability',body:'Standing &amp; chair-only routines, WCAG AA contrast in light/dark, reduced-motion, reduced-transparency, and high-contrast modes.'},
+  {icon:'layers',acc:'sky',title:'Optical glass physics',body:'optics.js computes a directional light vector from device tilt or pointer and generates SVG bezel refraction maps on Chromium.'},
+  {icon:'workflow',acc:'blue',title:'Single-player iOS continuity',body:'Programs swap video src on one element instead of mounting new players, preserving Safari autoplay permission across routines.'},
+  {icon:'gauge',acc:'violet',title:'Zero-build static runtime',body:'Plain HTML, CSS, and ES modules with no bundler or framework — deploys directly and survives ETag-driven idle reloads.'}
+];
+document.getElementById('principles').innerHTML = PRINCIPLES.map(p=>`
+  <div class="reveal"><div class="pcard ${p.acc}">
+    <div class="icobox">${ico(p.icon)}</div>
+    <h3 class="t-h3">${p.title}</h3>
+    <p class="t-small">${p.body}</p>
+  </div></div>`).join('');
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{rootMargin:'-60px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(reduce){ document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')); }
+
+if(!reduce){
+  document.querySelectorAll('.pipe').forEach((pipe,pi)=>{
+    const chips = [...pipe.querySelectorAll('.pchip')];
+    const arrows = [...pipe.querySelectorAll('.parrow')];
+    let i = 0;
+    const tick = ()=>{
+      chips.forEach((c,ci)=>c.classList.toggle('active', ci===i));
+      arrows.forEach((a,ai)=>a.classList.toggle('active', ai===i));
+      i = (i+1) % chips.length;
+    };
+    setTimeout(()=>{ tick(); setInterval(tick, 1100); }, pi*380);
+  });
+}
+</script>
+</body>
+</html>

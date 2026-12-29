@@ -87,7 +87,7 @@ describe("GET /api/ai-metrics", () => {
     expect(response.headers.get("Cache-Control")).toBe(
       "public, s-maxage=3600, stale-while-revalidate=7200"
     );
-    expect(fetchMock).toHaveBeenCalledTimes(5);
+    expect(fetchMock).toHaveBeenCalledTimes(6);
 
     const calledUrls = fetchMock.mock.calls.map(([input]) => String(input));
     expect(calledUrls).toEqual([
@@ -96,6 +96,7 @@ describe("GET /api/ai-metrics", () => {
       "https://raw.githubusercontent.com/bilalahamad0/profile/main/ai-metrics.json",
       "https://raw.githubusercontent.com/bilalahamad0/tmo/main/ai-metrics.json",
       "https://raw.githubusercontent.com/bilalahamad0/adhan-ce/main/ai-metrics.json",
+      "https://raw.githubusercontent.com/bilalahamad0/home-stretch-workouts/main/ai-metrics.json",
     ]);
 
     for (const [, init] of fetchMock.mock.calls) {
@@ -134,6 +135,6 @@ describe("GET /api/ai-metrics", () => {
 
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual({});
-    expect(fetchMock).toHaveBeenCalledTimes(5);
+    expect(fetchMock).toHaveBeenCalledTimes(6);
   });
 });

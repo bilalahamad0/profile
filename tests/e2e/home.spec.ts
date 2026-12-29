@@ -36,10 +36,11 @@ test.describe('Homepage E2E', () => {
     await expect(curatedSystems.getByText('US Live Layoff Monitoring Dashboard')).toBeVisible();
     await expect(curatedSystems.getByText('Smart-Home IoT Media Caster')).toBeVisible();
     await expect(curatedSystems.getByText('Adhan Caster — Cross-Browser Extension')).toBeVisible();
+    await expect(curatedSystems.getByText('Home Stretch Workouts')).toBeVisible();
 
     // Verify video thumbnails are rendered
     const videos = curatedSystems.locator('video');
-    await expect(videos).toHaveCount(3);
+    await expect(videos).toHaveCount(4);
 
     // Take component screenshots
     if (await curatedSystems.count() > 0) {

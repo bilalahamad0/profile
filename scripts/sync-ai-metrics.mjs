@@ -58,6 +58,7 @@ const REPO_MAP = {
   profile: 'profile',
   tmo: 'tmo',
   'adhan-ce': 'adhan-ce',
+  'home-stretch': 'home-stretch-workouts',
 };
 
 // The project whose source lives in THIS working tree (recompute locally instead of cloning).
