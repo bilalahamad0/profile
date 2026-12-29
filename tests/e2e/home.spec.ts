@@ -37,6 +37,7 @@ test.describe('Homepage E2E', () => {
     await expect(curatedSystems.getByText('Smart-Home IoT Media Caster')).toBeVisible();
     await expect(curatedSystems.getByText('Adhan Focus — Cross-Browser Extension')).toBeVisible();
     await expect(curatedSystems.getByText('Home Stretch Workouts')).toHaveCount(0);
+    await expect(curatedSystems.getByText('USCIS 128 Civics Test Master')).toHaveCount(0);
 
     // Verify video thumbnails are rendered
     const videos = curatedSystems.locator('video');

@@ -124,6 +124,26 @@ const nextConfig: NextConfig = {
         destination: "/projects?project=home-stretch",
         permanent: true,
       },
+      {
+        source: "/civics-128",
+        destination: "/projects?project=civics-128",
+        permanent: true,
+      },
+      {
+        source: "/civics-128/:path*",
+        destination: "/projects?project=civics-128",
+        permanent: true,
+      },
+      {
+        source: "/civics_128_app",
+        destination: "/projects?project=civics-128",
+        permanent: true,
+      },
+      {
+        source: "/civics_128_app/:path*",
+        destination: "/projects?project=civics-128",
+        permanent: true,
+      },
       // Direct shareable calendar & booking shortcuts that route visitors
       // to the on-site scheduler on /contact with automatic loading and scrolling
       {
@@ -190,7 +210,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' https://bilalahamad0.github.io https://home-stretch-workouts.pages.dev https://www.youtube.com https://calendar.google.com; frame-ancestors 'self' https://vercel.com https://*.vercel.com; media-src 'self' https: data: blob:;"
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' https://bilalahamad0.github.io https://home-stretch-workouts.pages.dev https://civics-128-app.pages.dev https://www.youtube.com https://calendar.google.com; frame-ancestors 'self' https://vercel.com https://*.vercel.com; media-src 'self' https: data: blob:;"
           },
           {
             key: "X-Content-Type-Options",

@@ -14,7 +14,7 @@ import { test, expect } from '@playwright/test';
  *     on the client.
  */
 
-const AI_PROJECT_IDS = ['warn', 'adhan', 'tmo', 'adhan-ce', 'home-stretch', 'profile'];
+const AI_PROJECT_IDS = ['warn', 'adhan', 'tmo', 'adhan-ce', 'home-stretch', 'civics-128', 'profile'];
 
 test.describe('AI Lab merged into /projects', () => {
   test('/ai permanently redirects to /projects', async ({ page }) => {
@@ -73,6 +73,21 @@ test.describe('AI Lab merged into /projects', () => {
     await expect(row).toBeAttached();
     const homeStretchRow = page.locator('#ai-lab a[href="#home-stretch"]').first();
     await expect(homeStretchRow).toBeAttached();
+    const civicsRow = page.locator('#ai-lab a[href="#civics-128"]').first();
+    await expect(civicsRow).toBeAttached();
+  });
+
+  test('USCIS 128 Civics Test Master card renders with live app facade, links, and AI breakdown', async ({ page }) => {
+    await page.goto('/projects#civics-128');
+    const card = page.locator('#civics-128');
+    await expect(card).toBeVisible();
+    await expect(card).toContainText('USCIS 128 Civics Test Master');
+    await expect(card.locator('a[href="https://github.com/bilalahamad0/civics_128_app"]')).toBeVisible();
+    await expect(card.locator('a[href="https://bilalahamad.com/architecture/civics-128.html"]')).toBeVisible();
+    await expect(card.locator('a[href="https://civics-128-app.pages.dev/"]')).toBeVisible();
+    await expect(card.locator('a[href="/blog/civics-128-story"]')).toBeVisible();
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator('iframe[src="https://civics-128-app.pages.dev/"]')).toBeAttached();
   });
 
   test('AI Lab is gone from the primary navigation', async ({ page }) => {

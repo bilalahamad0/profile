@@ -20,6 +20,7 @@ describe("AILabSection — Metrics at a Glance", () => {
     expect(screen.getAllByText("24 / 24").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("65 / 68").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("11 / 11").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("5 / 5").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("285 / 364").length).toBeGreaterThanOrEqual(1);
   });
 

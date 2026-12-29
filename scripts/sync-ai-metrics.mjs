@@ -59,6 +59,7 @@ const REPO_MAP = {
   tmo: 'tmo',
   'adhan-ce': 'adhan-ce',
   'home-stretch': 'home-stretch-workouts',
+  'civics-128': 'civics_128_app',
 };
 
 // The project whose source lives in THIS working tree (recompute locally instead of cloning).

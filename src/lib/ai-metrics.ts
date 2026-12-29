@@ -40,6 +40,7 @@ const REPO_MAP: Record<string, string> = {
   tmo: "tmo",
   "adhan-ce": "adhan-ce",
   "home-stretch": "home-stretch-workouts",
+  "civics-128": "civics_128_app",
 };
 
 const REVALIDATE_SECONDS = 3600;

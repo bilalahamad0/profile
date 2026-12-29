@@ -157,7 +157,13 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
     adhan:          "adhan-api",
     tmo:            "tmo",
     "home-stretch": "home-stretch-workouts",
+    "civics-128":   "civics_128_app",
     profile:        "profile",
+  };
+
+  const dashboardFacadeCopy: Record<string, { label: string; note: string }> = {
+    "home-stretch": { label: "Load live app", note: "Live 3D stretching PWA — loads on demand" },
+    "civics-128":   { label: "Load live app", note: "Live USCIS 128 Civics PWA — loads on demand" },
   };
 
   const videoLightboxPortal = videoLightbox && typeof document !== 'undefined'
@@ -532,8 +538,8 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
                                 // pushes the map down), hence the two measured offsets.
                                 <DashboardFacade
                                   title={project.name}
-                                  label={project.id === 'home-stretch' ? "Load live app" : "Load live dashboard"}
-                                  note={project.id === 'home-stretch' ? "Live 3D stretching PWA — loads on demand" : "Live Plotly dashboard — loads on demand"}
+                                  label={dashboardFacadeCopy[project.id]?.label ?? "Load live dashboard"}
+                                  note={dashboardFacadeCopy[project.id]?.note ?? "Live Plotly dashboard — loads on demand"}
                                 >
                                   <iframe
                                     src={(project as any).dashboardSrc}

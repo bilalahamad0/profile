@@ -1,0 +1,56 @@
+---
+title: "USCIS 128 Civics Test Master: Offline-First Prep & Cinema Coursework"
+date: "2026-10-23"
+description: "How I built an offline-first USCIS 128 Naturalization Test PWA with 52-jurisdiction state data, trilingual EN/ES/HI support, an Anime Sensei animated classroom, and Firebase Cloud sync on Cloudflare Pages."
+tags: ["PWA", "Firebase", "Firestore", "Cloudflare Pages", "JavaScript", "Web Speech API", "Antigravity"]
+category: "Project Story"
+featured: false
+---
+
+> **Related project:** [USCIS 128 Civics Test Master](https://bilalahamad.com/projects#civics-128) — live web app at **[civics-128-app.pages.dev](https://civics-128-app.pages.dev/)** · [system architecture](https://bilalahamad.com/architecture/civics-128.html).
+
+## TL;DR
+
+Preparing for the USCIS 128-question naturalization civics test usually means juggling static PDFs, outdated governor/senator lists, and paid flashcard apps that drop your progress when you switch devices. I built **USCIS 128 Civics Test Master** in **2 days** across **25 commits** and **5 merged PRs** using Antigravity (Gemini 3.8 Flash): an installable, offline-first PWA covering all **128 official questions**, **52 states and territories**, **3 languages (English, Spanish, and Hindi)**, an **Animated Cinema Coursework** classroom, and real-time **Firebase Auth + Cloud Firestore** sync hosted on **Cloudflare Pages**.
+
+<video
+  src="/videos/Civics_128_App.mp4"
+  poster="/videos/posters/Civics_128_App.jpg"
+  className="w-full rounded-2xl border border-white/10 my-6"
+  preload="none"
+  muted
+  loop
+  playsInline
+  controls
+  aria-label="USCIS 128 Civics Test Master — 3D flashcards, Animated Coursework Cinema, Oral Exam Simulator, and Readiness dashboard"
+/>
+
+## Architecture & Build Compiler
+
+Rather than maintaining a heavy frontend bundler, `build.py` acts as a deterministic single-file compiler that injects the curated datasets directly into modular HTML/JS templates and mirrors all runtime assets into `dist/` for Cloudflare Pages:
+
+| Layer | Responsibility |
+| :--- | :--- |
+| `civics128_full.json` & `states_data.json` | Complete 128-question USCIS pool (with 65/20 exemption and amended badges) plus governors, U.S. senators, capitals, and congressional districts across 52 jurisdictions. |
+| `generate_translations.py` → `civics_translations.json` | Pre-generates Spanish (`es`) and Hindi (`hi`) translations for questions, accepted answers, study tips, and animated coursework explanations. |
+| `template_head.html`, `template_body.html`, `template_script.js` | Five dedicated learning views, interactive 3D card flips, Web Speech API TTS synthesis, Web Audio API feedback cues, and mobile bottom navigation dock. |
+| `firestore.rules` & Cloud Sync | Default-deny Cloud Firestore security rules enforcing `request.auth.uid == userId`, immutable identity fields, and strict schema validation for study progress. |
+| `sw.js` & `_headers` | Stale-while-revalidate service worker (`civics-128-v4.0`) for offline study paired with `no-cache` HTML headers on Cloudflare Pages so updates propagate immediately. |
+
+## Key Engineering Highlights
+
+### 1. Zero-Friction Migration from Local WebCrypto to Firebase Cloud
+
+The app launched with a zero-cost client-side **W3C WebCrypto SHA-256** credential vault stored in `localStorage`. When **Firebase Authentication** (Email/Password + Google Sign-In) and **Cloud Firestore** offline persistence were added in PR #4, existing users were not forced to re-register: on login, `handleLogin()` verifies legacy local hashes and transparently migrates the account and all mastered/starred/simulator history into Firestore.
+
+### 2. Animated Coursework Cinema with Multi-Phase Narration
+
+To make long study sessions engaging, the **5. Animated Coursework** tab pairs an SVG chalkboard with an animated **Professor Civics** avatar (blinking eyes, talking mouth keyframes, and baton animation) synchronized to Web Speech synthesis across **8 curriculum units**. Study tips stay hidden behind a reveal placeholder until narration reaches them—and accepted answers automatically stay concealed while the inline **Pop Quiz** is active.
+
+### 3. Official Oral Exam Simulator & 4-Tier Readiness
+
+Because the naturalization interview is an oral exam rather than multiple-choice, the **3. Challenge & Simulator** tab implements the USCIS protocol: up to **20 randomized questions**, passing immediately at **12 correct** or concluding at **9 misses**. Progress feeds a **4-Tier Readiness** meter (`Tier 1: Getting Started` → `Tier 4: Interview Ready`), daily practice streak tracking, and a targeted **Trouble Questions** review queue.
+
+---
+
+*Built across 2 active days (25 commits, 5 merged PRs, ~8,899 source LOC, 170.5M Antigravity tokens) with Gemini 3.8 Flash. Try the live app at [civics-128-app.pages.dev](https://civics-128-app.pages.dev/) or explore the [AI Lab metrics](https://bilalahamad.com/projects#civics-128).*
