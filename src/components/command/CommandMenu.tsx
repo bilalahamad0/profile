@@ -285,11 +285,11 @@ export function CommandMenu() {
       <button
         onClick={() => setIsOpen(true)}
         className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ink/[0.04] hover:bg-ink/[0.08] border border-line/10 t-caption font-mono text-ink-muted hover:text-ink transition-all cursor-pointer"
-        aria-label="Open Command Menu (Press ⌘K)"
+        aria-label="⌘K Open Command Menu"
         title="Press ⌘K to open command menu"
       >
         <Search className="w-3 h-3 text-ink-muted" aria-hidden="true" />
-        <span className="text-[10px] tracking-tight">⌘K</span>
+        <span className="text-[10px] tracking-tight"><span aria-hidden="true">⌘</span>K</span>
       </button>
 
       {/* ── Modal Backdrop & Dialog ──

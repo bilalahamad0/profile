@@ -136,7 +136,6 @@ export function BookingEmbed() {
             <button
               type="button"
               onClick={() => setLoaded(true)}
-              aria-label="Load booking calendar — book a 1:1 call with Bilal Ahamad"
               className="group/facade flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border border-line/10 bg-gradient-to-br from-ink/[0.07] via-ink/[0.05] to-ink/[0.03] px-6 py-16 sm:py-20 text-center transition-colors hover:from-ink/[0.10] hover:via-ink/[0.07] hover:to-ink/[0.05] dark:from-zinc-900/90 dark:via-zinc-900/70 dark:to-zinc-800/60 dark:hover:from-zinc-900/80 dark:hover:via-zinc-900/60 dark:hover:to-zinc-800/50"
             >
               <CalendarClock className="w-8 h-8 text-blue-700 dark:text-blue-400" aria-hidden="true" />
@@ -146,7 +145,7 @@ export function BookingEmbed() {
               </span>
               <span className="mt-1 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 backdrop-blur-md border border-white/20 t-small font-black uppercase tracking-widest text-white shadow-xl transition-all group-hover/facade:bg-blue-700 group-hover/facade:scale-105 dark:bg-blue-500/80 dark:group-hover/facade:bg-blue-500">
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                Load calendar
+                Load booking calendar
               </span>
             </button>
           )}
