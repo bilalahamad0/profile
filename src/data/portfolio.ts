@@ -409,7 +409,7 @@ const allProjectsData = [
         store: "Chrome Web Store",
         status: "live",
         url: "https://chromewebstore.google.com/detail/adhan-focus-muslim-prayer/jfjknglldcdminelckmmfdbnlikiogia",
-        version: "2.1.5",
+        version: "2.1.6",
         listingName: "Adhan Focus: Muslim Prayer Times & Auto-Pause",
       },
       {
@@ -417,7 +417,7 @@ const allProjectsData = [
         store: "Firefox Add-ons",
         status: "live",
         url: "https://addons.mozilla.org/en-US/firefox/addon/adhan-caster-prayer-times/",
-        version: "2.1.5",
+        version: "2.1.6",
         listingName: "Adhan Focus: Muslim Prayer Times & Auto-Pause",
       },
       {
@@ -425,7 +425,7 @@ const allProjectsData = [
         store: "Edge Add-ons",
         status: "live",
         url: "https://microsoftedge.microsoft.com/addons/detail/adhan-caster-muslim-pray/kapmpaofgphfbkpkmhhiooafplhckblg",
-        version: "2.1.4",
+        version: "2.1.5",
         listingName: "Adhan Focus: Muslim Prayer Times & Auto-Pause",
       },
       {
@@ -441,7 +441,7 @@ const allProjectsData = [
     isAI: true,
     aiTools: ["Claude Code", "Antigravity"],
     aiContribution: 95,
-    impact: "Live on the Chrome Web Store, Firefox Add-ons, and Edge Add-ons (Opera Add-ons in review) · auto-pauses media across every open tab at Adhan time · cross-tab prayer-focus mode · 578 tests, 21 suites",
+    impact: "Live on the Chrome Web Store, Firefox Add-ons, and Edge Add-ons (Opera Add-ons in review) · auto-pauses media across every open tab at Adhan time · cross-tab prayer-focus mode · 713 tests, 21 suites",
     gradient: "from-emerald-600/20 via-emerald-500/10 to-transparent",
     accent: "emerald",
     relatedPosts: [
