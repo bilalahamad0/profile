@@ -14,7 +14,7 @@ import { test, expect } from '@playwright/test';
  *     on the client.
  */
 
-const AI_PROJECT_IDS = ['warn', 'adhan', 'tmo', 'adhan-ce', 'home-stretch', 'civics-128', 'profile'];
+const AI_PROJECT_IDS = ['warn', 'adhan', 'tmo', 'adhan-ce', 'home-stretch', 'civics-128'];
 
 test.describe('AI Lab merged into /projects', () => {
   test('/ai permanently redirects to /projects', async ({ page }) => {
@@ -61,10 +61,73 @@ test.describe('AI Lab merged into /projects', () => {
       expect(html, `${id} card anchor missing from static HTML`).toContain(`id="${id}"`);
     }
 
+    // Deprecated project "Portfolio: bilalahamad.com" (id="profile") must be absent from /projects SSR HTML & JSON-LD
+    expect(html).not.toContain('id="profile"');
+    expect(html).not.toContain('Portfolio: bilalahamad.com');
+
     // Per-project AI detail that only existed on /ai before the merge.
     expect(html).toContain('Claude Code');
     expect(html).toContain('Before AI');
     expect(html).toContain('After AI');
+  });
+
+  test('deprecates Portfolio: bilalahamad.com from Projects tab UI, filters, stats, and AI Lab', async ({ page, request }) => {
+    // Navigate via the website header's Projects tab
+    await page.goto('/');
+    await page.locator('nav[aria-label="Main navigation"] a[href="/projects"]').click();
+    await expect(page).toHaveURL(/\/projects$/);
+
+    // Every active card is rendered; deprecated #profile card and title are absent
+    for (const id of AI_PROJECT_IDS) {
+      await expect(page.locator(`#${id}`)).toBeAttached();
+    }
+    await expect(page.locator('#profile')).toHaveCount(0);
+    await expect(page.getByText('Portfolio: bilalahamad.com')).toHaveCount(0);
+
+    // Header stats match the 6 active projects (5 with live demos)
+    await expect(page.getByText('Public Repos').locator('..')).toContainText('6+');
+    await expect(page.getByText('Deployed Live').locator('..')).toContainText('5');
+
+    // Filtering "Web & DevOps" shows only Home Stretch Workouts & USCIS 128 Civics Test Master
+    await page.getByRole('button', { name: 'Web & DevOps' }).click();
+    await expect(page.locator('#home-stretch')).toBeVisible();
+    await expect(page.locator('#civics-128')).toBeVisible();
+    await expect(page.locator('#profile')).toHaveCount(0);
+    await expect(page.locator('article')).toHaveCount(2);
+
+    await page.getByRole('button', { name: 'All' }).click();
+    await expect(page.locator('article')).toHaveCount(6);
+
+    // AI Lab section reflects 6 active systems and has no broken #profile link
+    const aiLab = page.locator('#ai-lab');
+    await expect(aiLab).toContainText('6');
+    await expect(aiLab.locator('a[href="#profile"]')).toHaveCount(0);
+
+    // Every anchor link inside the Metrics at a Glance table points to a rendered card
+    const rowLinks = aiLab.locator('table a[href^="#"]');
+    const rowCount = await rowLinks.count();
+    expect(rowCount).toBe(AI_PROJECT_IDS.length);
+    for (let i = 0; i < rowCount; i++) {
+      const href = await rowLinks.nth(i).getAttribute('href');
+      expect(href).toBeTruthy();
+      await expect(page.locator(href!)).toBeAttached();
+    }
+
+    // /llms.txt also omits the deprecated project
+    const llmsTxt = await (await request.get('/llms.txt')).text();
+    expect(llmsTxt).not.toContain('Portfolio: bilalahamad.com');
+  });
+
+  test('legacy /projects#profile and ?project=profile links load gracefully without rendering deprecated card', async ({ page }) => {
+    const hashResponse = await page.goto('/projects#profile');
+    expect(hashResponse?.status()).toBe(200);
+    await expect(page.locator('#profile')).toHaveCount(0);
+    await expect(page.getByText('Portfolio: bilalahamad.com')).toHaveCount(0);
+
+    const queryResponse = await page.goto('/projects?project=profile');
+    expect(queryResponse?.status()).toBe(200);
+    await expect(page.locator('#profile')).toHaveCount(0);
+    await expect(page.getByText('Portfolio: bilalahamad.com')).toHaveCount(0);
   });
 
   test('metrics table rows jump to their project card', async ({ page }) => {

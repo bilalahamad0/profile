@@ -158,7 +158,6 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
     tmo:            "tmo",
     "home-stretch": "home-stretch-workouts",
     "civics-128":   "civics_128_app",
-    profile:        "profile",
   };
 
   const dashboardFacadeCopy: Record<string, { label: string; note: string }> = {

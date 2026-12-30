@@ -6,6 +6,7 @@ import {
   certs,
   recommendations,
   projectsData,
+  deprecatedProjects,
   linkedInPosts,
 } from "./portfolio";
 import { getAllPosts } from "@/lib/blog";
@@ -108,12 +109,22 @@ describe("recommendations", () => {
 });
 
 describe("projectsData", () => {
-  it("has unique project ids", () => {
-    const ids = projectsData.map((p) => p.id);
+  it("has unique project ids across active and deprecated projects", () => {
+    const ids = [...projectsData, ...deprecatedProjects].map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it.each(projectsData)("$id — well-formed project entry", (project) => {
+  it("excludes deprecated Portfolio: bilalahamad.com from active projectsData", () => {
+    expect(projectsData.some((p) => p.id === "profile")).toBe(false);
+    expect(projectsData.some((p) => p.name === "Portfolio: bilalahamad.com")).toBe(false);
+
+    const deprecatedProfile = deprecatedProjects.find((p) => p.id === "profile");
+    expect(deprecatedProfile).toBeDefined();
+    expect(deprecatedProfile?.name).toBe("Portfolio: bilalahamad.com");
+    expect(deprecatedProfile?.deprecated).toBe(true);
+  });
+
+  it.each([...projectsData, ...deprecatedProjects])("$id — well-formed project entry", (project) => {
     expect(project.id.trim()).not.toBe("");
     expect(project.name.trim()).not.toBe("");
     expect(project.tagline.trim()).not.toBe("");
