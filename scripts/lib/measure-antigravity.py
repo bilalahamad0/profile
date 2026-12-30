@@ -13,6 +13,7 @@ REPO_BASENAME_MAP = {
     "adhan-ce": "adhan-ce",
     "tmo": "tmo",
     "home-stretch-workouts": "home-stretch",
+    "civics_128_app": "civics-128",
 }
 
 

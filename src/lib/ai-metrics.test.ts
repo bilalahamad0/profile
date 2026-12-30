@@ -6,7 +6,7 @@ vi.mock("server-only", () => ({}));
 
 import { getAIMetricsMap } from "./ai-metrics";
 
-const ALL_IDS = ["adhan", "adhan-ce", "home-stretch", "profile", "tmo", "warn"];
+const ALL_IDS = ["adhan", "adhan-ce", "civics-128", "home-stretch", "profile", "tmo", "warn"];
 
 function sampleMetrics(projectId: string): AIMetrics {
   return {
@@ -67,6 +67,9 @@ describe("getAIMetricsMap()", () => {
     );
     expect(urls).toContain(
       "https://raw.githubusercontent.com/bilalahamad0/home-stretch-workouts/main/ai-metrics.json"
+    );
+    expect(urls).toContain(
+      "https://raw.githubusercontent.com/bilalahamad0/civics_128_app/main/ai-metrics.json"
     );
   });
 

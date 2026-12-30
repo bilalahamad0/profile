@@ -214,6 +214,14 @@ export function CommandMenu() {
       keywords: ["stretch", "workouts", "3d", "threejs", "pwa", "i18n", "cloudflare"],
       onSelect: () => { router.push("/projects#home-stretch"); setIsOpen(false); },
     },
+    {
+      id: "proj-civics-128",
+      label: "USCIS 128 Civics Test Master (PWA & Cloud Sync)",
+      category: "Projects",
+      icon: FolderKanban,
+      keywords: ["civics", "uscis", "128", "naturalization", "flashcards", "pwa", "firebase", "cloudflare"],
+      onSelect: () => { router.push("/projects#civics-128"); setIsOpen(false); },
+    },
 
     // Theme
     {

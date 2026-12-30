@@ -447,6 +447,10 @@
     "width": 1376,
     "height": 768
   },
+  "/blog-thumbs/civics-128.png": {
+    "width": 2400,
+    "height": 1170
+  },
   "/blog-thumbs/gemma-ollama-raspberry-pi-adhan.png": {
     "width": 1024,
     "height": 1024
@@ -754,6 +758,10 @@
   "/videos/posters/California_Live_Layoff_Monitoring_Dashboard.jpg": {
     "width": 960,
     "height": 540
+  },
+  "/videos/posters/Civics_128_App.jpg": {
+    "width": 1280,
+    "height": 720
   },
   "/videos/posters/Home_Stretch_Workouts.jpg": {
     "width": 960,
