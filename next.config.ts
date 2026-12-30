@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { withBotId } from "botid/next/config";
+import { MOVED_URLS } from "./src/lib/retired-urls";
 
 const nextConfig: NextConfig = {
   compress: true,
@@ -50,29 +51,15 @@ const nextConfig: NextConfig = {
         destination: "https://bilalahamad.com/:path*",
         permanent: true,
       },
-      {
-        source: "/blog/adhan-caster-story",
-        destination: "/blog/media-caster-story",
+      // Every URL the site once served that moved: renamed images, merged
+      // pages, renamed posts. One list, checked against git history by
+      // src/lib/retired-urls.test.ts, so a rename can't become a Search
+      // Console "Not found (404)" again.
+      ...MOVED_URLS.map(({ source, destination }) => ({
+        source,
+        destination,
         permanent: true,
-      },
-      // The AI Lab page was merged into /projects (2026-08). /ai was indexed and
-      // shared externally, so it 301s rather than 404s. Internal links point
-      // straight at /projects so crawlers never follow a redirect.
-      //
-      // The destination is DELIBERATELY bare. A fragment on the destination
-      // would replace the incoming one; with none, browsers carry the original
-      // fragment over — so an old `/ai#adhan-ce` link resolves to
-      // `/projects#adhan-ce`, which is that project's card.
-      {
-        source: "/ai",
-        destination: "/projects",
-        permanent: true,
-      },
-      {
-        source: "/docs/Bilal_Ahamad_Resume.pdf",
-        destination: "/Bilal_Ahamad_Resume.pdf",
-        permanent: true,
-      },
+      })),
       // Project vanity routes & external landing page shortcuts
       {
         source: "/adhan-ce",

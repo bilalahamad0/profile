@@ -66,6 +66,12 @@ small **UX decisions** — not infrastructure.
 - ✅ **Issuer marks** — `logos/linkedin.png` and `logos/istqb.png` were 1920×701 browser screenshots painting as a 24×9px smear on 11 certificate rows. LinkedIn Learning now draws the site's lucide LinkedIn glyph (`issuerGlyph`), ISTQB® uses its own CTFL badge; both screenshot files are deleted and a unit test checks every logo file is actually logo-shaped.
 - ⬜ **Needs source files** (cannot be fixed in code — see "needs owner content" below).
 
+### Search Console "Not found (404)" fix (2026-12-30)
+- ✅ **Cause** — the 2026-12-23 image audit renamed `io/google-2022.png` → `.jpg` and deleted `logos/istqb.png` / `logos/linkedin.png` with no redirect. Google had discovered those paths from the inline RSC payload and `next/image` sources, re-crawled them, and reported a new 404 on 2026-12-30.
+- ✅ **Fix** — `src/lib/retired-urls.ts` lists every URL the site has ever served and no longer does (full git history, back to the `resume-site/` layout). 25 moved URLs 308 to their successor through `next.config.ts`; 3 with no successor stay 404 on purpose. `public/logos/linkedin.svg` is the inline LinkedIn glyph as a file, so the old logo URL has a real successor.
+- ✅ **Guard** — `retired-urls.test.ts` scans git history and fails on any removal from `public/`, `src/app/` or `content/blog/` that is in neither list (CI unit job now checks out full history); `tests/e2e/retired-urls.spec.ts` checks each source 308s straight to a 200.
+- ⬜ **Owner** — in Search Console → Pages → "Not found (404)", click **Validate fix** once this is deployed.
+
 ### Visual elevation — "Technical Editorial" (2026-12)
 - ✅ **Typography** — the loaded web fonts are now actually applied (Tailwind v4 never read the font mapping in `tailwind.config.js`; visitors were seeing their OS font). Newsreader for display/H1/H2 at weight 500 with its optical-size axis, Inter for body and UI, JetBrains Mono for labels. Balanced heading wraps, `t-eyebrow`, 172 KB of preloaded fonts.
 - ✅ **Colour** — one accent (`--accent-ink`, `accent-em`) replaces nine gradient-text recipes and the per-card hue rotation. Status colours stay where they carry meaning.
@@ -133,6 +139,7 @@ small **UX decisions** — not infrastructure.
 | 2026-09-22 | data/projects | Updated Adhan Caster (adhan-ce) to v2.1.1 across all 4 browser stores (Chrome, Firefox, Edge, Opera Add-ons); updated tests to 253. | _this branch_ |
 | 2026-10-17 | data/projects | Updated Adhan Caster (adhan-ce) to v2.1.4 across all 4 browser stores (Chrome, Firefox, Edge, Opera Add-ons); synchronized ai-metrics-fallback. | _this branch_ |
 | 2026-12-23 | data/content | Renamed the browser extension (adhan-ce) from "Adhan Caster" to "Adhan Focus" (project card, alt text, blog post title/aria-label, e2e tests); Stealth Mode end date Oct 2026 → Nov 2026; regenerated resume PDF + snapshot. Firefox `listingName` kept as "Adhan Caster: Prayer Times" to match the live AMO listing; blog slug and store URLs unchanged. | _this branch_ |
+| 2026-12-30 | SEO/GSC | Fixed the Search Console 404: one list of retired URLs (25 permanent redirects, 3 deliberate 404s) read by next.config.ts, a git-history unit test and an e2e redirect check. | _this branch_ |
 | 2026-12-23 | data/projects | Store listings checked live: Chrome Web Store and Firefox Add-ons → v2.1.5 (Firefox listing name now "Adhan Focus: Muslim Prayer Times & Auto-Pause"); Edge Add-ons still v2.1.4 live. | _this branch_ |
 | 2026-12-23 | data/projects | Opera Add-ons row → `in-review` (listing URL 404s and is absent from Opera search; owner confirmed). Dropped the dead Opera link from the extension post; description/impact copy no longer list Opera as live. | _this branch_ |
 | 2026-12-29 | data/projects | Updated Adhan Focus (`adhan-ce`) store listings to live versions: Chrome Web Store and Firefox Add-ons → v2.1.6, Edge Add-ons → v2.1.5, Opera Add-ons remains `in-review`; updated tests to 713 across 21 suites and synchronized `ai-metrics-fallback.ts`. | _this branch_ |

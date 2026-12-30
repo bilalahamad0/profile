@@ -25,7 +25,7 @@ describe("sitemap", () => {
 
   it("omits /ai, which 301s to /projects#ai-lab", () => {
     // A sitemap entry that redirects is a soft error in Search Console. The AI
-    // Lab content now lives on /projects; see next.config.ts for the redirect.
+    // Lab content now lives on /projects; see src/lib/retired-urls.ts for the redirect.
     expect(byUrl(`${BASE}/ai`)).toBeUndefined();
   });
 
