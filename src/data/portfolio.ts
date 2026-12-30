@@ -280,7 +280,7 @@ export type AppListing = {
   label: string;
 };
 
-export const projectsData = [
+const allProjectsData = [
   {
     id: "warn",
     name: "US Live Layoff Monitoring Dashboard",
@@ -512,6 +512,7 @@ export const projectsData = [
   },
   {
     id: "profile",
+    deprecated: true as const,
     name: "Portfolio: bilalahamad.com",
     tagline: "Premium AI-native portfolio, built with Next.js + Framer Motion",
     description: "A production Next.js portfolio built end-to-end with AI pair programming (Antigravity + Gemini), fully responsive and dark-mode. Features glassmorphism design, live GitHub data, Vercel Analytics, Google Analytics events, and an interactive Certifications gallery.",
@@ -535,6 +536,16 @@ export const projectsData = [
     thumbnailType: "screenshot" as const,
   },
 ];
+
+/** Active projects displayed on the website's Projects tab, schema, and llms.txt. */
+export const projectsData = allProjectsData.filter(
+  (project) => !("deprecated" in project && project.deprecated)
+);
+
+/** Deprecated projects preserved in source history without appearing on /projects. */
+export const deprecatedProjects = allProjectsData.filter(
+  (project) => "deprecated" in project && project.deprecated
+);
 
 
 export type LinkedInPost = {

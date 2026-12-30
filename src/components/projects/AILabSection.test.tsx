@@ -11,7 +11,7 @@ describe("AILabSection — Metrics at a Glance", () => {
     .filter((p) => p.isAI)
     .map((p) => ({ id: p.id, name: p.name, aiContribution: p.aiContribution }));
 
-  it("renders the PRs column and PR ratios for all projects in STATIC_FALLBACK", () => {
+  it("renders the PRs column and PR ratios for active projects and excludes deprecated profile", () => {
     render(<AILabSection projects={aiProjects} metrics={STATIC_FALLBACK} />);
 
     expect(screen.getByRole("columnheader", { name: /PRs/i })).toBeDefined();
@@ -21,7 +21,8 @@ describe("AILabSection — Metrics at a Glance", () => {
     expect(screen.getAllByText("65 / 68").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("11 / 11").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("5 / 5").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText("285 / 364").length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText("Portfolio: bilalahamad.com")).toBeNull();
+    expect(screen.queryByText("285 / 364")).toBeNull();
   });
 
   it("handles merged-only PR counts and missing PR counts gracefully", () => {
