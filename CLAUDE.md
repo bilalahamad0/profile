@@ -148,6 +148,11 @@ All text sizing uses the semantic `t-*` `@utility` classes (defined in `globals.
 - `python3 scripts/optimize-images.py audit` measures every raster (read-only); `enhance` fixes soft / low-contrast **photographs only** and keeps the original in `_originals/`. Never sharpen or denoise badges, certificates, logos or illustrations.
 - `node scripts/audit-rendered-images.mjs` (after `npm run build`) measures every painted `<img>` at 8 viewport/DPR profiles and exits 1 on stretched, unreserved, wrong-ratio or under-fetched images.
 
+### Retired URLs — single source of truth: `src/lib/retired-urls.ts`
+- **Renaming, moving or deleting** a file under `public/`, a page under `src/app/` or a post in `content/blog/` needs an entry: `MOVED_URLS` (308 to its successor; `next.config.ts` reads the list) or `REMOVED_URLS` (stays a 404, on purpose).
+- Why: Google re-crawls every URL it has ever discovered, including asset paths it reads out of the inline RSC payload. A bare image rename on 2026-12-23 surfaced as a Search Console "Not found (404)" a week later.
+- `src/lib/retired-urls.test.ts` scans git history and fails on any removal in neither list; `tests/e2e/retired-urls.spec.ts` checks each source 308s straight to a 200.
+
 ### Analytics
 - Google Analytics: call `trackEvent(eventName, params)` from `@/components/analytics/google-analytics`
 - Vercel Analytics + Speed Insights are auto-injected in `app/layout.tsx`

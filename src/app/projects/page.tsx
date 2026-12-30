@@ -8,7 +8,7 @@ import { AILabSection } from "@/components/projects/AILabSection";
 /**
  * /projects — the projects grid plus the AI Lab, merged here in 2026-08 when
  * /ai was retired as a top-level destination (nav went 7 -> 6). `/ai` now 301s
- * to this page; see the redirect note in `next.config.ts`.
+ * to this page; see the redirect note in `src/lib/retired-urls.ts`.
  *
  * A Server Component so the weekly-refreshed AI metrics are fetched at build /
  * revalidate time and land in the static HTML, exactly as they did on /ai.
