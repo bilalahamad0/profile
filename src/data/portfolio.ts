@@ -425,7 +425,7 @@ const allProjectsData = [
         store: "Edge Add-ons",
         status: "live",
         url: "https://microsoftedge.microsoft.com/addons/detail/adhan-caster-muslim-pray/kapmpaofgphfbkpkmhhiooafplhckblg",
-        version: "2.1.5",
+        version: "2.1.6",
         listingName: "Adhan Focus: Muslim Prayer Times & Auto-Pause",
       },
       {
