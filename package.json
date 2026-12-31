@@ -21,7 +21,7 @@
     "@vercel/speed-insights": "^2.1.1",
     "botid": "^1.5.17",
     "clsx": "^2.1.1",
-    "framer-motion": "^13.2.0",
+    "framer-motion": "^15.0.3",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.577.0",
     "next": "^16.5.3",
