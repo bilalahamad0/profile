@@ -80,7 +80,7 @@ The general lesson: when one data source is an order of magnitude richer than th
 
 Nothing. There is no server and no database.
 
-GitHub Actions runs the five-stage pipeline at 00:00 and 12:00 UTC. The data layer is git-versioned JSON. Twelve Plotly charts are rebuilt each run and committed as static HTML. GitHub Pages serves it, and the same artifact doubles as a free read-only API at [`/data.json`](https://bilalahamad0.github.io/warn/data.json) and `/ca/data.json` — no key, no rate limit, no account.
+GitHub Actions runs the five-stage pipeline at 00:00 and 12:00 UTC. The data layer is git-versioned JSON. Twelve Plotly charts are rebuilt each run and committed as static HTML. GitHub Pages serves it, and the same artifact doubles as a free read-only JSON API ([national](https://bilalahamad0.github.io/warn/data.json) and [California](https://bilalahamad0.github.io/warn/ca/data.json)) — no key, no rate limit, no account.
 
 The whole thing is walkable in the [animated architecture page](https://bilalahamad0.github.io/warn/architecture.html), which plays a single run through all five stages.
 
