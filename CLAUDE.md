@@ -152,6 +152,7 @@ All text sizing uses the semantic `t-*` `@utility` classes (defined in `globals.
 - **Renaming, moving or deleting** a file under `public/`, a page under `src/app/` or a post in `content/blog/` needs an entry: `MOVED_URLS` (308 to its successor; `next.config.ts` reads the list) or `REMOVED_URLS` (stays a 404, on purpose).
 - Why: Google re-crawls every URL it has ever discovered, including asset paths it reads out of the inline RSC payload. A bare image rename on 2026-12-23 surfaced as a Search Console "Not found (404)" a week later.
 - `src/lib/retired-urls.test.ts` scans git history and fails on any removal in neither list; `tests/e2e/retired-urls.spec.ts` checks each source 308s straight to a 200.
+- **Never write another host's path as a bare `/path` in content** (blog MDX, data): it reaches the RSC payload as the string `"/path"`, Google crawls it on this domain and reports a 404. That is what the 2026-12-30 Search Console 404 actually was: `/status` from a table cell in the Gemma post. Write `GET /status`, a full URL, or link it by name. `tests/e2e/crawlable-paths.spec.ts` fails on any payload path that doesn't resolve.
 
 ### Analytics
 - Google Analytics: call `trackEvent(eventName, params)` from `@/components/analytics/google-analytics`
