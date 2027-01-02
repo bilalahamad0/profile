@@ -6,17 +6,66 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
   Github, ExternalLink, Sparkles, Star, GitFork,
-  Filter, BookOpen, Zap, ChevronUp, Network, MapPin,
+  Filter, BookOpen, Zap, ChevronUp, Network, MapPin, Users,
 } from "lucide-react";
 import { projectsData, type ProjectCategory, type AppListing } from "@/data/portfolio";
 import { DashboardFacade } from "@/components/projects/DashboardFacade";
 import { AIBuildBreakdown } from "@/components/projects/AIBuildBreakdown";
 import { LazyLoopVideo } from "@/components/media/LazyLoopVideo";
 import type { AIMetrics } from "@/lib/ai-metrics";
+import type { ProjectUserStats, StoreUserMetric } from "@/lib/project-users";
 
 const CATEGORIES: ProjectCategory[] = ["All", "IoT & Automation", "Data & Analytics", "AI-Powered", "Web & DevOps"];
 
 type RepoData = { stars: number; forks: number };
+
+function formatProjectUserBadge(stats?: ProjectUserStats): { text: string; title: string } | null {
+  if (!stats || stats.status !== "live") return null;
+
+  if (stats.projectId === "warn") {
+    const parts: string[] = [];
+    if (typeof stats.totalUsers === "number") {
+      parts.push(`${stats.totalUsers.toLocaleString()} ${stats.primaryLabel}`);
+    }
+    if (typeof stats.secondaryCount === "number" && stats.secondaryCount > 0 && stats.secondaryLabel) {
+      parts.push(`${stats.secondaryCount.toLocaleString()} ${stats.secondaryLabel}`);
+    }
+    if (parts.length === 0) return null;
+    return {
+      text: parts.join(" · "),
+      title: `Live WARN dashboard counter (${parts.join(", ")})`,
+    };
+  }
+
+  if (stats.projectId === "adhan-ce") {
+    if (typeof stats.activeUsers !== "number") return null;
+    const breakdown = Object.values(stats.stores ?? {})
+      .filter((s): s is StoreUserMetric => Boolean(s))
+      .map((s) => `${s.browser}: ${s.users.toLocaleString()} ${s.unitLabel}`)
+      .join(" · ");
+    return {
+      text: `${stats.activeUsers.toLocaleString()} ${stats.primaryLabel}`,
+      title: breakdown ? `Live across stores — ${breakdown}` : "Live active users across extension stores",
+    };
+  }
+
+  if (stats.projectId === "home-stretch") {
+    const parts: string[] = [];
+    if (typeof stats.totalUsers === "number") {
+      parts.push(`${stats.totalUsers.toLocaleString()} ${stats.primaryLabel}`);
+    }
+    if (typeof stats.activeUsers === "number" && stats.secondaryLabel) {
+      parts.push(`${stats.activeUsers.toLocaleString()} ${stats.secondaryLabel}`);
+    }
+    if (parts.length === 0) return null;
+    return {
+      text: parts.join(" · "),
+      title: `Live Google Analytics 4 metrics (${parts.join(", ")})`,
+    };
+  }
+
+  return null;
+}
 
 function AIContributionBar({ pct, color }: { pct: number; color: string }) {
   const [width, setWidth] = useState(0);
@@ -58,9 +107,16 @@ function AIContributionBar({ pct, color }: { pct: number; color: string }) {
  * and hands the result down as `metrics` (per-project AI build data, keyed by
  * project id). Everything here still prerenders to static HTML.
  */
-export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetrics> }) {
+export function ProjectsExplorer({
+  metrics,
+  userStats = {},
+}: {
+  metrics: Record<string, AIMetrics>;
+  userStats?: Record<string, ProjectUserStats>;
+}) {
   const [active, setActive] = useState<ProjectCategory>("All");
   const [repos, setRepos] = useState<Record<string, RepoData>>({});
+  const [liveUserStats, setLiveUserStats] = useState<Record<string, ProjectUserStats>>(userStats);
   const [failedPreviews, setFailedPreviews] = useState<Record<string, boolean>>({});
   const [videoLightbox, setVideoLightbox] = useState<string | null>(null);
   const [pendingHash, setPendingHash] = useState<string | null>(null);
@@ -106,6 +162,20 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
           map[r.name] = { stars: r.stargazers_count, forks: r.forks_count };
         });
         setRepos(map);
+      })
+      .catch(() => {});
+
+    fetch("/api/project-users")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: Record<string, ProjectUserStats> | null) => {
+        if (!data || typeof data !== "object") return;
+        setLiveUserStats((prev) => {
+          const next = { ...prev };
+          for (const [id, entry] of Object.entries(data)) {
+            if (entry && entry.status === "live") next[id] = entry;
+          }
+          return next;
+        });
       })
       .catch(() => {});
   }, []);
@@ -332,6 +402,8 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
                 const rKey = repoKey[project.id] ?? project.id;
                 const repoData = repos[rKey];
                 const projectMetrics = metrics[project.id];
+                const projectUserStats = liveUserStats[project.id];
+                const userStatBadge = formatProjectUserBadge(projectUserStats);
                 const previewFailed = !!failedPreviews[project.id];
                 // Extended sub-group (e.g. California nested under the national US WARN tracker).
                 const subDashboards = project.subDashboards ?? [];
@@ -380,6 +452,16 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
                                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
                               </a>
                             ))}
+                            {userStatBadge && (
+                              <div
+                                title={userStatBadge.title}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-bold text-emerald-800 dark:text-emerald-300 tabular-nums"
+                              >
+                                <span className="pulse-dot" aria-hidden="true" />
+                                <Users className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                <span>{userStatBadge.text}</span>
+                              </div>
+                            )}
                           </div>
                           <h2 className="t-h3 text-ink">
                             {project.name}
@@ -649,32 +731,43 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
                             Available On
                           </span>
                           <ul role="list" className="flex flex-col gap-2">
-                            {storeListings.map((listing) =>
-                              listing.status === "live" ? (
-                                <li key={listing.browser}>
-                                  <a
-                                    href={listing.url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    title={`${listing.listingName} — v${listing.version} on ${listing.store}`}
-                                    className="group/store flex items-center gap-2 rounded-2xl border border-line/10 dark:border-line/5 bg-ink/[0.03] px-3 py-2 hover:border-emerald-500/30 hover:bg-ink/[0.06] ui-transition"
-                                  >
-                                    <span className="min-w-0 flex-1 truncate t-small font-semibold text-ink underline-offset-2 group-hover/store:underline">
-                                      {listing.store}
-                                    </span>
-                                    <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap t-label font-bold text-emerald-700 group-hover/store:text-emerald-800 dark:text-emerald-300 dark:group-hover/store:text-emerald-200 transition-colors">
-                                      <span className="pulse-dot" aria-hidden="true" />
-                                      Live · v{listing.version}
-                                      {/* Below 375px the arrow costs the store name its last
-                                          ~12px and truncates it — measured; drop it there. */}
-                                      <ExternalLink className="w-3 h-3 max-[374px]:hidden" aria-hidden="true" />
-                                      <span className="sr-only">
-                                        {" "}— {listing.listingName}, opens in a new tab
+                            {storeListings.map((listing) => {
+                              if (listing.status === "live") {
+                                const liveStore =
+                                  projectUserStats?.stores?.[listing.browser as StoreUserMetric["browser"]];
+                                const liveVersion = liveStore?.version ?? listing.version;
+                                return (
+                                  <li key={listing.browser}>
+                                    <a
+                                      href={listing.url}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      title={`${listing.listingName} — v${liveVersion} on ${listing.store}`}
+                                      className="group/store flex items-center gap-2 rounded-2xl border border-line/10 dark:border-line/5 bg-ink/[0.03] px-3 py-2 hover:border-emerald-500/30 hover:bg-ink/[0.06] ui-transition"
+                                    >
+                                      <span className="min-w-0 flex-1 truncate t-small font-semibold text-ink underline-offset-2 group-hover/store:underline">
+                                        {listing.store}
                                       </span>
-                                    </span>
-                                  </a>
-                                </li>
-                              ) : (
+                                      {liveStore && (
+                                        <span className="shrink-0 whitespace-nowrap t-label font-semibold text-ink-muted tabular-nums">
+                                          {liveStore.users.toLocaleString()} {liveStore.unitLabel}
+                                        </span>
+                                      )}
+                                      <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap t-label font-bold text-emerald-700 group-hover/store:text-emerald-800 dark:text-emerald-300 dark:group-hover/store:text-emerald-200 transition-colors">
+                                        <span className="pulse-dot" aria-hidden="true" />
+                                        Live · v{liveVersion}
+                                        {/* Below 375px the arrow costs the store name its last
+                                            ~12px and truncates it — measured; drop it there. */}
+                                        <ExternalLink className="w-3 h-3 max-[374px]:hidden" aria-hidden="true" />
+                                        <span className="sr-only">
+                                          {" "}— {listing.listingName}, opens in a new tab
+                                        </span>
+                                      </span>
+                                    </a>
+                                  </li>
+                                );
+                              }
+                              return (
                                 <li key={listing.browser}>
                                   <div
                                     title={listing.note}
@@ -690,8 +783,8 @@ export function ProjectsExplorer({ metrics }: { metrics: Record<string, AIMetric
                                     </span>
                                   </div>
                                 </li>
-                              )
-                            )}
+                              );
+                            })}
                           </ul>
                         </div>
                       )}
