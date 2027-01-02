@@ -39,18 +39,18 @@ export function NavbarV2() {
       <nav
         aria-label="Main navigation"
         className={cn(
-          "glass rounded-full px-1 sm:px-5 py-2.5 flex items-center justify-between sm:justify-start gap-0 sm:gap-1 pointer-events-auto",
-          "w-full max-w-7xl sm:w-auto transition-all duration-300",
+          "glass rounded-full px-1.5 sm:px-5 py-2 flex items-center justify-between sm:justify-start gap-0 sm:gap-1 pointer-events-auto",
+          "w-full max-w-7xl sm:w-auto transition-[box-shadow,border-color,background-color] duration-300 ease-(--ease-out)",
           scrolled
-            ? "shadow-[0_8px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
-            : "shadow-[0_4px_16px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
+            ? "border-line/16 shadow-(--shadow-floating)"
+            : "shadow-(--shadow-raised)"
         )}
       >
         {/* Wordmark */}
         <Link
           href="/"
           aria-label="Bilal Ahamad — home"
-          className="shrink-0 flex flex-col items-start pr-2 sm:pr-4 border-r border-line/10 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
+          className="shrink-0 flex flex-col items-start pr-2 sm:pr-4 border-r border-line/10 hover:text-accent-ink ui-transition"
         >
           <span className="text-[9.5px] sm:text-[13px] font-black tracking-widest uppercase text-ink leading-none">
             BILAL
@@ -72,17 +72,17 @@ export function NavbarV2() {
               aria-current={isActive ? "page" : undefined}
               className={cn(
                 "flex flex-col items-center justify-center gap-0.5",
-                "px-0.5 sm:px-3 py-1.5 rounded-xl transition-all duration-200",
+                "px-0.5 sm:px-3 py-1.5 rounded-full ui-transition",
                 "group whitespace-nowrap shrink-0 flex-1 sm:flex-none",
                 isActive
-                  ? "bg-ink/10 text-ink"
-                  : "text-ink-muted hover:text-ink hover:bg-ink/5"
+                  ? "bg-ink/[0.09] text-ink shadow-(--edge-highlight) ring-1 ring-line/12"
+                  : "text-ink-muted hover:text-ink hover:bg-ink/[0.05]"
               )}
             >
               <Icon
                 className={cn(
                   "w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-colors",
-                  isActive ? "text-blue-700 dark:text-blue-400" : "text-ink-muted group-hover:text-zinc-700 dark:group-hover:text-zinc-300"
+                  isActive ? "text-accent-ink" : "text-ink-muted group-hover:text-ink"
                 )}
                 aria-hidden="true"
               />

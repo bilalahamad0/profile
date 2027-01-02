@@ -70,7 +70,7 @@ export function ExperienceTimeline() {
     <section
       id={EXPERIENCE_TIMELINE_ID}
       aria-label="Professional Career Timeline"
-      className="glass-card rounded-3xl p-8 lg:p-12 relative flex flex-col h-full scroll-mt-40 lg:scroll-mt-28"
+      className="glass-card rounded-[28px] p-8 lg:p-12 relative flex flex-col h-full scroll-mt-40 lg:scroll-mt-28"
     >
       <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none" aria-hidden="true">
         <Briefcase className="w-32 h-32" />

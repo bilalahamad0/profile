@@ -88,7 +88,7 @@ export function ContactSection() {
                 <div className="mt-6 flex flex-col items-center gap-2">
                     <a
                         href="#book"
-                        className="group inline-flex items-center gap-2.5 rounded-full bg-ink/5 border border-line/10 px-6 py-3 font-semibold text-ink ui-transition hover:bg-ink/[0.08] hover:border-line/25"
+                        className="group glass inline-flex items-center gap-2.5 rounded-full px-6 py-3 font-semibold text-ink ui-transition hover:border-line/25"
                     >
                         <CalendarClock className="w-4 h-4 text-accent-ink" aria-hidden="true" />
                         Book a Call
@@ -102,15 +102,15 @@ export function ContactSection() {
             <div className="grid md:grid-cols-2 gap-12 items-start">
                 {/* Contact Info */}
                 <div className="space-y-8">
-                    <div className="p-6 rounded-3xl bg-ink/5 border border-line/10 backdrop-blur-sm">
+                    <div className="glass-card p-7 rounded-[28px]">
                         <h3 className="t-h3 mb-6">Connect</h3>
                         <div className="space-y-4">
                             <a
                                 href="mailto:contact@bilalahamad.com"
                                 className="flex items-center gap-3 text-ink-muted hover:text-accent-ink ui-transition"
                             >
-                                <div className="w-10 h-10 rounded-full bg-accent-ink/10 flex items-center justify-center">
-                                    <Mail className="w-5 h-5" />
+                                <div className="optical-icon-well w-10 h-10 rounded-full text-accent-ink">
+                                    <Mail className="w-4 h-4" />
                                 </div>
                                 contact@bilalahamad.com
                             </a>
@@ -120,8 +120,8 @@ export function ContactSection() {
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-3 text-ink-muted hover:text-accent-ink ui-transition"
                             >
-                                <div className="w-10 h-10 rounded-full bg-accent-ink/10 flex items-center justify-center">
-                                    <Linkedin className="w-5 h-5" />
+                                <div className="optical-icon-well w-10 h-10 rounded-full text-accent-ink">
+                                    <Linkedin className="w-4 h-4" />
                                 </div>
                                 linkedin.com/in/bilalahamad
                             </a>
@@ -131,8 +131,8 @@ export function ContactSection() {
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-3 text-ink-muted hover:text-accent-ink ui-transition"
                             >
-                                <div className="w-10 h-10 rounded-full bg-accent-ink/10 flex items-center justify-center">
-                                    <Github className="w-5 h-5" />
+                                <div className="optical-icon-well w-10 h-10 rounded-full text-accent-ink">
+                                    <Github className="w-4 h-4" />
                                 </div>
                                 github.com/bilalahamad0
                             </a>

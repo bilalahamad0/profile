@@ -39,28 +39,44 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      // `glass-card` is the one raised surface (fill, hairline, blur, edge
-      // highlight and shadow — all theme tokens). Callers add radius, padding
-      // and, for cards that link somewhere, `card-hover`; they no longer each
-      // restate their own background and border.
-      className={cn("relative overflow-hidden rounded-2xl glass-card", className)}
+      // `glass-card` is the one raised optical surface (multi-layer frosted
+      // substrate, directional specular rim, hairline and elevation tokens).
+      // Callers add radius, padding and, for interactive cards, `card-hover`.
+      className={cn("relative isolate overflow-hidden rounded-3xl glass-card", className)}
       {...props}
     >
-      {/* Ambient Spotlight Layer */}
+      {/* Optics Intelligence Layer 1: Internal ambient caustic refraction */}
       {coords && (
         <div
           className={cn(
-            "pointer-events-none absolute -inset-px z-0 transition-opacity duration-300",
+            "pointer-events-none absolute -inset-px z-0 transition-opacity duration-300 ease-(--ease-out)",
             isHovered ? "opacity-100" : "opacity-0",
           )}
           style={{
-            background: `radial-gradient(400px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 70%)`,
+            background: `radial-gradient(460px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 68%)`,
           }}
           aria-hidden="true"
         />
       )}
-      {/* A flex column, so a card's footer can pin itself to the bottom with
-          `mt-auto` and footers line up across a row of unequal cards. */}
+      {/* Optics Intelligence Layer 2: Directional specular border catch */}
+      {coords && (
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-0 z-1 rounded-[inherit] p-px transition-opacity duration-300 ease-(--ease-out)",
+            isHovered ? "opacity-100" : "opacity-0",
+          )}
+          style={{
+            background: `radial-gradient(280px circle at ${coords.x}px ${coords.y}px, rgb(var(--line) / 0.34), transparent 70%)`,
+            WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+            mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+            WebkitMaskComposite: "xor",
+            maskComposite: "exclude",
+          }}
+          aria-hidden="true"
+        />
+      )}
+      {/* Flex column so a card's footer can pin to the bottom with `mt-auto`
+          and footers line up across a row of unequal cards. */}
       <div className="relative z-10 flex h-full w-full flex-col">{children}</div>
     </div>
   );

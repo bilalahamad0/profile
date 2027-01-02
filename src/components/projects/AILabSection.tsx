@@ -86,19 +86,17 @@ export function AILabSection({
   return (
     <section
       id="ai-lab"
-      className="py-12 md:py-16 lg:py-20 px-6 lg:px-24 border-t border-line/10 dark:border-line/5 relative overflow-hidden scroll-mt-32"
+      className="bg-surface-alt py-12 md:py-16 lg:py-20 px-6 lg:px-24 border-t border-line/10 dark:border-line/5 relative overflow-hidden scroll-mt-32"
       aria-labelledby="ai-lab-heading"
     >
-      {/* Neural-style backdrop, carried over from the AI Lab page. Dialled back
-          on the light ground — the same purple wash that reads as depth on
-          #09090b muddies #fafafa — and left untouched in dark. */}
+      {/* Neural-style backdrop */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute top-[-20%] left-[20%] w-[600px] h-[600px] rounded-full bg-purple-600/[0.07] blur-[120px] opacity-40 dark:opacity-100" />
         <div className="absolute bottom-[-10%] right-[10%] w-[500px] h-[500px] rounded-full bg-indigo-600/[0.05] blur-[100px] opacity-40 dark:opacity-100" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-ink/10 border border-accent-ink/25 mb-6">
+        <div className="glass inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6">
           <Sparkles className="w-4 h-4 text-accent-ink fill-accent-ink/30" aria-hidden="true" />
           <span className="t-eyebrow text-accent-ink">AI Lab</span>
         </div>
@@ -142,7 +140,7 @@ export function AILabSection({
         <h3 id="glance-heading" className="sr-only">Metrics at a Glance</h3>
 
         {/* Desktop table */}
-        <div className="hidden md:block overflow-x-auto rounded-2xl border border-line/10 dark:border-line/[0.06] bg-surface-card dark:bg-ink/[0.02]">
+        <div className="hidden md:block overflow-x-auto rounded-[28px] glass-card">
           <table className="w-full text-left" aria-labelledby="glance-heading">
             <thead>
               <tr className="border-b border-line/10 dark:border-line/[0.06]">
@@ -186,7 +184,7 @@ export function AILabSection({
             <a
               key={r.id}
               href={`#${r.id}`}
-              className="block p-4 rounded-2xl border border-line/10 dark:border-line/[0.06] bg-surface-card dark:bg-ink/[0.02] hover:bg-ink/[0.04] transition-colors"
+              className="block p-4 rounded-2xl glass-card card-hover"
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="t-small font-bold text-ink">{r.name}</span>

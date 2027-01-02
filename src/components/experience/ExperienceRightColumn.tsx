@@ -61,7 +61,7 @@ export function ExperienceRightColumn() {
         <section
           id="exp-core-focus"
           aria-label="Core Focus Areas"
-          className={`glass-card rounded-3xl p-8 lg:p-12 flex flex-col justify-between h-full relative hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
+          className={`glass-card rounded-[28px] p-8 lg:p-12 flex flex-col justify-between h-full relative hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
         >
           <Target className="absolute top-3 right-3 w-20 h-20 opacity-[0.04] text-ink-muted pointer-events-none z-0" aria-hidden="true" />
           <h2 className="t-h3 text-ink mb-5 lg:mb-6 flex items-center gap-2 relative z-10">
@@ -91,7 +91,7 @@ export function ExperienceRightColumn() {
         <section
           id="exp-skills"
           aria-label="Technical Arsenal"
-          className={`glass-card rounded-3xl p-8 lg:p-12 flex flex-col justify-between h-full relative hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
+          className={`glass-card rounded-[28px] p-8 lg:p-12 flex flex-col justify-between h-full relative hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
         >
           <Cpu className="absolute top-3 right-3 w-20 h-20 opacity-[0.04] text-ink-muted pointer-events-none z-0" aria-hidden="true" />
           <h2 className="t-h3 text-ink mb-5 lg:mb-6 flex items-center gap-2 relative z-10">
@@ -120,7 +120,7 @@ export function ExperienceRightColumn() {
         <section
           id="exp-education"
           aria-label="Education"
-          className={`glass-card rounded-3xl p-8 lg:p-12 flex flex-col h-full relative hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
+          className={`glass-card rounded-[28px] p-8 lg:p-12 flex flex-col h-full relative hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
         >
           <GraduationCap className="absolute top-3 right-3 w-20 h-20 opacity-[0.04] text-ink-muted pointer-events-none z-0" aria-hidden="true" />
           <h2 className="t-h3 text-ink mb-5 lg:mb-6 flex items-center gap-2 relative z-10">
@@ -149,7 +149,7 @@ export function ExperienceRightColumn() {
         <section
           id="exp-certifications"
           aria-label="Certifications"
-          className={`glass-card rounded-3xl p-8 lg:p-12 relative overflow-hidden flex flex-col justify-between h-full hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
+          className={`glass-card rounded-[28px] p-8 lg:p-12 relative overflow-hidden flex flex-col justify-between h-full hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
         >
           <BadgeCheck className="absolute bottom-4 right-4 w-20 h-20 opacity-[0.04] text-ink-muted pointer-events-none z-0" aria-hidden="true" />
           <div className="flex items-center justify-between mb-5 lg:mb-6 relative z-10">
@@ -223,7 +223,7 @@ export function ExperienceRightColumn() {
         <section
           id="exp-recommendations"
           aria-label="LinkedIn Recommendations"
-          className={`glass-card rounded-3xl p-8 lg:p-12 relative overflow-hidden flex flex-col h-full hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
+          className={`glass-card rounded-[28px] p-8 lg:p-12 relative overflow-hidden flex flex-col h-full hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
         >
           <MessageSquareQuote className="absolute bottom-4 right-4 w-20 h-20 opacity-[0.04] text-ink-muted pointer-events-none z-0" aria-hidden="true" />
           <h2 className="t-h3 text-ink mb-5 lg:mb-6 flex items-center gap-2 relative z-10">
@@ -259,7 +259,7 @@ export function ExperienceRightColumn() {
         <section
           id="exp-awards"
           aria-label="Awards and Recognition"
-          className={`glass-card rounded-3xl p-8 lg:p-12 relative overflow-hidden flex flex-col justify-between h-full hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
+          className={`glass-card rounded-[28px] p-8 lg:p-12 relative overflow-hidden flex flex-col justify-between h-full hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
         >
           <Trophy className="absolute top-3 right-3 w-20 h-20 opacity-[0.04] text-ink-muted pointer-events-none z-0" aria-hidden="true" />
           <h2 className="t-h3 text-ink mb-2 flex items-center gap-2 relative z-10">
@@ -294,7 +294,7 @@ export function ExperienceRightColumn() {
         <section
           id="exp-google"
           aria-label="Google Developer Profile"
-          className={`glass-card rounded-3xl p-8 lg:p-12 relative flex flex-col gap-8 h-full overflow-hidden hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
+          className={`glass-card rounded-[28px] p-8 lg:p-12 relative flex flex-col gap-8 h-full overflow-hidden hover:border-line/20 hover:bg-ink/[0.03] ui-transition ${ANCHOR_OFFSET}`}
         >
           {/* Google logo watermark */}
           <div className="absolute top-4 right-4 pointer-events-none opacity-[0.035] z-0" aria-hidden="true">

@@ -292,7 +292,7 @@ export function CommandMenu() {
       {/* ── Trigger Chip (Custom hook into navbar/page) ── */}
       <button
         onClick={() => setIsOpen(true)}
-        className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ink/[0.04] hover:bg-ink/[0.08] border border-line/10 t-caption font-mono text-ink-muted hover:text-ink transition-all cursor-pointer"
+        className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ink/[0.045] hover:bg-ink/[0.09] border border-line/10 t-caption font-mono text-ink-muted hover:text-ink ui-transition cursor-pointer"
         aria-label="⌘K Open Command Menu"
         title="Press ⌘K to open command menu"
       >
@@ -309,14 +309,14 @@ export function CommandMenu() {
           isOpen is only ever true on the client, so document.body exists. */}
       {isOpen && createPortal(
         <div
-          className="fixed inset-0 z-[200] flex items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-[200] flex items-start justify-center pt-20 px-4 bg-black/65 backdrop-blur-2xl saturate-150 animate-in fade-in duration-200"
           onClick={() => setIsOpen(false)}
           role="dialog"
           aria-modal="true"
           aria-label="Command Menu"
         >
           <div
-            className="w-full max-w-xl rounded-2xl border border-line/15 bg-surface shadow-2xl overflow-hidden flex flex-col max-h-[80vh] animate-in zoom-in-95 duration-200"
+            className="glass w-full max-w-xl rounded-3xl shadow-(--shadow-floating) overflow-hidden flex flex-col max-h-[80vh] animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Search Input Bar */}

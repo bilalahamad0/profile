@@ -95,7 +95,7 @@ export default function BlogPage() {
       <section className="pt-24 pb-10 md:pt-28 md:pb-12 lg:pt-36 lg:pb-16 px-6 lg:px-24 border-b border-line/10 dark:border-line/5 relative overflow-hidden" aria-labelledby="blog-heading">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/5 blur-[150px] rounded-full pointer-events-none" aria-hidden="true" />
         <div className="max-w-7xl mx-auto relative">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-ink/10 border border-accent-ink/25 mb-6">
+          <div className="glass inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6">
             <BookOpen className="w-4 h-4 text-accent-ink" aria-hidden="true" />
             <span className="t-eyebrow text-accent-ink">Writing &amp; Insights</span>
           </div>
@@ -114,11 +114,11 @@ export default function BlogPage() {
 
       {/* Featured Post Hero — static HTML, instant paint */}
       {featured && (
-        <section className="px-6 lg:px-24 py-10 md:py-12 lg:py-16 border-b border-line/10 dark:border-line/5" aria-label="Featured post">
+        <section className="bg-surface-alt px-6 lg:px-24 py-10 md:py-12 lg:py-16 border-b border-line/10 dark:border-line/5" aria-label="Featured post">
           <div className="max-w-7xl mx-auto">
             <p className="t-label font-black uppercase tracking-[0.3em] text-ink-muted mb-6">Featured Post</p>
             <Link href={`/blog/${featured.slug}`}>
-              <div className="group relative rounded-3xl glass-card card-hover overflow-hidden p-8 md:p-14 cursor-pointer">
+              <div className="group relative rounded-[28px] glass-card card-hover overflow-hidden p-8 md:p-14 cursor-pointer">
                 <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-accent-ink/5 blur-[100px] rounded-full pointer-events-none" />
                 <div className="relative z-10 max-w-3xl">
                   <div className="flex items-center gap-3 mb-6 flex-wrap">

@@ -125,19 +125,15 @@ export default async function HomePage() {
         <HeroPortfolio />
 
         {/* ── 2. Selected Systems & Frontiers ──────────── */}
-        <div className="section-divider" />
         <CuratedSystemsSection />
 
         {/* ── 3. Who I Am: Engineering Philosophy ──────── */}
-        <div className="section-divider" />
         <WhoIAmSection />
 
         {/* ── 4. Lab Notes & Technical Insights ────────── */}
-        <div className="section-divider" />
         <BlogPreview posts={posts} />
 
         {/* ── 5. Executive Contact / Availability ──────── */}
-        <div className="section-divider" />
         <ContactCTA />
       </div>
     </>
