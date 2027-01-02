@@ -185,8 +185,8 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
       {
-        // Cached API routes — repos, badges, visitors
-        source: "/api/(repos|badges|visitors)",
+        // Cached API routes — repos, badges, visitors, project-users
+        source: "/api/(repos|badges|visitors|project-users)",
         headers: [
           { key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=7200" },
         ],

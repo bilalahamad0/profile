@@ -1,6 +1,7 @@
 import { ArrowRight, Github } from "lucide-react";
 import { projectsData } from "@/data/portfolio";
 import { getAIMetricsMap, type AIMetrics } from "@/lib/ai-metrics";
+import { getProjectUsersMap } from "@/lib/project-users";
 import { STATIC_FALLBACK } from "@/lib/ai-metrics-fallback";
 import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
 import { AILabSection } from "@/components/projects/AILabSection";
@@ -20,7 +21,10 @@ export const revalidate = 3600;
 export default async function ProjectsPage() {
   // Live per-project sidecars from each repo, with the build-time mirror standing
   // in for any that fail to fetch — same contract the AI Lab page had.
-  const dynamicMetrics = await getAIMetricsMap();
+  const [dynamicMetrics, userStats] = await Promise.all([
+    getAIMetricsMap(),
+    getProjectUsersMap(),
+  ]);
 
   const metrics: Record<string, AIMetrics> = {};
   for (const project of projectsData) {
@@ -34,7 +38,7 @@ export default async function ProjectsPage() {
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      <ProjectsExplorer metrics={metrics} />
+      <ProjectsExplorer metrics={metrics} userStats={userStats} />
 
       {/* AI Lab — the site-wide AI engineering metrics, formerly /ai */}
       <AILabSection projects={aiProjects} metrics={metrics} />
