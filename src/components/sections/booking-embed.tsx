@@ -124,26 +124,28 @@ export function BookingEmbed() {
           </p>
         </div>
 
-        <div className="rounded-3xl border border-line/10 bg-ink/5 backdrop-blur-sm p-2 sm:p-3">
+        <div className="glass-card rounded-[28px] p-2.5 sm:p-3.5">
           {loaded ? (
             <iframe
               src={SCHEDULING_EMBED_URL}
               title="Book a 1:1 call with Bilal Ahamad"
               loading="lazy"
-              className="w-full h-[640px] sm:h-[700px] rounded-2xl border-0 bg-white"
+              className="w-full h-[640px] sm:h-[700px] rounded-[20px] border-0 bg-white"
             />
           ) : (
             <button
               type="button"
               onClick={() => setLoaded(true)}
-              className="group/facade flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border border-line/10 bg-gradient-to-br from-ink/[0.07] via-ink/[0.05] to-ink/[0.03] px-6 py-16 sm:py-20 text-center transition-colors hover:from-ink/[0.10] hover:via-ink/[0.07] hover:to-ink/[0.05] dark:from-zinc-900/90 dark:via-zinc-900/70 dark:to-zinc-800/60 dark:hover:from-zinc-900/80 dark:hover:via-zinc-900/60 dark:hover:to-zinc-800/50"
+              className="group/facade flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-[20px] border border-line/10 bg-gradient-to-br from-ink/[0.06] via-ink/[0.04] to-ink/[0.02] px-6 py-16 sm:py-20 text-center ui-transition hover:from-ink/[0.09] hover:via-ink/[0.06] hover:to-ink/[0.04] dark:from-zinc-900/90 dark:via-zinc-900/70 dark:to-zinc-800/60"
             >
-              <CalendarClock className="w-8 h-8 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+              <span className="optical-icon-well h-14 w-14 rounded-2xl">
+                <CalendarClock className="w-7 h-7 text-accent-ink" aria-hidden="true" />
+              </span>
               <span className="t-small font-bold text-ink">Google Calendar scheduler</span>
               <span className="t-caption text-ink-muted">
                 Loads on demand, so this page stays light
               </span>
-              <span className="mt-1 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 backdrop-blur-md border border-white/20 t-small font-black uppercase tracking-widest text-white shadow-xl transition-all group-hover/facade:bg-blue-700 group-hover/facade:scale-105 dark:bg-blue-500/80 dark:group-hover/facade:bg-blue-500">
+              <span className="mt-1 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-blue-600 backdrop-blur-md border border-white/20 t-small font-semibold text-white shadow-(--shadow-raised) ui-transition group-hover/facade:bg-blue-700 dark:bg-blue-500/90 dark:group-hover/facade:bg-blue-500">
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
                 Load booking calendar
               </span>

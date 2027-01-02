@@ -85,7 +85,7 @@ export default function CertificationsPage() {
         {/* At-a-glance stats — computed from the data, never hardcoded.
             flex-col-reverse keeps conforming dt→dd source order while
             rendering the number above its label. */}
-        <dl className="glass-card mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-y-4 rounded-2xl border border-line/10 px-2 py-4 md:mt-10 md:flex md:items-stretch md:justify-center md:divide-x md:divide-line/10">
+        <dl className="glass-card mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-y-4 rounded-[24px] px-2 py-5 md:mt-10 md:flex md:items-stretch md:justify-center md:divide-x md:divide-line/10">
           {STATS.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse px-4 text-center md:px-8">
               {/* The dark theme's 55% ink is too pale on the light card, so the
@@ -110,7 +110,7 @@ export default function CertificationsPage() {
               <a
                 key={group.id}
                 href={`#${group.id}`}
-                className="inline-flex items-center gap-2 rounded-full border border-line/10 bg-ink/[0.05] dark:bg-ink/[0.03] px-3.5 py-1.5 sm:px-4 sm:py-2 t-label font-bold uppercase tracking-wider text-ink/70 dark:text-ink/60 transition-colors hover:border-line/25 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-line/40"
+                className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 t-label font-bold uppercase tracking-wider text-ink/75 dark:text-ink/65 ui-transition hover:border-line/25 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-line/40"
               >
                 <Icon
                   className={cn(

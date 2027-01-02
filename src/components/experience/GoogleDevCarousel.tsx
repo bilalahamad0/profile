@@ -49,10 +49,10 @@ export function GoogleDevCarousel() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -10 }}
             onClick={() => scrollReel("left")}
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-blue-600/80 transition-all shadow-xl"
+            className="glass absolute left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full flex items-center justify-center text-ink hover:border-line/25 ui-transition shadow-(--shadow-floating) cursor-pointer"
             aria-label="Scroll left"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5" />
           </motion.button>
         )}
         {canScrollRight && (
@@ -62,10 +62,10 @@ export function GoogleDevCarousel() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 10 }}
             onClick={() => scrollReel("right")}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-blue-600/80 transition-all shadow-xl"
+            className="glass absolute right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full flex items-center justify-center text-ink hover:border-line/25 ui-transition shadow-(--shadow-floating) cursor-pointer"
             aria-label="Scroll right"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-5 h-5" />
           </motion.button>
         )}
       </AnimatePresence>
@@ -80,7 +80,7 @@ export function GoogleDevCarousel() {
             href={item.href}
             target="_blank"
             rel="noreferrer"
-            className="relative w-40 h-52 min-w-[10rem] flex-shrink-0 rounded-xl border border-line/10 bg-ink/5 dark:bg-zinc-900 snap-center group shadow-(--shadow-raised) overflow-hidden"
+            className="media-frame relative w-40 h-52 min-w-[10rem] flex-shrink-0 rounded-2xl bg-ink/5 dark:bg-zinc-900 snap-center group shadow-(--shadow-raised)"
           >
             <Image
               src={item.img}

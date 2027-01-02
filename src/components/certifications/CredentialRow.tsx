@@ -371,7 +371,7 @@ export function CredentialRow({
     <div
       data-open={open}
       className={cn(
-        "group/row glass-card relative overflow-hidden rounded-2xl border border-line/10 transition-colors",
+        "group/row glass-card relative overflow-hidden rounded-[24px] transition-colors",
         accent.hoverBorder,
         accent.openRing,
         isOfficial && !open && "border-blue-400/20"

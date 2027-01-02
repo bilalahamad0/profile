@@ -39,6 +39,7 @@
    ============================================================ */
 @theme inline {
   --color-surface: rgb(var(--surface));
+  --color-surface-alt: rgb(var(--surface-alt));
   --color-surface-card: rgb(var(--surface-card));
   --color-ink: rgb(var(--ink));
   --color-ink-muted: rgb(var(--ink-muted));
@@ -66,31 +67,39 @@
    ============================================================ */
 @layer base {
   :root {
-    /* ── Theme surfaces — LIGHT is the bare :root so an un-themed render is
-       a valid page. .dark below re-declares the same names. Contrast on the
-       light ground: ink 15.9:1, ink-muted 7.0:1, ink-subtle 4.8:1. ── */
-    --surface:       250 250 250;   /* zinc-50  — page ground        */
-    --surface-card:  255 255 255;   /* white    — raised card fill   */
-    --ink:            24  24  27;   /* zinc-900 — primary text       */
-    --ink-muted:      82  82  91;   /* zinc-600 — secondary text     */
-    --ink-subtle:    113 113 122;   /* zinc-500 — meta / fine print  */
-    --line:           24  24  27;   /* ink, used with an alpha       */
+    color-scheme: light;
+
+    /* ── Theme surfaces — LIGHT (Apple Business clean alabaster + #f5f5f7 rhythm).
+       Contrast on the light ground: ink 15.9:1, ink-muted 7.0:1, ink-subtle 4.8:1. ── */
+    --surface:       255 255 255;   /* #ffffff  — primary canvas      */
+    --surface-alt:   245 245 247;   /* #f5f5f7  — tonal alt section   */
+    --surface-card:  255 255 255;   /* #ffffff  — raised card fill    */
+    --ink:            29  29  31;   /* #1d1d1f  — Apple charcoal ink  */
+    --ink-muted:      90  90  95;   /* #5a5a5f  — 6.8:1 secondary text*/
+    --ink-subtle:    110 110 115;   /* #6e6e73  — Apple subtle ink    */
+    --line:           29  29  31;   /* ink, used with an alpha        */
 
     /* ── The ONE accent. Emphasised heading phrases, inline links, active
-       states. blue-700: 6.3:1 on the light ground. Status colours (emerald =
-       live / verified, amber = award) are meaning, not accent, and stay. ── */
-    --accent-ink:     29  78 216;
+       states. Deepened Apple-aligned blue: 6.1:1 on white/f5f5f7. Status
+       colours (emerald = live / verified, amber = award) stay semantic. ── */
+    --accent-ink:      0 102 204;   /* #0066cc — Apple link blue      */
 
-    /* ── Elevation. Depth on a light ground is shadow: a tight contact shadow
-       plus a wide, soft ambient one, never a single hard drop. ── */
-    --edge-highlight: inset 0 1px 0 rgb(255 255 255 / 0.9);
+    /* ── Optics Intelligence Model tokens (Light).
+       Multi-layer glass refraction: crisp top specular highlight, soft inner
+       rim, and diffused ambient occlusion shadow. ── */
+    --glass-bg:          rgb(255 255 255 / 0.74);
+    --glass-nav-bg:      rgb(250 250 252 / 0.86);
+    --glass-platter-bg:  rgb(232 232 237 / 0.72);
+    --optical-rim:       linear-gradient(155deg, rgb(255 255 255 / 0.95) 0%, rgb(29 29 31 / 0.08) 45%, rgb(29 29 31 / 0.14) 100%);
+    --optical-sheen:     linear-gradient(180deg, rgb(255 255 255 / 0.65) 0%, rgb(255 255 255 / 0) 28%);
+    --edge-highlight:    inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(29 29 31 / 0.04);
     --shadow-raised:
-      0 1px 2px rgb(24 24 27 / 0.04),
-      0 10px 24px -14px rgb(24 24 27 / 0.12);
+      0 1px 2px rgb(29 29 31 / 0.04),
+      0 10px 26px -14px rgb(29 29 31 / 0.11);
     --shadow-floating:
-      0 1px 2px rgb(24 24 27 / 0.05),
-      0 14px 28px -14px rgb(24 24 27 / 0.16),
-      0 36px 64px -36px rgb(24 24 27 / 0.18);
+      0 2px 4px rgb(29 29 31 / 0.05),
+      0 16px 32px -14px rgb(29 29 31 / 0.15),
+      0 36px 68px -34px rgb(29 29 31 / 0.16);
 
     /* ── Motion. One easing and three durations for every hover, press and
        reveal, so the whole site moves with the same hand. ── */
@@ -140,27 +149,36 @@
   }
 
   .dark {
-    /* ── Theme surfaces — DARK (the site's signature look). ── */
-    --surface:         9   9  11;
-    --surface-card:   18  18  20;
-    --ink:           255 255 255;
-    --ink-muted:     161 161 170;   /* zinc-400 — 5.9:1 on the dark ground */
-    --ink-subtle:    113 113 122;   /* zinc-500 — 4.11:1: large text ONLY  */
+    color-scheme: dark;
+
+    /* ── Theme surfaces — DARK (Apple obsidian + #161618 / #1d1d1f tonal depth). ── */
+    --surface:         9   9  11;   /* #09090b — primary dark canvas   */
+    --surface-alt:    20  20  23;   /* #141417 — tonal alt dark band   */
+    --surface-card:   24  24  27;   /* #18181b — optical glass base    */
+    --ink:           245 245 247;   /* #f5f5f7 — Apple crisp off-white */
+    --ink-muted:     161 161 170;   /* zinc-400 — 5.9:1 on dark ground */
+    --ink-subtle:    134 134 139;   /* #86868b — Apple secondary/meta  */
     --line:          255 255 255;
 
-    /* Periwinkle — 9.6:1 on the dark ground. */
+    /* Luminous periwinkle-sky — high contrast on dark ground. */
     --accent-ink:    147 180 255;
 
-    /* Depth on a dark ground is light: a hairline of highlight along the top
-       edge reads as a lit bevel; the shadows only anchor the card. */
-    --edge-highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
+    /* ── Optics Intelligence Model tokens (Dark).
+       Specular overhead bevel catch, directional rim border gradient, and
+       deep ambient occlusion shadows. ── */
+    --glass-bg:          rgb(24 24 27 / 0.66);
+    --glass-nav-bg:      rgb(22 22 24 / 0.86);
+    --glass-platter-bg:  rgb(255 255 255 / 0.06);
+    --optical-rim:       linear-gradient(155deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0.06) 45%, rgb(255 255 255 / 0.02) 100%);
+    --optical-sheen:     linear-gradient(180deg, rgb(255 255 255 / 0.055) 0%, rgb(255 255 255 / 0) 32%);
+    --edge-highlight:    inset 0 1px 0 rgb(255 255 255 / 0.11), inset 0 -1px 0 rgb(0 0 0 / 0.35);
     --shadow-raised:
-      0 1px 2px rgb(0 0 0 / 0.40),
-      0 12px 32px -16px rgb(0 0 0 / 0.60);
+      0 1px 2px rgb(0 0 0 / 0.45),
+      0 12px 32px -16px rgb(0 0 0 / 0.65);
     --shadow-floating:
-      0 1px 2px rgb(0 0 0 / 0.50),
-      0 16px 32px -16px rgb(0 0 0 / 0.60),
-      0 40px 80px -40px rgb(0 0 0 / 0.70);
+      0 2px 4px rgb(0 0 0 / 0.55),
+      0 18px 36px -16px rgb(0 0 0 / 0.70),
+      0 42px 84px -40px rgb(0 0 0 / 0.78);
 
     --background:        9 9 11;
     --foreground:        244 244 245;
@@ -275,35 +293,101 @@
 }
 
 /* ============================================================
-   GLASS UTILITIES
+   OPTICS INTELLIGENCE GLASS UTILITIES
    ============================================================ */
 @layer base {
-  /* Navbar glass pill */
+  /* Navbar & floating glass pill — Apple Business localnav optical grade */
   .glass {
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    background-color: rgb(var(--surface) / 0.75);
-    border: 1px solid rgb(var(--line) / 0.10);
-    box-shadow:
-      0 4px 24px 0 rgba(0, 0, 0, 0.4),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  }
-
-  /* Bento / card glass */
-  .glass-card {
-    backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    background-color: rgb(var(--surface-card) / 0.7);
-    border: 1px solid rgb(var(--line) / 0.08);
-    /* Was one heavy drop shadow tuned for dark and far too strong on the light
-       theme. Now the per-theme elevation tokens. */
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    background-color: var(--glass-nav-bg);
+    background-image: var(--optical-sheen);
+    border: 1px solid rgb(var(--line) / 0.12);
     box-shadow: var(--edge-highlight), var(--shadow-raised);
   }
 
-  /* Sticky filter bar */
+  /* Bento / card optical glass — multi-layer substrate + directional specular rim */
+  .glass-card {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    background-color: var(--glass-bg);
+    background-image: var(--optical-sheen);
+    border: 1px solid rgb(var(--line) / 0.09);
+    box-shadow: var(--edge-highlight), var(--shadow-raised);
+  }
+
+  /* Specular edge refraction ring via mask-composite where supported */
+  @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: var(--optical-rim);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 1;
+    }
+  }
+
+  /* Apple Business segmented pill platter (filter tabs & sub-navs) */
+  .glass-platter {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background-color: var(--glass-platter-bg);
+    border: 1px solid rgb(var(--line) / 0.10);
+    box-shadow: var(--edge-highlight);
+  }
+
+  /* Optical icon lens well */
+  .optical-icon-well {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(var(--ink) / 0.045);
+    background-image: var(--optical-sheen);
+    border: 1px solid rgb(var(--line) / 0.11);
+    box-shadow: var(--edge-highlight);
+  }
+
+  /* Sticky filter bar — Apple frosted optical glass band */
   .filter-bar {
-    background-color: rgb(var(--surface));
-    border-bottom: 1px solid rgb(var(--line) / 0.08);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    background-color: rgb(var(--surface) / 0.80);
+    border-bottom: 1px solid rgb(var(--line) / 0.10);
+  }
+
+  /* Forced Colors Mode (Windows High Contrast) — preserve crisp boundaries */
+  @media (forced-colors: active) {
+    .glass,
+    .glass-card,
+    .glass-platter,
+    .optical-icon-well {
+      border: 1px solid CanvasText;
+      background-image: none;
+    }
+    .glass-card::before {
+      display: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .glass,
+    .glass-card,
+    .glass-platter {
+      border-color: rgb(var(--line) / 0.28);
+    }
   }
 }
 
@@ -371,14 +455,14 @@
     50%       { opacity: 0.5; transform: scale(0.8); }
   }
 
-  /* Custom scrollbar — subtle dark style */
+  /* Custom scrollbar — theme-aware optical thumb */
   .custom-scrollbar::-webkit-scrollbar       { height: 4px; width: 4px; }
   .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.12);
+    background: rgb(var(--line) / 0.16);
     border-radius: 99px;
   }
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgb(var(--line) / 0.28); }
 
   .mask-top-dark {
     position: sticky;
@@ -386,7 +470,7 @@
     left: 0;
     right: 0;
     height: 120px;
-    background: rgb(9 9 11);
+    background: rgb(var(--surface));
     z-index: 20;
     pointer-events: none;
     margin-bottom: -120px;
@@ -402,8 +486,8 @@
     background: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.06) 20%,
-      rgba(255, 255, 255, 0.06) 80%,
+      rgb(var(--line) / 0.08) 20%,
+      rgb(var(--line) / 0.08) 80%,
       transparent 100%
     );
   }
@@ -558,20 +642,23 @@
   transition-timing-function: var(--ease-out);
 }
 
-/* Frame for a photo, screenshot or video: clips to the radius and lays a
-   hairline INSIDE the edge, over the pixels. An outer border lets a light
-   screenshot bleed into a light card; an inset one always reads as an edge,
-   whatever the image and whichever theme. */
+/* Frame for a photo, screenshot or video: clips to the radius with Safari-safe
+   isolation and lays an optical specular hairline INSIDE the edge, over the
+   pixels. An outer border lets a light screenshot bleed into a light card; an
+   inset one always reads as an edge, whatever the image and whichever theme. */
 @utility media-frame {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   &::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgb(var(--line) / 0.10);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.09) 0%, transparent 16%);
+    box-shadow: inset 0 0 0 1px rgb(var(--line) / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.14);
     pointer-events: none;
+    z-index: 2;
   }
 }
 

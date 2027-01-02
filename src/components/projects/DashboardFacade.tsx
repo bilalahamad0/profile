@@ -65,10 +65,12 @@ export function DashboardFacade({ title, label, note, children }: DashboardFacad
       ref={ref}
       type="button"
       onClick={() => setLoaded(true)}
-      className="absolute inset-0 z-[5] flex w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-ink/[0.07] via-ink/[0.05] to-ink/[0.03] backdrop-blur-sm px-6 text-center dark:from-zinc-900/90 dark:via-zinc-900/70 dark:to-zinc-800/60"
+      className="absolute inset-0 z-[5] flex w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-ink/[0.06] via-ink/[0.04] to-ink/[0.02] backdrop-blur-md px-6 text-center dark:from-zinc-900/90 dark:via-zinc-900/70 dark:to-zinc-800/60"
       aria-label={`${label} — ${title}`}
     >
-      <MonitorPlay className="w-8 h-8 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+      <span className="optical-icon-well h-12 w-12 rounded-2xl">
+        <MonitorPlay className="w-6 h-6 text-accent-ink" aria-hidden="true" />
+      </span>
       <span className="t-small font-bold text-ink">{title}</span>
       {note && <span className="t-caption text-ink-muted">{note}</span>}
       <span className="t-caption text-ink-subtle" role="status">

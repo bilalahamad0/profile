@@ -34,10 +34,10 @@ export function ShareButton() {
     <button
       onClick={handleShare}
       aria-label={isCopied ? "Copied! Page link copied" : "Share Profile — share or copy page link"}
-      className={`flex items-center gap-2 px-6 py-3 rounded-xl border transition-all ${
+      className={`flex items-center gap-2 px-6 py-3 rounded-full t-small font-semibold ui-transition cursor-pointer ${
         isCopied
-          ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-800 dark:text-emerald-400"
-          : "bg-ink/5 border-line/10 text-ink hover:bg-ink/10"
+          ? "bg-emerald-500/20 border border-emerald-500/50 text-emerald-800 dark:text-emerald-400"
+          : "glass text-ink hover:border-line/25"
       }`}
     >
       {isCopied ? (

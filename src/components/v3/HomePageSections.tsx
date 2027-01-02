@@ -141,7 +141,7 @@ export function AILabPreview({ metrics = STATIC_FALLBACK }: { metrics?: AILabMet
                 {stats.map(({ label, value }) => (
                   <div
                     key={label}
-                    className="group relative flex flex-col-reverse p-4 sm:p-5 rounded-2xl bg-ink/[0.04] dark:bg-ink/[0.03] border border-line/10 dark:border-line/[0.08] hover:border-violet-500/40 dark:hover:border-violet-500/40 hover:bg-ink/[0.06] dark:hover:bg-ink/[0.06] hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:shadow-violet-500/10 dark:hover:shadow-[0_12px_28px_-6px_rgba(139,92,246,0.18)] motion-reduce:hover:transform-none transition-all duration-300 ease-out cursor-default overflow-hidden"
+                    className="group relative flex flex-col-reverse p-4 sm:p-5 rounded-2xl glass-card card-hover cursor-default overflow-hidden"
                   >
                     <div
                       className="absolute inset-0 bg-gradient-to-br from-violet-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl"
@@ -203,7 +203,7 @@ export function AILabPreview({ metrics = STATIC_FALLBACK }: { metrics?: AILabMet
           <motion.div variants={fadeUp} className="flex justify-center">
             <Link
               href="/projects#ai-lab"
-              className="group flex items-center gap-3 px-8 py-3.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-ink font-bold hover:bg-violet-500/20 hover:border-violet-500/40 transition-all"
+              className="group glass flex items-center gap-3 px-8 py-3.5 rounded-full border-violet-500/25 text-ink font-bold hover:border-violet-500/45 ui-transition"
             >
               <Sparkles className="w-4 h-4 text-violet-700 dark:text-violet-400" />
               Explore AI Lab
@@ -236,7 +236,7 @@ export function BlogPreview({ posts }: { posts: BlogPostPreview[] }) {
   const hasRecentPosts = recent.length > 0;
 
   return (
-    <section className="px-6 lg:px-24 py-12 md:py-20 lg:py-24 relative overflow-hidden" aria-labelledby="blog-preview-heading">
+    <section className="bg-surface-alt border-y border-line/[0.07] px-6 lg:px-24 py-12 md:py-20 lg:py-24 relative overflow-hidden" aria-labelledby="blog-preview-heading">
       <div className="max-w-7xl mx-auto">
         <motion.div
           variants={staggerContainer}
@@ -255,16 +255,16 @@ export function BlogPreview({ posts }: { posts: BlogPostPreview[] }) {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-6">
             {/* Featured post (larger) */}
             {featured && (
               <motion.div variants={fadeUp} className="lg:col-span-3">
                 <Link
                   href={`/blog/${encodeURIComponent(featured.slug)}`}
-                  className="group relative block h-full overflow-hidden rounded-2xl glass-card card-hover p-8"
+                  className="group relative block h-full overflow-hidden rounded-[28px] glass-card card-hover p-8 sm:p-9"
                 >
                   <div className="absolute top-0 right-0 w-48 h-48 bg-accent-ink/10 rounded-full blur-[80px] pointer-events-none" />
-                  <div className="relative z-10">
+                  <div className="relative z-10 flex h-full flex-col">
                     <div className="flex items-center gap-3 mb-5">
                       <span className="px-3 py-1 rounded-full bg-accent-ink/10 border border-accent-ink/25 t-eyebrow text-accent-ink">
                         {featured.category}
@@ -275,8 +275,8 @@ export function BlogPreview({ posts }: { posts: BlogPostPreview[] }) {
                       {featured.title}
                     </h3>
                     <p className="t-body text-ink-muted mb-6 line-clamp-3">{featured.description}</p>
-                    <span className="flex items-center gap-2 t-small font-semibold text-accent-ink">
-                      Read Article
+                    <span className="mt-auto flex items-center gap-2 t-small font-semibold text-accent-ink">
+                      <span className="underline-offset-4 group-hover:underline">Read Article</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-(--dur-base) ease-(--ease-out) group-hover:translate-x-1" />
                     </span>
                   </div>
@@ -285,12 +285,12 @@ export function BlogPreview({ posts }: { posts: BlogPostPreview[] }) {
             )}
 
             {/* Secondary posts */}
-            <motion.div variants={fadeUp} className="lg:col-span-2 flex flex-col gap-4">
+            <motion.div variants={fadeUp} className="lg:col-span-2 flex flex-col gap-5">
               {hasRecentPosts && recent.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/blog/${encodeURIComponent(post.slug)}`}
-                  className="group flex-1 rounded-2xl glass-card card-hover p-6"
+                  className="group flex-1 rounded-[24px] glass-card card-hover p-6 sm:p-7"
                 >
                   <div className="flex items-center gap-2 mb-3">
                     <FileText className="w-3.5 h-3.5 text-accent-ink" />
@@ -307,7 +307,7 @@ export function BlogPreview({ posts }: { posts: BlogPostPreview[] }) {
                   href={post.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex-1 rounded-2xl glass-card card-hover p-6"
+                  className="group flex-1 rounded-[24px] glass-card card-hover p-6 sm:p-7"
                 >
                   <div className="flex items-center gap-2 mb-3">
                     <Linkedin className="w-3.5 h-3.5 text-accent-ink" />
@@ -324,7 +324,7 @@ export function BlogPreview({ posts }: { posts: BlogPostPreview[] }) {
           <motion.div variants={fadeUp} className="mt-6 md:mt-8 lg:mt-10 flex justify-center">
             <Link
               href="/blog"
-              className="group flex items-center gap-3 px-8 py-3.5 rounded-full bg-ink/[0.05] border border-line/10 t-small font-semibold text-ink hover:bg-ink/[0.1] hover:border-line/25 active:translate-y-px ui-transition"
+              className="group glass flex items-center gap-3 px-8 py-3.5 rounded-full t-small font-semibold text-ink hover:border-line/25 active:translate-y-px ui-transition"
             >
               <BookOpen className="w-4 h-4 text-accent-ink" />
               Read All Posts
@@ -358,7 +358,7 @@ export function ContactCTA() {
         >
           {/* Availability badge */}
           <motion.div variants={fadeUp} className="flex justify-center mb-8">
-            <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-emerald-500/[0.08] border border-emerald-500/20">
+            <div className="glass inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border-emerald-500/25">
               <span className="pulse-dot" />
               <span className="t-eyebrow text-emerald-800 dark:text-emerald-400">Available for Opportunities</span>
             </div>
@@ -386,7 +386,7 @@ export function ContactCTA() {
                 the #book section on arrival — client-side hash scroll is flaky. */}
             <a
               href={BOOKING_ANCHOR}
-              className="group flex items-center gap-3 px-8 py-4 rounded-full bg-ink/[0.05] border border-line/10 t-small font-semibold text-ink hover:bg-ink/[0.1] hover:border-line/25 active:translate-y-px ui-transition"
+              className="group glass flex items-center gap-3 px-8 py-4 rounded-full t-small font-semibold text-ink hover:border-line/25 active:translate-y-px ui-transition"
             >
               <CalendarClock className="w-4 h-4 text-accent-ink" />
               Book a Call

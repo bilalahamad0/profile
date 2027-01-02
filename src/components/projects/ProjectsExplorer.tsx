@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
-  Github, ExternalLink, Sparkles, Star, GitFork,
-  Filter, BookOpen, Zap, ChevronUp, Network, MapPin, Users,
+  Github, ExternalLink, Sparkles,
+  Filter, BookOpen, Zap, X, Network, MapPin, Users,
 } from "lucide-react";
 import { projectsData, type ProjectCategory, type AppListing } from "@/data/portfolio";
 import { DashboardFacade } from "@/components/projects/DashboardFacade";
@@ -140,16 +140,21 @@ export function ProjectsExplorer({
   }, []);
 
   useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setVideoLightbox(null);
+    };
     if (videoLightbox) {
-      document.body.style.overflow = 'hidden';
-      document.body.style.touchAction = 'none';
+      document.body.style.overflow = "hidden";
+      document.body.style.touchAction = "none";
+      window.addEventListener("keydown", onKeyDown);
     } else {
-      document.body.style.overflow = '';
-      document.body.style.touchAction = '';
+      document.body.style.overflow = "";
+      document.body.style.touchAction = "";
     }
     return () => {
-      document.body.style.overflow = '';
-      document.body.style.touchAction = '';
+      document.body.style.overflow = "";
+      document.body.style.touchAction = "";
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [videoLightbox]);
 
@@ -235,39 +240,17 @@ export function ProjectsExplorer({
     "civics-128":   { label: "Load live app", note: "Live USCIS 128 Civics PWA — loads on demand" },
   };
 
-  const videoLightboxPortal = videoLightbox && typeof document !== 'undefined'
+  const videoLightboxPortal = videoLightbox && typeof document !== "undefined"
     ? createPortal(
       <div
-        style={{
-          position: 'fixed',
-          inset: 0,
-          zIndex: 99999,
-          backgroundColor: 'rgba(0,0,0,0.95)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '16px',
-          backdropFilter: 'blur(4px)',
-          WebkitBackdropFilter: 'blur(4px)',
-          touchAction: 'none',
-        }}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Project video preview"
+        className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-2xl saturate-150 touch-none"
         onClick={() => setVideoLightbox(null)}
       >
         <div
-          style={{
-            position: 'relative',
-            width: '100%',
-            maxWidth: '1200px',
-            height: '90vh',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: 'black',
-            borderRadius: '16px',
-            overflow: 'hidden',
-            boxShadow: '0 25px 50px rgba(0,0,0,0.5)',
-            border: '1px solid rgba(255,255,255,0.1)',
-          }}
+          className="relative flex h-[90vh] w-full max-w-[1200px] items-center justify-center overflow-hidden rounded-3xl border border-white/15 bg-black shadow-[0_25px_60px_rgba(0,0,0,0.65)]"
           onClick={(e) => e.stopPropagation()}
         >
           <iframe
@@ -278,24 +261,12 @@ export function ProjectsExplorer({
             title="Video Preview"
           />
           <button
-            style={{
-              position: 'absolute',
-              top: '16px',
-              right: '16px',
-              background: 'rgba(255,255,255,0.1)',
-              border: 'none',
-              borderRadius: '50%',
-              padding: '8px',
-              cursor: 'pointer',
-              color: 'rgba(255,255,255,0.7)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              zIndex: 10,
-            }}
+            type="button"
+            aria-label="Close video preview"
+            className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 ui-transition cursor-pointer"
             onClick={() => setVideoLightbox(null)}
           >
-            <ChevronUp style={{ width: 24, height: 24, transform: 'rotate(180deg)' }} />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
       </div>,
@@ -313,7 +284,7 @@ export function ProjectsExplorer({
         <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none opacity-50 dark:opacity-100" aria-hidden="true" />
         <div className="max-w-7xl mx-auto relative">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-ink/10 border border-accent-ink/25 mb-6">
+            <div className="glass inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6">
               <Github className="w-4 h-4 text-accent-ink" aria-hidden="true" />
               <span className="t-eyebrow text-accent-ink">Open Source</span>
             </div>
@@ -368,39 +339,42 @@ export function ProjectsExplorer({
           cards instead of riding over the AI Lab section and the CTA below —
           content-driven, no measured heights. */}
       <div>
-      {/* Filter bar — backdrop-blur + dynamic sticky offset */}
+      {/* Filter bar — Apple Business frosted segmented pill platter */}
       <section
-        className="filter-bar py-5 px-6 lg:px-24 sticky z-30"
+        className="filter-bar py-4 px-6 lg:px-24 sticky z-30"
         style={{ top: "var(--navbar-h, 68px)" }}
         aria-label="Filter projects"
       >
         <div className="max-w-7xl mx-auto flex items-center gap-3 flex-wrap">
-          <Filter className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActive(cat)}
-              aria-pressed={active === cat}
-              className={`px-4 py-1.5 rounded-full t-eyebrow ui-transition ${
-                active === cat
-                  ? "bg-ink text-surface"
-                  : "bg-ink/5 text-ink-muted hover:bg-ink/10 hover:text-ink"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+          <div className="glass-platter inline-flex items-center gap-1 rounded-full p-1 overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <Filter className="w-3.5 h-3.5 text-ink-muted shrink-0 ml-2.5 mr-1" aria-hidden="true" />
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActive(cat)}
+                aria-pressed={active === cat}
+                className={`px-3.5 py-1.5 rounded-full whitespace-nowrap t-eyebrow ui-transition cursor-pointer ${
+                  active === cat
+                    ? "bg-ink text-surface shadow-(--shadow-raised)"
+                    : "text-ink-muted hover:text-ink hover:bg-ink/[0.05]"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Project grid */}
       <section className="py-10 md:py-12 lg:py-16 px-6 lg:px-24">
         <div className="max-w-7xl mx-auto">
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             <AnimatePresence mode="popLayout">
               {filtered.map((project) => {
                 const rKey = repoKey[project.id] ?? project.id;
-                const repoData = repos[rKey];
+                const _repoData = repos[rKey];
+                void _repoData;
                 const projectMetrics = metrics[project.id];
                 const projectUserStats = liveUserStats[project.id];
                 const userStatBadge = formatProjectUserBadge(projectUserStats);
@@ -421,7 +395,7 @@ export function ProjectsExplorer({
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.97 }}
                     transition={{ duration: 0.25 }}
-                    className={`relative rounded-3xl border border-line/10 dark:border-line/5 bg-surface-card dark:bg-ink/[0.02] overflow-hidden group ui-transition scroll-mt-32 ${accentBorder[project.accent]}`}
+                    className={`relative rounded-[28px] glass-card card-hover overflow-hidden group scroll-mt-32 ${accentBorder[project.accent]}`}
                   >
                     {/* Gradient bg */}
                     <div
@@ -476,9 +450,9 @@ export function ProjectsExplorer({
                       {/* Previews (Video & Dashboard Sub-cards) */}
                       {((project as any).previewType !== "none" || (project as any).dashboardSrc) && (
                         <div className="flex flex-col gap-4 mb-6">
-                          {/* Video Sub-card */}
+                          {/* Video Sub-card — optical media frame */}
                           {(project as any).previewType !== "none" && (
-                            <div className={`relative w-full overflow-hidden bg-ink/5 dark:bg-black/40 rounded-2xl border border-line/10 dark:border-line/5 ${
+                            <div className={`media-frame relative w-full bg-ink/5 dark:bg-black/40 rounded-2xl ${
                               (project as any).dashboardSrc ? "h-[200px] sm:h-[250px]" : "h-[250px] sm:h-[300px]"
                             }`}>
                               {!previewFailed && ((project as any).previewType === "youtube" || (project as any).thumbnailType === "video" || project.thumbnail?.endsWith('.mp4')) ? (
@@ -577,11 +551,11 @@ export function ProjectsExplorer({
                             </div>
                           )}
 
-                          {/* Dashboard Sub-card */}
+                          {/* Dashboard Sub-card — optical media frame */}
                           {(project as any).dashboardSrc && (
-                            <div className={`relative w-full overflow-hidden ${
+                            <div className={`media-frame relative w-full ${
                               project.id === 'adhan' ? 'bg-transparent' : 'bg-ink/5 dark:bg-black/40'
-                            } rounded-2xl border border-line/10 dark:border-line/5 ${
+                            } rounded-2xl ${
                               (project as any).previewType !== "none" ? "h-[200px] sm:h-[250px]" : "h-[416px] sm:h-[516px]"
                             }`}>
                               {project.id === 'adhan' ? (

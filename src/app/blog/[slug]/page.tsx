@@ -96,7 +96,7 @@ const mdxComponents = {
       tabIndex={0}
       role="group"
       aria-label="Code block, scrollable"
-      className="bg-zinc-100 dark:bg-zinc-900 border border-line/10 rounded-2xl p-6 overflow-x-auto my-8 t-small font-mono text-zinc-800 dark:text-zinc-300 shadow-(--edge-highlight)"
+      className="bg-surface-alt dark:bg-zinc-900/90 border border-line/10 rounded-2xl p-6 overflow-x-auto my-8 t-small font-mono text-zinc-800 dark:text-zinc-300 shadow-(--edge-highlight)"
       {...props}
     />
   ),
@@ -130,7 +130,7 @@ const mdxComponents = {
           height={size.height}
           sizes={ARTICLE_IMAGE_SIZES}
           quality={DETAIL_IMAGE_QUALITY}
-          className="my-8 h-auto max-w-full rounded-xl"
+          className="my-8 h-auto max-w-full rounded-2xl ring-1 ring-line/12 shadow-(--shadow-raised)"
         />
       );
     }
@@ -322,7 +322,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       {/* Related Posts */}
       <section
-        className="py-12 px-6 lg:px-24 border-t border-line/10 dark:border-line/5 bg-ink/[0.01]"
+        className="py-12 px-6 lg:px-24 border-t border-line/10 dark:border-line/5 bg-surface-alt"
         aria-labelledby="related-heading"
       >
         <div className="max-w-4xl mx-auto">
@@ -335,7 +335,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <li key={r.slug}>
                 <Link
                   href={`/blog/${r.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-line/10 bg-surface-card p-5 transition-colors hover:border-line/20"
+                  className="group flex h-full flex-col rounded-2xl glass-card card-hover p-5"
                 >
                   <span className="t-label font-black uppercase tracking-wider text-ink-muted">
                     {r.category}

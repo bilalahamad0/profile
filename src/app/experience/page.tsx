@@ -40,9 +40,9 @@ export default function ExperiencePage() {
             <a
               href="/Bilal_Ahamad_Resume.pdf"
               download
-              className="flex items-center gap-2 px-6 py-3 rounded-xl border bg-ink/5 border-line/10 text-ink hover:bg-ink/10 transition-all"
+              className="glass flex items-center gap-2 px-6 py-3 rounded-full text-ink t-small font-semibold hover:border-line/25 ui-transition"
             >
-              <Download className="w-5 h-5" aria-hidden="true" /> Download Resume
+              <Download className="w-4 h-4 text-accent-ink" aria-hidden="true" /> Download Resume
             </a>
             <ShareButton />
           </div>
@@ -114,7 +114,7 @@ export default function ExperiencePage() {
       </section>
 
       {/* CTA */}
-      <section className="py-12 md:py-20 lg:py-32 px-6 text-center border-t border-line/10 dark:border-line/5">
+      <section className="bg-surface-alt py-12 md:py-20 lg:py-32 px-6 text-center border-t border-line/10 dark:border-line/5">
         <h2 className="t-h2 mb-8">Ready to build something together?</h2>
         <Link
           href="/contact"

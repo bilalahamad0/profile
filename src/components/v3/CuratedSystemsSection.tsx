@@ -55,7 +55,7 @@ export function CuratedSystemsSection() {
 
   return (
     <section
-      className="px-6 lg:px-24 py-12 md:py-20 lg:py-24 relative overflow-hidden"
+      className="bg-surface-alt border-y border-line/[0.07] px-6 lg:px-24 py-12 md:py-20 lg:py-24 relative overflow-hidden"
       id="curated-systems"
       aria-labelledby="curated-systems-heading"
     >
@@ -81,15 +81,15 @@ export function CuratedSystemsSection() {
 
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink/5 border border-line/10 t-small text-ink hover:bg-ink/10 hover:border-line/25 active:translate-y-px ui-transition shrink-0 self-start md:self-auto"
+            className="group glass inline-flex items-center gap-2 px-6 py-3 rounded-full t-small font-medium text-ink hover:border-line/25 active:translate-y-px ui-transition shrink-0 self-start md:self-auto"
           >
             <span>Explore All Projects &amp; Live Demos</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </Link>
         </AnimatedSection>
 
-        {/* 3 Columns Grid with Video Thumbnails */}
-        <AnimatedSection delay={0.08} className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        {/* 3 Columns Bento Grid with Optical Media Frames */}
+        <AnimatedSection delay={0.08} className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
           {systems.map(({ project, config }) => {
             const Icon = config.icon;
             const hasVideoThumb = Boolean(project.thumbnail?.endsWith(".mp4"));
@@ -99,19 +99,13 @@ export function CuratedSystemsSection() {
               <SpotlightCard
                 key={project.id}
                 spotlightColor={config.spotlight}
-                className="group rounded-3xl card-hover"
+                className="group rounded-[28px] card-hover"
               >
                 <div>
-                  {/* Video Thumbnail Preview. 16:9 from the card's own width
-                      rather than a fixed 176/192px, so every card crops its
-                      footage identically at every breakpoint. The picture ends
-                      on a hairline: it used to dissolve into the card through
-                      a full-height gradient, which read as depth on the two
-                      dark renders and as grey mud on the light screenshot. It
-                      is also shown at full strength — it was dimmed to 80%
-                      until hovered. */}
+                  {/* Optical media frame — 16:9 from the card's width, Safari-safe
+                      isolation clipping, crisp optical inner rim and top sheen. */}
                   {hasVideoThumb && project.thumbnail ? (
-                    <div className="relative aspect-video w-full overflow-hidden border-b border-line/10 bg-ink/[0.04]">
+                    <div className="media-frame relative aspect-video w-full border-b border-line/10 bg-ink/[0.04]">
                       <LazyLoopVideo
                         src={project.thumbnail}
                         poster={poster}
@@ -119,8 +113,8 @@ export function CuratedSystemsSection() {
                       />
 
                       {/* Category Badge overlay */}
-                      <div className="absolute top-3 left-3 z-10">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 t-label font-mono uppercase text-white/90">
+                      <div className="absolute top-3.5 left-3.5 z-10">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 shadow-(--edge-highlight) t-label font-mono uppercase text-white/95">
                           {config.categoryBadge}
                         </span>
                       </div>
@@ -128,9 +122,9 @@ export function CuratedSystemsSection() {
                   ) : null}
 
                   {/* Card Content */}
-                  <div className="p-7 space-y-4">
+                  <div className="p-7 sm:p-8 space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="p-2.5 rounded-2xl bg-ink/[0.04] dark:bg-ink/[0.03] border border-line/10 w-fit">
+                      <div className="optical-icon-well h-10 w-10 rounded-xl">
                         <Icon className={`w-5 h-5 ${config.accentText}`} aria-hidden="true" />
                       </div>
                       <Link
@@ -143,11 +137,9 @@ export function CuratedSystemsSection() {
                     </div>
 
                     <div>
-                      {/* Exact matching project name from projects page */}
                       <h3 className="t-h3 text-ink">
                         {project.name}
                       </h3>
-                      {/* Neutral: the card's hue lives in its icon alone. */}
                       <p className="t-caption font-mono text-ink-muted mt-1.5">
                         {project.tagline}
                       </p>
@@ -159,17 +151,13 @@ export function CuratedSystemsSection() {
                   </div>
                 </div>
 
-                {/* Footer: stack on one row, the link on the next. `mt-auto`
-                    pins it to the bottom of the card, and because the link no
-                    longer shares a row with the tags — where it forced two of
-                    the three cards to wrap them — the three footers are the
-                    same height and their dividers line up. */}
-                <div className="mt-auto flex flex-col gap-4 border-t border-line/10 p-7 pt-5">
+                {/* Footer: pinned to bottom via mt-auto so card dividers align */}
+                <div className="mt-auto flex flex-col gap-4 border-t border-line/10 p-7 sm:p-8 pt-5 sm:pt-5">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.slice(0, 3).map((t) => (
                       <span
                         key={t}
-                        className="t-label font-mono px-2.5 py-0.5 rounded-md bg-ink/[0.04] border border-line/10 text-ink-muted"
+                        className="t-label font-mono px-2.5 py-0.5 rounded-full bg-ink/[0.045] border border-line/10 text-ink-muted"
                       >
                         {t}
                       </span>

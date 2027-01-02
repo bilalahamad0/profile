@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { ChevronUp } from "lucide-react";
+import { X } from "lucide-react";
 import { DETAIL_IMAGE_QUALITY } from "@/lib/image-quality";
 
 /** An image the lightbox can open. `width`/`height` are the file's intrinsic
@@ -98,38 +98,16 @@ export function AwardsGallery() {
     mounted && lightbox
       ? createPortal(
           <div
-            style={{
-              position: "fixed",
-              inset: 0,
-              zIndex: 99999,
-              backgroundColor: "rgba(0,0,0,0.95)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "16px",
-              backdropFilter: "blur(4px)",
-              WebkitBackdropFilter: "blur(4px)",
-              touchAction: "none",
-            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightbox.alt}
+            className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-2xl saturate-150 touch-none"
             onClick={() => setLightbox(null)}
           >
             <div
-              style={{
-                position: "relative",
-                width: "100%",
-                maxWidth: "900px",
-                maxHeight: "90vh",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
+              className="relative flex w-full max-w-[900px] max-h-[90vh] items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* The expanded view is where the certificate text gets read, so
-                  it goes through the optimiser like every other image: AVIF or
-                  WebP at the width this screen needs, instead of the full JPEG
-                  master. `sizes` is the wrapper's width (900px cap, 16px
-                  padding each side). */}
               <Image
                 src={lightbox.src}
                 alt={lightbox.alt}
@@ -138,27 +116,15 @@ export function AwardsGallery() {
                 sizes="(min-width: 932px) 900px, calc(100vw - 2rem)"
                 quality={DETAIL_IMAGE_QUALITY}
                 loading="eager"
-                className="block h-auto max-h-[85vh] w-full rounded-2xl border border-white/10 object-contain shadow-[0_25px_50px_rgba(0,0,0,0.5)]"
+                className="block h-auto max-h-[85vh] w-full rounded-3xl border border-white/15 object-contain shadow-[0_25px_60px_rgba(0,0,0,0.65)]"
               />
               <button
-                style={{
-                  position: "absolute",
-                  top: "-48px",
-                  right: 0,
-                  background: "rgba(255,255,255,0.1)",
-                  border: "none",
-                  borderRadius: "50%",
-                  padding: "8px",
-                  cursor: "pointer",
-                  color: "rgba(255,255,255,0.7)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
+                type="button"
+                className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 ui-transition cursor-pointer"
                 onClick={() => setLightbox(null)}
                 aria-label="Close lightbox"
               >
-                <ChevronUp style={{ width: 24, height: 24, transform: "rotate(180deg)" }} />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
           </div>,
@@ -172,7 +138,7 @@ export function AwardsGallery() {
 
       {/* Stage photo */}
       <button
-        className="relative w-full mb-6 rounded-2xl overflow-hidden border border-line/10 bg-zinc-900 dark:bg-transparent cursor-zoom-in group text-left block"
+        className="media-frame relative w-full mb-6 rounded-2xl bg-zinc-900 dark:bg-transparent cursor-zoom-in group text-left block"
         onClick={() => setLightbox(STAGE_PHOTO)}
       >
         <div className="relative w-full h-52">
@@ -190,7 +156,7 @@ export function AwardsGallery() {
           <span className="text-white font-bold text-sm block">Annual Best Performer · 2010–11</span>
           <span className="text-zinc-300 text-xs mt-0.5 block">L&amp;T Infotech · Receiving Award on Stage</span>
         </div>
-        <span className="absolute top-2 right-2 px-2 py-1 rounded-full bg-black/50 border border-white/20 t-label font-bold text-white/70 uppercase tracking-wider pointer-events-none">
+        <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 t-label font-bold text-white/85 uppercase tracking-wider pointer-events-none">
           Click to expand
         </span>
       </button>
@@ -200,7 +166,7 @@ export function AwardsGallery() {
         {AWARDS.map((award) => (
           <button
             key={award.src}
-            className={`group relative rounded-2xl overflow-hidden border bg-zinc-900 dark:bg-transparent ${award.borderColor} ${award.hoverBorderColor} ui-transition cursor-zoom-in text-left`}
+            className={`media-frame group relative rounded-2xl bg-zinc-900 dark:bg-transparent ${award.borderColor} ${award.hoverBorderColor} ui-transition cursor-zoom-in text-left`}
             onClick={() => setLightbox(award)}
           >
             <div className="relative w-full h-52">

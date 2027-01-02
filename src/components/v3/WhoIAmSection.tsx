@@ -80,21 +80,23 @@ export function WhoIAmSection() {
         </AnimatedSection>
 
         {/* 2x2 Grid of Philosophical Pillars */}
-        <AnimatedSection delay={0.08} className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <AnimatedSection delay={0.08} className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
           {PHILOSOPHY_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
               <SpotlightCard
                 key={pillar.title}
                 spotlightColor={pillar.spotlight}
-                className="p-8 sm:p-10 rounded-3xl"
+                className="p-8 sm:p-9 rounded-[28px]"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="p-3 rounded-2xl bg-ink/[0.04] dark:bg-ink/[0.03] border border-line/10 w-fit">
-                      <Icon className={`w-6 h-6 ${pillar.color}`} aria-hidden="true" />
+                    <div className="optical-icon-well h-11 w-11 rounded-2xl">
+                      <Icon className={`w-5 h-5 ${pillar.color}`} aria-hidden="true" />
                     </div>
-                    <span className="t-eyebrow text-ink-muted">Core Principle</span>
+                    <span className="px-3 py-1 rounded-full bg-ink/[0.04] border border-line/10 t-eyebrow text-ink-muted">
+                      Core Principle
+                    </span>
                   </div>
                   <div>
                     <h3 className="t-h3 text-ink">{pillar.title}</h3>
@@ -111,9 +113,13 @@ export function WhoIAmSection() {
           })}
         </AnimatedSection>
 
-        {/* Career Link Footer Banner */}
-        <div className="p-6 sm:p-8 rounded-3xl glass-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div className="space-y-1 max-w-xl">
+        {/* Career Link Footer Banner — Apple Business full-width banner card */}
+        <div className="relative overflow-hidden p-7 sm:p-9 rounded-[28px] glass-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-ink/[0.08] blur-[80px]"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 space-y-1.5 max-w-xl">
             <h3 className="t-h3 text-ink">Proven Across 18+ Years of High-Stakes Launches</h3>
             <p className="t-small text-ink-muted">
               From Amazon Alexa hardware and Google Pixel robotics to Rivian electric vehicles, Cruise autonomous compute, and Samsara fleet IoT.
@@ -121,7 +127,7 @@ export function WhoIAmSection() {
           </div>
           <Link
             href="/experience"
-            className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-ink text-surface font-semibold t-small hover:bg-ink/85 dark:hover:bg-zinc-200 active:translate-y-px ui-transition shrink-0"
+            className="relative z-10 group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-ink text-surface font-semibold t-small hover:bg-ink/85 dark:hover:bg-zinc-200 active:translate-y-px ui-transition shadow-(--shadow-raised) shrink-0"
           >
             <span>Full Career Roadmap</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />

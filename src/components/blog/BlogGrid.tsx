@@ -78,33 +78,35 @@ export function BlogGrid({ mdxPosts, linkedInPosts }: BlogGridProps) {
 
   return (
     <>
-      {/* Filter Bar */}
+      {/* Filter Bar — Apple Business frosted segmented pill platter */}
       <section
-        className="filter-bar py-5 px-6 lg:px-24 sticky z-30"
+        className="filter-bar py-4 px-6 lg:px-24 sticky z-30"
         style={{ top: "var(--navbar-h, 68px)" }}
         aria-label="Filter posts"
       >
         <div className="max-w-7xl mx-auto flex items-center gap-3 flex-wrap">
-          <Filter className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
-          {FILTERS.map((f) => (
-            <button
-              key={f}
-              onClick={() => {
-                setActive(f);
-                setHasFiltered(true);
-              }}
-              aria-pressed={active === f}
-              className={`px-4 py-1.5 rounded-full t-eyebrow ui-transition ${
-                active === f
-                  ? "bg-ink text-surface"
-                  : "bg-ink/5 text-ink-muted hover:bg-ink/10 hover:text-ink"
-              }`}
-            >
-              {f}
-              {f === "LinkedIn" && <span className="ml-1.5 text-sky-700 dark:text-sky-400">↗</span>}
-            </button>
-          ))}
-          <span className="ml-auto text-xs text-ink-muted">{filtered.length} posts</span>
+          <div className="glass-platter inline-flex items-center gap-1 rounded-full p-1 overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <Filter className="w-3.5 h-3.5 text-ink-muted shrink-0 ml-2.5 mr-1" aria-hidden="true" />
+            {FILTERS.map((f) => (
+              <button
+                key={f}
+                onClick={() => {
+                  setActive(f);
+                  setHasFiltered(true);
+                }}
+                aria-pressed={active === f}
+                className={`px-3.5 py-1.5 rounded-full whitespace-nowrap t-eyebrow ui-transition cursor-pointer ${
+                  active === f
+                    ? "bg-ink text-surface shadow-(--shadow-raised)"
+                    : "text-ink-muted hover:text-ink hover:bg-ink/[0.05]"
+                }`}
+              >
+                {f}
+                {f === "LinkedIn" && <span className="ml-1.5 text-sky-700 dark:text-sky-400">↗</span>}
+              </button>
+            ))}
+          </div>
+          <span className="ml-auto t-caption text-ink-muted tabular-nums">{filtered.length} posts</span>
         </div>
       </section>
 
@@ -125,14 +127,14 @@ export function BlogGrid({ mdxPosts, linkedInPosts }: BlogGridProps) {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="group relative rounded-3xl glass-card card-hover overflow-hidden cursor-pointer h-full flex flex-col"
+                    className="group relative rounded-[28px] glass-card card-hover overflow-hidden cursor-pointer h-full flex flex-col"
                   >
                     {/* Top accent line */}
                     <div className={`h-[2px] w-full ${colors.bg}`} />
 
-                    {/* Thumbnail */}
+                    {/* Thumbnail — optical media frame */}
                     {post.thumbnail && (
-                      <div className="relative w-full h-44 overflow-hidden border-b border-line/10 bg-black/40">
+                      <div className="media-frame relative w-full h-44 border-b border-line/10 bg-black/40">
                         {post.thumbnail.endsWith(".mp4") ? (
                           <LazyLoopVideo
                             src={post.thumbnail}

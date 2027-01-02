@@ -40,7 +40,7 @@ export function Footer() {
 
   return (
     <footer
-      className="mt-auto border-t border-line/10 bg-surface"
+      className="mt-auto border-t border-line/10 bg-surface-alt"
       aria-label="Site footer"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-24 py-16">

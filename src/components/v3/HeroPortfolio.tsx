@@ -91,9 +91,9 @@ function HeroBackground() {
       <div className="absolute top-[-20%] left-[-15%] w-[70%] h-[70%] rounded-[100%] bg-violet-600/10 blur-[180px] opacity-40 dark:opacity-100" />
       <div className="absolute bottom-[-20%] right-[-15%] w-[60%] h-[60%] rounded-[100%] bg-blue-600/10 blur-[150px] opacity-40 dark:opacity-100" />
 
-      {/* Tactical grid */}
+      {/* Tactical schematic grid with optical radial vignette */}
       <svg
-        className="absolute inset-0 w-full h-full opacity-[0.03]"
+        className="absolute inset-0 w-full h-full opacity-[0.035] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,black,transparent)]"
         preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
@@ -181,20 +181,19 @@ const coreCards = [
 
 function CoreSpecCards() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 w-full">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-5 w-full">
       {coreCards.map((card) => {
         const Icon = card.icon;
         return (
           <SpotlightCard
             key={card.label}
             spotlightColor={card.spotlight}
-            className="h-full rounded-2xl bg-surface-card/90 dark:bg-black/40 card-hover"
+            className="h-full rounded-[24px] card-hover"
           >
-            {/* Icon, title, one line. The title used to sit in its own bordered
-                pill inside the card — a box in a box, twice the edges for the
-                same information. */}
-            <div className="flex h-full flex-col gap-3 p-4 sm:p-5">
-              <Icon className={`h-5 w-5 ${card.iconColor} shrink-0`} aria-hidden="true" />
+            <div className="flex h-full flex-col gap-3.5 p-5 sm:p-6">
+              <div className="optical-icon-well h-10 w-10 rounded-xl shrink-0">
+                <Icon className={`h-5 w-5 ${card.iconColor}`} aria-hidden="true" />
+              </div>
               <div>
                 <p className="t-small font-semibold text-ink">{card.label}</p>
                 <p className="t-caption text-ink-muted mt-1">{card.sub}</p>
@@ -236,7 +235,7 @@ export function HeroPortfolio() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-ink/10 border border-accent-ink/25 t-eyebrow text-accent-ink"
+            className="glass inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full t-eyebrow text-accent-ink"
           >
             <Terminal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Systems Validation Architect · Sunnyvale, CA</span>
@@ -247,7 +246,7 @@ export function HeroPortfolio() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.1 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ink/[0.04] border border-line/10 t-eyebrow text-ink-muted"
+            className="glass inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full t-eyebrow text-ink-muted"
           >
             <Shield className="w-3.5 h-3.5 text-accent-ink shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Safety-Critical &amp; Autonomous Systems</span>
@@ -310,7 +309,7 @@ export function HeroPortfolio() {
 
           <Link
             href="/blog"
-            className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-line/15 bg-ink/5 text-ink font-semibold t-small hover:bg-ink/10 hover:border-line/25 active:translate-y-px ui-transition"
+            className="group glass flex items-center gap-2.5 px-7 py-3.5 rounded-full text-ink font-semibold t-small hover:border-line/25 active:translate-y-px ui-transition"
           >
             <BookOpen className="w-4 h-4 text-accent-ink" aria-hidden="true" />
             <span>Read Lab Notes</span>
@@ -318,7 +317,7 @@ export function HeroPortfolio() {
 
           <Link
             href="/contact"
-            className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-line/15 bg-ink/5 text-ink font-semibold t-small hover:bg-ink/10 hover:border-line/25 active:translate-y-px ui-transition"
+            className="group glass flex items-center gap-2.5 px-7 py-3.5 rounded-full text-ink font-semibold t-small hover:border-line/25 active:translate-y-px ui-transition"
           >
             <span>Get in Touch</span>
             <ChevronRight className="w-4 h-4 text-ink-muted group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
